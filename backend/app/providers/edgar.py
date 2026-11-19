@@ -350,8 +350,18 @@ def parse_companyfacts(facts: dict, ticker: str,
     operating_margin = (opi / rev_l) if (opi is not None and rev_l) else None
     diluted_shares = wdil_l
 
+    from ..research.financial_reconciliation import build_financial_quality
+    try:
+        financial_quality = build_financial_quality(ticker, facts, currency=ccy)
+    except Exception as exc:
+        # A quality-service failure cannot erase otherwise available official research.
+        financial_quality = {"schema_version":"financial-quality-v1", "ticker":ticker,
+            "generated_at":date.today().isoformat(), "currency":ccy, "metrics":{},
+            "valuation_blocked":True, "blocking_reasons":[f"quality_pipeline_failed:{type(exc).__name__}"],
+            "limitations":["Conciliación no disponible; datos originales conservados sin certificar."]}
     return Fundamentals(
         ticker=ticker,
+        financial_quality=financial_quality,
         pe_ttm=pe_ttm,
         eps=eps_usd,                # EPS (USD por ADR): EDGAR anual o fallback TTM (ver eps_source)
         eps_basis=eps_basis,        # reported_annual (EDGAR) | ttm (fallback) | None

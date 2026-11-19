@@ -270,7 +270,10 @@ def enrich_one(prov: EDGARProvider, conn, t: str, eval_date: date) -> dict:
     enrichment_block = build_enrichment_block(
         t, eodhd_symbol, eo_ccy, data_end.isoformat() if data_end else None, enriched)
 
+    from app.research.financial_reconciliation import build_financial_quality
+    financial_quality = build_financial_quality(t, facts, obj or {}, currency=ccy, as_of=eval_date.isoformat())
     return {
+        "financial_quality":financial_quality,
         "ticker": t, "status": "ok", "eodhd_called": eodhd_called,
         "moneda_edgar": ccy, "moneda_eodhd": eo_ccy, "misma_moneda": same_ccy,
         "eodhd_symbol": eodhd_symbol,
@@ -530,6 +533,8 @@ def enrich_scan_payloads(payloads: dict, tickers, prev_payloads=None, eval_date=
             payloads[t] = attach_enrichment(base, None, enabled=True, prev_block=prev_block)
             if prev_block:
                 summary["carry_forward"] += 1
+        if isinstance(payloads.get(t), dict) and r.get("financial_quality"):
+            payloads[t]["financial_quality"] = r["financial_quality"]
         # Historia anual oficial EDGAR para gráficos (todos los corporativos con datos).
         hist = r.get("edgar_history")
         if hist and isinstance(payloads.get(t), dict):

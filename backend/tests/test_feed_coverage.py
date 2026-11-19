@@ -151,3 +151,23 @@ def test_real_versioned_universe_emits_all_38_results(_patch, monkeypatch):
     assert set(out["resultados"]) == set(job.FULL_UNIVERSE)
     assert len(_patch.pubs[0][1]) == 38
     assert out["cobertura"]["error"] is None
+
+
+def test_quality_gate_retains_research_and_suppresses_only_the_candidate_valuation(_patch, monkeypatch):
+    report={"schema_version":"financial-quality-v1","metrics":{"cash":{"official":{"value":10}}},
+            "valuation_blocked":True,"blocking_reasons":["cash:stale"]}
+    monkeypatch.setattr(job,"build_financial_quality",lambda *a,**k:report)
+    out=job.run(["AAA"],True,None)
+    payload=_patch.pubs[0][1][0]["payload"]
+    assert payload["financial_quality"]==report
+    assert payload["status"]=="no_valorable"
+    assert payload["modelos"][0]["fair_value_usd"] is None
+    assert payload["modelos"][0]["candidate_fair_value_usd"] is not None
+    assert out["resultados"]["AAA"]["financial_quality"]==report
+
+
+def test_quality_pipeline_failure_is_explicit_and_does_not_drop_tickers(_patch,monkeypatch):
+    monkeypatch.setattr(job,"build_financial_quality",lambda *a,**k:(_ for _ in ()).throw(RuntimeError("broken")))
+    out=job.run([],True,None,full=True)
+    assert set(out["resultados"])=={"AAA","BBB","CCC"}
+    assert all(r["payload"]["financial_quality"]["valuation_blocked"] for r in _patch.pubs[0][1])

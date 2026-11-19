@@ -8,8 +8,8 @@ import {
 } from "../data";
 import { QuoteView } from "../components/Quote";
 import { PriceChart } from "../components/PriceChart";
-import { FinancialFiche } from "../components/FinancialFiche";
-import { FairValue } from "../components/FairValue";
+import type { FinancialQuality } from "../core/financial-quality";
+import { CompanyResearch } from "../components/CompanyResearch";
 import { PriceProjection } from "../components/PriceProjection";
 import { derivePositions, portfolioTotals } from "../core/portfolio-tx";
 import {
@@ -49,6 +49,9 @@ export function StockFiche({ ticker: rawTicker, embedded = false }: { ticker: st
   const [preds, setPreds] = useState<PredictionRow[]>([]);
   const [loaded, setLoaded] = useState(false);
   const [err, setErr] = useState<string | null>(null);
+  const [sourceErrors, setSourceErrors] = useState<string[]>([]);
+  const [researchQuality,setResearchQuality] = useState<FinancialQuality>();
+  const [researchRefresh,setResearchRefresh] = useState(0);
   const [name, setName] = useState<string | null>(null);
   const [assetClass, setAssetClass] = useState<string | null>(null);
   const [exchange, setExchange] = useState<string | null>(null);
@@ -70,14 +73,20 @@ export function StockFiche({ ticker: rawTicker, embedded = false }: { ticker: st
   const [reqReturn, setReqReturn] = useState(0.09);
 
   useEffect(() => {
+    let active = true;
     (async () => {
-      setLoaded(false); setErr(null);
+      setLoaded(false); setErr(null); setFund(EMPTY_F); setHeld(null); setSourceErrors([]); setResearchQuality(undefined);
+      const failures:string[]=[];
+      const read = async <T,>(name:string,promise:Promise<T>,fallback:T):Promise<T> => {
+        try {return await promise;} catch(e){failures.push(`${name}: ${e instanceof Error?e.message:(e as {message?:string})?.message??String(e)}`);return fallback;}
+      };
       const [scanAll, instMap, priceMap, quoteMap, run, txns, h, hSpy, hQqq, pr, identMap] = await Promise.all([
-        getLatestScan(), getInstruments([ticker]), getPrices([ticker]), getQuotes([ticker]),
-        getLatestRun(), getTransactions(),
-        getPriceHistory(ticker), getPriceHistory("SPY"), getPriceHistory("QQQ"),
-        getPredictionsByTicker(ticker), getInstrumentIdentity([ticker]),
+        read("Scanner",getLatestScan(),[]), read("Identidad básica",getInstruments([ticker]),{}), read("Precio",getPrices([ticker]),{}), read("Cotización",getQuotes([ticker]),{}),
+        read("Corrida scanner",getLatestRun(),null), read("Transacciones",getTransactions(),[]),
+        read("Historial",getPriceHistory(ticker),[]), read("Benchmark SPY",getPriceHistory("SPY"),[]), read("Benchmark QQQ",getPriceHistory("QQQ"),[]),
+        read("Proyecciones",getPredictionsByTicker(ticker),[]), read("Identidad",getInstrumentIdentity([ticker]),{}),
       ]);
+      if (!active) return;
       setPreds(pr);
       setIdentity(identMap[ticker] ?? null);
       setQuote(quoteMap[ticker] ?? null);
@@ -97,22 +106,26 @@ export function StockFiche({ ticker: rawTicker, embedded = false }: { ticker: st
 
       const peerTickers = scanAll.filter((r) => r.sector === sec && r.ticker.toUpperCase() !== ticker).map((r) => r.ticker);
       setPeerCount(peerTickers.length);
-      const fundMap = await getFundamentals([ticker, ...peerTickers]);
+      const fundMap = await read("Fundamentales",getFundamentals([ticker, ...peerTickers]),{});
+      if (!active) return;
       setFund(fundMap[ticker] ?? EMPTY_F);
       setPeers(peerTickers.map((t) => fundMap[t]).filter((x): x is FundamentalsPayload => !!x));
 
       // ¿Está en tu cartera? Peso real.
       if (txns.some((t) => t.ticker.toUpperCase() === ticker)) {
         const all = Array.from(new Set(txns.map((t) => t.ticker.toUpperCase())));
-        const [pr, inst, ca] = await Promise.all([getPrices(all), getInstruments(all), getCorporateActions(all)]);
+        const [pr, inst, ca] = await Promise.all([read("Precios de cartera",getPrices(all),{}), read("Instrumentos de cartera",getInstruments(all),{}), read("Splits de cartera",getCorporateActions(all),[])]);
+        if (!active) return;
         const pos = derivePositions(txns, pr, inst, ca);
         const totals = portfolioTotals(pos);
         const mine = pos.find((p) => p.ticker === ticker && p.qty > 1e-9);
         if (mine) setHeld({ weight: totals.weights[ticker] ?? 0, qty: mine.qty });
       }
+      setSourceErrors(failures);
       setLoaded(true);
-    })().catch((e) => setErr(String(e)));
-  }, [ticker]);
+    })().catch((e) => {if(active)setErr(String(e));});
+    return () => {active=false;};
+  }, [ticker,researchRefresh]);
 
   const isEtf = ["etf", "fund", "etn", "mutualfund"].includes((assetClass ?? "").toLowerCase());
 
@@ -132,7 +145,7 @@ export function StockFiche({ ticker: rawTicker, embedded = false }: { ticker: st
     : null;
 
   const impliedG = impliedFcfGrowth(fund.fcf_yield, reqReturn);
-  const risks = riskFlags(fund, peerPE, scanFactors);
+  const risks = [...riskFlags(fund, peerPE, scanFactors), ...(researchQuality?.blocking_reasons??[]).map(r=>`Calidad financiera: ${r}`)];
   const missing = missingFundamentals(fund);
 
   if (err) return <p className="text-sm text-term-crit">{err}</p>;
@@ -146,6 +159,7 @@ export function StockFiche({ ticker: rawTicker, embedded = false }: { ticker: st
 
   return (
     <div className="grid gap-4">
+      {!!sourceErrors.length&&<div role="alert" className="text-sm text-term-warn">Algunas fuentes no están disponibles; los datos restantes siguen accesibles.<ul>{sourceErrors.map(s=><li key={s}>{s}</li>)}</ul></div>}
       {!embedded && <Link to="/research" className="text-xs text-term-muted hover:text-term-fg">← Research</Link>}
 
       <Panel title="Ficha de la empresa">
@@ -244,11 +258,9 @@ export function StockFiche({ ticker: rawTicker, embedded = false }: { ticker: st
           <div className="text-sm">
             <p className="text-term-warn">Sin cobertura del modelo experimental A/B/C para {ticker}.</p>
             <p className="mt-1 text-term-muted">
-              <b>Causa concreta:</b> {ticker} no está en el universo del modelo (universe.py), definido como
-              acciones estadounidenses líquidas; los emisores extranjeros (ASML, TSM) quedan fuera por diseño.
-              Tiene historial de precios y {fund.pe_ttm != null || fund.roe != null ? "ya cuenta con fundamentales reales (abajo)" : "fundamentales según disponibilidad"}.
-              Incluirlo en A/B/C exigiría una <b>emisión nueva y validada</b> (no se modifican las 309 predicciones
-              registradas ni se generan predicciones artificiales).
+              No hay una proyección disponible y validada para este instrumento. El histórico y los
+              fundamentales se muestran únicamente cuando las fuentes los aportan; no se fabrican predicciones.
+
             </p>
           </div>
         ) : (
@@ -308,13 +320,12 @@ export function StockFiche({ ticker: rawTicker, embedded = false }: { ticker: st
         </Panel>
       ) : (
         <>
-          <FinancialFiche fund={fund} />
+          <CompanyResearch ticker={ticker} fund={fund} onQuality={setResearchQuality} onRefresh={()=>setResearchRefresh(n=>n+1)} />
           <div className="text-[11px] text-term-faint px-1">
             Market cap {moneyScale(fund.market_cap)} (USD; para ADR = precio × acciones ordinarias / ratio ADR).
             {fund.currency && fund.currency !== "USD" && " Márgenes/ROE/crecimientos son adimensionales; P/E y market cap en USD."}
           </div>
 
-          <FairValue ticker={ticker} />
 
           <PriceProjection ticker={ticker} price={price} bars={hist} hasModelSignal={preds.length > 0} />
 
@@ -391,9 +402,9 @@ export function StockFiche({ ticker: rawTicker, embedded = false }: { ticker: st
         )}
       </Panel>
 
-      <Panel title="Riesgos (determinísticos)">
+      <section id="risks"><Panel title="Riesgos (determinísticos)">
         {risks.length === 0 ? (
-          <p className="text-sm text-term-good">Sin señales de riesgo determinísticas con los datos actuales.</p>
+          <p className="text-sm text-term-muted">No se identificaron señales adicionales con las fuentes disponibles; esto no significa ausencia de riesgo.</p>
         ) : (
           <ul className="flex flex-col gap-1 text-sm text-term-warn">
             {risks.map((r, i) => <li key={i}>• {r}</li>)}
@@ -401,6 +412,7 @@ export function StockFiche({ ticker: rawTicker, embedded = false }: { ticker: st
         )}
       </Panel>
 
+      </section>
       <Panel title="Datos y procedencia">
         <ul className="flex flex-col gap-1 text-xs text-term-muted">
           <li>• Precio: {priceAsOf ? `al ${priceAsOf}` : "no disponible"} (Yahoo/Stooq vía el job).</li>

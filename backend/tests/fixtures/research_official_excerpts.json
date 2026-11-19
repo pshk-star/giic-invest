@@ -1,0 +1,962 @@
+{
+  "provenance": "Exact observations extracted from SEC companyfacts downloaded 2026-11-19; no invented financial values.",
+  "sources": [
+    {
+      "ticker": "ASML",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000937966.json",
+      "sha256": "28be6fd0f5608350ec396ae5d5097e45da95f4f29ad3fbd19aac328a15cce3d4"
+    },
+    {
+      "ticker": "META",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001326801.json",
+      "sha256": "f8e539cea9d363752df2f9bb33078c19ae897ff7f34d49fe4d9a732d032b94f7"
+    },
+    {
+      "ticker": "NVDA",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001045810.json",
+      "sha256": "19ef503a5770f5660964b3c3aea6937579d9b359da344afe6a9adf59c63d26ff"
+    },
+    {
+      "ticker": "PFE",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000078003.json",
+      "sha256": "8f379293683cf844f7305fbf11e15716090a9cfe2a2af9cc0ef35bb4d77c6bce"
+    },
+    {
+      "ticker": "TSM",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001046179.json",
+      "sha256": "d3ebb91e3ad78c9482e238c4db36df60b295a3b49ca137774706f4f5e526044a"
+    }
+  ],
+  "companies": {
+    "ASML": {
+      "currency": "EUR",
+      "facts": {
+        "cik": 937966,
+        "entityName": "ASML HOLDING NV",
+        "facts": {
+          "us-gaap": {
+            "RevenueFromContractWithCustomerExcludingAssessedTax": {
+              "units": {
+                "EUR": [
+                  {
+                    "start": "2025-01-01",
+                    "end": "2025-12-31",
+                    "val": 32667300000,
+                    "accn": "0001628280-26-011378",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "20-F",
+                    "filed": "2026-02-25",
+                    "frame": "CY2025"
+                  }
+                ]
+              }
+            },
+            "GrossProfit": {
+              "units": {
+                "EUR": [
+                  {
+                    "start": "2025-01-01",
+                    "end": "2025-12-31",
+                    "val": 17258000000,
+                    "accn": "0001628280-26-011378",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "20-F",
+                    "filed": "2026-02-25",
+                    "frame": "CY2025"
+                  }
+                ]
+              }
+            },
+            "OperatingIncomeLoss": {
+              "units": {
+                "EUR": [
+                  {
+                    "start": "2025-01-01",
+                    "end": "2025-12-31",
+                    "val": 11301400000,
+                    "accn": "0001628280-26-011378",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "20-F",
+                    "filed": "2026-02-25",
+                    "frame": "CY2025"
+                  }
+                ]
+              }
+            },
+            "NetIncomeLoss": {
+              "units": {
+                "EUR": [
+                  {
+                    "start": "2025-01-01",
+                    "end": "2025-12-31",
+                    "val": 9609400000,
+                    "accn": "0001628280-26-011378",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "20-F",
+                    "filed": "2026-02-25",
+                    "frame": "CY2025"
+                  }
+                ]
+              }
+            },
+            "NetCashProvidedByUsedInOperatingActivities": {
+              "units": {
+                "EUR": [
+                  {
+                    "start": "2025-01-01",
+                    "end": "2025-12-31",
+                    "val": 12658500000,
+                    "accn": "0001628280-26-011378",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "20-F",
+                    "filed": "2026-02-25",
+                    "frame": "CY2025"
+                  }
+                ]
+              }
+            },
+            "PaymentsToAcquirePropertyPlantAndEquipment": {
+              "units": {
+                "EUR": [
+                  {
+                    "start": "2025-01-01",
+                    "end": "2025-12-31",
+                    "val": 1573600000,
+                    "accn": "0001628280-26-011378",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "20-F",
+                    "filed": "2026-02-25",
+                    "frame": "CY2025"
+                  }
+                ]
+              }
+            },
+            "CashAndCashEquivalentsAtCarryingValue": {
+              "units": {
+                "EUR": [
+                  {
+                    "end": "2025-12-31",
+                    "val": 12916000000,
+                    "accn": "0001628280-26-011378",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "20-F",
+                    "filed": "2026-02-25",
+                    "frame": "CY2025Q4I"
+                  }
+                ]
+              }
+            },
+            "StockholdersEquity": {
+              "units": {
+                "EUR": [
+                  {
+                    "end": "2025-12-31",
+                    "val": 19612200000,
+                    "accn": "0001628280-26-011378",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "20-F",
+                    "filed": "2026-02-25",
+                    "frame": "CY2025Q4I"
+                  }
+                ]
+              }
+            },
+            "WeightedAverageNumberOfSharesOutstandingBasic": {
+              "units": {
+                "shares": [
+                  {
+                    "start": "2025-01-01",
+                    "end": "2025-12-31",
+                    "val": 388500000,
+                    "accn": "0001628280-26-011378",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "20-F",
+                    "filed": "2026-02-25",
+                    "frame": "CY2025"
+                  }
+                ]
+              }
+            },
+            "WeightedAverageNumberOfDilutedSharesOutstanding": {
+              "units": {
+                "shares": [
+                  {
+                    "start": "2025-01-01",
+                    "end": "2025-12-31",
+                    "val": 388900000,
+                    "accn": "0001628280-26-011378",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "20-F",
+                    "filed": "2026-02-25",
+                    "frame": "CY2025"
+                  }
+                ]
+              }
+            }
+          },
+          "dei": {
+            "EntityCommonStockSharesOutstanding": {
+              "units": {
+                "shares": [
+                  {
+                    "end": "2025-12-31",
+                    "val": 385417665,
+                    "accn": "0001628280-26-011378",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "20-F",
+                    "filed": "2026-02-25",
+                    "frame": "CY2025Q4I"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "META": {
+      "currency": "USD",
+      "facts": {
+        "cik": 1326801,
+        "entityName": "Meta Platforms, Inc.",
+        "facts": {
+          "us-gaap": {
+            "RevenueFromContractWithCustomerExcludingAssessedTax": {
+              "units": {
+                "USD": [
+                  {
+                    "start": "2025-01-01",
+                    "end": "2025-12-31",
+                    "val": 200966000000,
+                    "accn": "0001628280-26-003942",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-01-29",
+                    "frame": "CY2025"
+                  }
+                ]
+              }
+            },
+            "OperatingIncomeLoss": {
+              "units": {
+                "USD": [
+                  {
+                    "start": "2025-01-01",
+                    "end": "2025-12-31",
+                    "val": 83276000000,
+                    "accn": "0001628280-26-003942",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-01-29",
+                    "frame": "CY2025"
+                  }
+                ]
+              }
+            },
+            "NetIncomeLoss": {
+              "units": {
+                "USD": [
+                  {
+                    "start": "2025-01-01",
+                    "end": "2025-12-31",
+                    "val": 60458000000,
+                    "accn": "0001628280-26-003942",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-01-29"
+                  }
+                ]
+              }
+            },
+            "NetCashProvidedByUsedInOperatingActivities": {
+              "units": {
+                "USD": [
+                  {
+                    "start": "2025-01-01",
+                    "end": "2025-12-31",
+                    "val": 115800000000,
+                    "accn": "0001628280-26-003942",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-01-29",
+                    "frame": "CY2025"
+                  }
+                ]
+              }
+            },
+            "PaymentsToAcquirePropertyPlantAndEquipment": {
+              "units": {
+                "USD": [
+                  {
+                    "start": "2025-01-01",
+                    "end": "2025-12-31",
+                    "val": 69691000000,
+                    "accn": "0001628280-26-003942",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-01-29",
+                    "frame": "CY2025"
+                  }
+                ]
+              }
+            },
+            "CashAndCashEquivalentsAtCarryingValue": {
+              "units": {
+                "USD": [
+                  {
+                    "end": "2026-09-30",
+                    "val": 11222000000,
+                    "accn": "0001628280-26-066773",
+                    "fy": 2026,
+                    "fp": "Q3",
+                    "form": "10-Q",
+                    "filed": "2026-10-22",
+                    "frame": "CY2026Q3I"
+                  }
+                ]
+              }
+            },
+            "StockholdersEquity": {
+              "units": {
+                "USD": [
+                  {
+                    "end": "2026-09-30",
+                    "val": 272386000000,
+                    "accn": "0001628280-26-066773",
+                    "fy": 2026,
+                    "fp": "Q3",
+                    "form": "10-Q",
+                    "filed": "2026-10-22",
+                    "frame": "CY2026Q3I"
+                  }
+                ]
+              }
+            },
+            "WeightedAverageNumberOfSharesOutstandingBasic": {
+              "units": {
+                "shares": [
+                  {
+                    "start": "2025-01-01",
+                    "end": "2025-12-31",
+                    "val": 2521000000,
+                    "accn": "0001628280-26-003942",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-01-29",
+                    "frame": "CY2025"
+                  }
+                ]
+              }
+            },
+            "WeightedAverageNumberOfDilutedSharesOutstanding": {
+              "units": {
+                "shares": [
+                  {
+                    "start": "2025-01-01",
+                    "end": "2025-12-31",
+                    "val": 2574000000,
+                    "accn": "0001628280-26-003942",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-01-29",
+                    "frame": "CY2025"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "NVDA": {
+      "currency": "USD",
+      "facts": {
+        "cik": 1045810,
+        "entityName": "NVIDIA CORP",
+        "facts": {
+          "us-gaap": {
+            "Revenues": {
+              "units": {
+                "USD": [
+                  {
+                    "start": "2025-01-27",
+                    "end": "2026-01-25",
+                    "val": 215938000000,
+                    "accn": "0001045810-26-000021",
+                    "fy": 2026,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-25",
+                    "frame": "CY2025"
+                  }
+                ]
+              }
+            },
+            "GrossProfit": {
+              "units": {
+                "USD": [
+                  {
+                    "start": "2025-01-27",
+                    "end": "2026-01-25",
+                    "val": 153463000000,
+                    "accn": "0001045810-26-000021",
+                    "fy": 2026,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-25",
+                    "frame": "CY2025"
+                  }
+                ]
+              }
+            },
+            "OperatingIncomeLoss": {
+              "units": {
+                "USD": [
+                  {
+                    "start": "2025-01-27",
+                    "end": "2026-01-25",
+                    "val": 130387000000,
+                    "accn": "0001045810-26-000021",
+                    "fy": 2026,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-25",
+                    "frame": "CY2025"
+                  }
+                ]
+              }
+            },
+            "NetIncomeLoss": {
+              "units": {
+                "USD": [
+                  {
+                    "start": "2025-01-27",
+                    "end": "2026-01-25",
+                    "val": 120067000000,
+                    "accn": "0001045810-26-000021",
+                    "fy": 2026,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-25"
+                  }
+                ]
+              }
+            },
+            "NetCashProvidedByUsedInOperatingActivities": {
+              "units": {
+                "USD": [
+                  {
+                    "start": "2025-01-27",
+                    "end": "2026-01-25",
+                    "val": 102718000000,
+                    "accn": "0001045810-26-000021",
+                    "fy": 2026,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-25",
+                    "frame": "CY2025"
+                  }
+                ]
+              }
+            },
+            "PaymentsToAcquireProductiveAssets": {
+              "units": {
+                "USD": [
+                  {
+                    "start": "2025-01-27",
+                    "end": "2026-01-25",
+                    "val": 6042000000,
+                    "accn": "0001045810-26-000021",
+                    "fy": 2026,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-25",
+                    "frame": "CY2025"
+                  }
+                ]
+              }
+            },
+            "CashAndCashEquivalentsAtCarryingValue": {
+              "units": {
+                "USD": [
+                  {
+                    "end": "2026-07-26",
+                    "val": 22443000000,
+                    "accn": "0001045810-26-000075",
+                    "fy": 2027,
+                    "fp": "Q2",
+                    "form": "10-Q",
+                    "filed": "2026-08-26",
+                    "frame": "CY2026Q2I"
+                  }
+                ]
+              }
+            },
+            "StockholdersEquity": {
+              "units": {
+                "USD": [
+                  {
+                    "end": "2026-07-26",
+                    "val": 228984000000,
+                    "accn": "0001045810-26-000075",
+                    "fy": 2027,
+                    "fp": "Q2",
+                    "form": "10-Q",
+                    "filed": "2026-08-26",
+                    "frame": "CY2026Q2I"
+                  }
+                ]
+              }
+            },
+            "WeightedAverageNumberOfSharesOutstandingBasic": {
+              "units": {
+                "shares": [
+                  {
+                    "start": "2025-01-27",
+                    "end": "2026-01-25",
+                    "val": 24359000000,
+                    "accn": "0001045810-26-000021",
+                    "fy": 2026,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-25",
+                    "frame": "CY2025"
+                  }
+                ]
+              }
+            },
+            "WeightedAverageNumberOfDilutedSharesOutstanding": {
+              "units": {
+                "shares": [
+                  {
+                    "start": "2025-01-27",
+                    "end": "2026-01-25",
+                    "val": 24514000000,
+                    "accn": "0001045810-26-000021",
+                    "fy": 2026,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-25",
+                    "frame": "CY2025"
+                  }
+                ]
+              }
+            }
+          },
+          "dei": {
+            "EntityCommonStockSharesOutstanding": {
+              "units": {
+                "shares": [
+                  {
+                    "end": "2026-08-21",
+                    "val": 24100000000,
+                    "accn": "0001045810-26-000075",
+                    "fy": 2027,
+                    "fp": "Q2",
+                    "form": "10-Q",
+                    "filed": "2026-08-26",
+                    "frame": "CY2026Q3I"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "PFE": {
+      "currency": "USD",
+      "facts": {
+        "cik": 78003,
+        "entityName": "PFIZER INC",
+        "facts": {
+          "us-gaap": {
+            "Revenues": {
+              "units": {
+                "USD": [
+                  {
+                    "start": "2025-01-01",
+                    "end": "2025-12-31",
+                    "val": 62579000000,
+                    "accn": "0000078003-26-000026",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-26",
+                    "frame": "CY2025"
+                  }
+                ]
+              }
+            },
+            "NetIncomeLoss": {
+              "units": {
+                "USD": [
+                  {
+                    "start": "2025-01-01",
+                    "end": "2025-12-31",
+                    "val": 7771000000,
+                    "accn": "0000078003-26-000026",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-26",
+                    "frame": "CY2025"
+                  }
+                ]
+              }
+            },
+            "NetCashProvidedByUsedInOperatingActivities": {
+              "units": {
+                "USD": [
+                  {
+                    "start": "2025-01-01",
+                    "end": "2025-12-31",
+                    "val": 11704000000,
+                    "accn": "0000078003-26-000026",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-26",
+                    "frame": "CY2025"
+                  }
+                ]
+              }
+            },
+            "PaymentsToAcquirePropertyPlantAndEquipment": {
+              "units": {
+                "USD": [
+                  {
+                    "start": "2025-01-01",
+                    "end": "2025-12-31",
+                    "val": 2629000000,
+                    "accn": "0000078003-26-000026",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-26",
+                    "frame": "CY2025"
+                  }
+                ]
+              }
+            },
+            "CashAndCashEquivalentsAtCarryingValue": {
+              "units": {
+                "USD": [
+                  {
+                    "end": "2026-09-27",
+                    "val": 1824000000,
+                    "accn": "0000078003-26-000127",
+                    "fy": 2026,
+                    "fp": "Q3",
+                    "form": "10-Q",
+                    "filed": "2026-11-03",
+                    "frame": "CY2026Q3I"
+                  }
+                ]
+              }
+            },
+            "StockholdersEquity": {
+              "units": {
+                "USD": [
+                  {
+                    "end": "2026-09-27",
+                    "val": 89001000000,
+                    "accn": "0000078003-26-000127",
+                    "fy": 2026,
+                    "fp": "Q3",
+                    "form": "10-Q",
+                    "filed": "2026-11-03",
+                    "frame": "CY2026Q3I"
+                  }
+                ]
+              }
+            },
+            "WeightedAverageNumberOfSharesOutstandingBasic": {
+              "units": {
+                "shares": [
+                  {
+                    "start": "2025-01-01",
+                    "end": "2025-12-31",
+                    "val": 5683000000,
+                    "accn": "0000078003-26-000026",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-26",
+                    "frame": "CY2025"
+                  }
+                ]
+              }
+            },
+            "WeightedAverageNumberOfDilutedSharesOutstanding": {
+              "units": {
+                "shares": [
+                  {
+                    "start": "2025-01-01",
+                    "end": "2025-12-31",
+                    "val": 5713000000,
+                    "accn": "0000078003-26-000026",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-26",
+                    "frame": "CY2025"
+                  }
+                ]
+              }
+            }
+          },
+          "dei": {
+            "EntityCommonStockSharesOutstanding": {
+              "units": {
+                "shares": [
+                  {
+                    "end": "2026-10-28",
+                    "val": 5699853733,
+                    "accn": "0000078003-26-000127",
+                    "fy": 2026,
+                    "fp": "Q3",
+                    "form": "10-Q",
+                    "filed": "2026-11-03",
+                    "frame": "CY2026Q3I"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "TSM": {
+      "currency": "TWD",
+      "facts": {
+        "cik": 1046179,
+        "entityName": "Taiwan Semiconductor Manufacturing Company Limited",
+        "facts": {
+          "ifrs-full": {
+            "RevenueFromContractsWithCustomers": {
+              "units": {
+                "TWD": [
+                  {
+                    "start": "2024-01-01",
+                    "end": "2024-12-31",
+                    "val": 2894307700000,
+                    "accn": "0001193125-25-083423",
+                    "fy": 2024,
+                    "fp": "FY",
+                    "form": "20-F",
+                    "filed": "2025-04-17",
+                    "frame": "CY2024"
+                  }
+                ]
+              }
+            },
+            "GrossProfit": {
+              "units": {
+                "TWD": [
+                  {
+                    "start": "2024-01-01",
+                    "end": "2024-12-31",
+                    "val": 1624353600000,
+                    "accn": "0001193125-25-083423",
+                    "fy": 2024,
+                    "fp": "FY",
+                    "form": "20-F",
+                    "filed": "2025-04-17",
+                    "frame": "CY2024"
+                  }
+                ]
+              }
+            },
+            "ProfitLossFromOperatingActivities": {
+              "units": {
+                "TWD": [
+                  {
+                    "start": "2024-01-01",
+                    "end": "2024-12-31",
+                    "val": 1322053000000,
+                    "accn": "0001193125-25-083423",
+                    "fy": 2024,
+                    "fp": "FY",
+                    "form": "20-F",
+                    "filed": "2025-04-17",
+                    "frame": "CY2024"
+                  }
+                ]
+              }
+            },
+            "ProfitLoss": {
+              "units": {
+                "TWD": [
+                  {
+                    "start": "2024-01-01",
+                    "end": "2024-12-31",
+                    "val": 1157523900000,
+                    "accn": "0001193125-25-083423",
+                    "fy": 2024,
+                    "fp": "FY",
+                    "form": "20-F",
+                    "filed": "2025-04-17",
+                    "frame": "CY2024"
+                  }
+                ]
+              }
+            },
+            "CashFlowsFromUsedInOperatingActivities": {
+              "units": {
+                "TWD": [
+                  {
+                    "start": "2024-01-01",
+                    "end": "2024-12-31",
+                    "val": 1826177100000,
+                    "accn": "0001193125-25-083423",
+                    "fy": 2024,
+                    "fp": "FY",
+                    "form": "20-F",
+                    "filed": "2025-04-17",
+                    "frame": "CY2024"
+                  }
+                ]
+              }
+            },
+            "PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities": {
+              "units": {
+                "TWD": [
+                  {
+                    "start": "2024-01-01",
+                    "end": "2024-12-31",
+                    "val": 956006500000,
+                    "accn": "0001193125-25-083423",
+                    "fy": 2024,
+                    "fp": "FY",
+                    "form": "20-F",
+                    "filed": "2025-04-17",
+                    "frame": "CY2024"
+                  }
+                ]
+              }
+            },
+            "CashAndCashEquivalents": {
+              "units": {
+                "TWD": [
+                  {
+                    "end": "2024-12-31",
+                    "val": 2127627000000,
+                    "accn": "0001193125-25-083423",
+                    "fy": 2024,
+                    "fp": "FY",
+                    "form": "20-F",
+                    "filed": "2025-04-17",
+                    "frame": "CY2024Q4I"
+                  }
+                ]
+              }
+            },
+            "Equity": {
+              "units": {
+                "TWD": [
+                  {
+                    "end": "2024-12-31",
+                    "val": 4279271600000,
+                    "accn": "0001193125-25-083423",
+                    "fy": 2024,
+                    "fp": "FY",
+                    "form": "20-F",
+                    "filed": "2025-04-17",
+                    "frame": "CY2024Q4I"
+                  }
+                ]
+              }
+            },
+            "WeightedAverageShares": {
+              "units": {
+                "shares": [
+                  {
+                    "start": "2024-01-01",
+                    "end": "2024-12-31",
+                    "val": 25927600000,
+                    "accn": "0001193125-25-083423",
+                    "fy": 2024,
+                    "fp": "FY",
+                    "form": "20-F",
+                    "filed": "2025-04-17",
+                    "frame": "CY2024"
+                  }
+                ]
+              }
+            },
+            "AdjustedWeightedAverageShares": {
+              "units": {
+                "shares": [
+                  {
+                    "start": "2024-01-01",
+                    "end": "2024-12-31",
+                    "val": 25929700000,
+                    "accn": "0001193125-25-083423",
+                    "fy": 2024,
+                    "fp": "FY",
+                    "form": "20-F",
+                    "filed": "2025-04-17",
+                    "frame": "CY2024"
+                  }
+                ]
+              }
+            },
+            "LeaseLiabilities": {
+              "units": {
+                "TWD": [
+                  {
+                    "end": "2024-12-31",
+                    "val": 31804300000,
+                    "accn": "0001193125-25-083423",
+                    "fy": 2024,
+                    "fp": "FY",
+                    "form": "20-F",
+                    "filed": "2025-04-17",
+                    "frame": "CY2024Q4I"
+                  }
+                ]
+              }
+            }
+          },
+          "dei": {
+            "EntityCommonStockSharesOutstanding": {
+              "units": {
+                "shares": [
+                  {
+                    "end": "2025-12-31",
+                    "val": 25932524521,
+                    "accn": "0001628280-26-025362",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "20-F",
+                    "filed": "2026-04-16",
+                    "frame": "CY2025Q4I"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

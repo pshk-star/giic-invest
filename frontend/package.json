@@ -10,7 +10,8 @@
     "test": "vitest run",
     "emit:decision": "tsx scripts/emit_decision.ts",
     "advisor:preview": "tsx scripts/advisor_preview.ts",
-    "test:browser": "node scripts/financial_integrity_browser.cjs"
+    "test:browser": "node scripts/financial_integrity_browser.cjs",
+    "test:research": "node scripts/research_product_demo.cjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "2.45.4",

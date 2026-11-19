@@ -1,0 +1,14 @@
+[
+  {
+    "ticker": "TSM",
+    "url": "https://investor.tsmc.com/english/encrypt/files/encrypt_file/reports/2026-10/3a94d1034b9e6b22446b674f7aaf3d088a12a193/FS.pdf",
+    "status": 200,
+    "bytes": 67770,
+    "sha256": "05cf01194e35c87d45b4c254a6b04ea0a4cf48af192451caebd3b3046c8d9928"
+  },
+  {
+    "ticker": "ASML",
+    "url": "https://investor.asml.com/static-files/d310262b-d037-485d-83b5-92c93cc462f0",
+    "error": "HTTP Error 503: Service Unavailable"
+  }
+]

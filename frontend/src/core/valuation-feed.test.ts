@@ -92,3 +92,12 @@ describe('P0-A governing publication coverage and freshness',()=>{
   await expect(readGoverningFeed(async table=>{if(table==='valuation_runs')return [run];throw Error('offline');},now)).rejects.toThrow('offline');
  });
 });
+
+it('expired valuation never resurrects FV but keeps dated research from that same full run',()=>{
+ const r=rows();
+ const quality:any={schema_version:'financial-quality-v1',ticker:'TSM',metrics:{},generated_at:'2026-11-18'};
+ (r.find(r=>r.ticker==='TSM')!.payload as any).financial_quality=quality;
+ const data=latestValuations(r,{...run,published_at:'2026-11-01T00:00:00Z'},now);
+ expect(data.resultados.TSM.financial_quality).toEqual(quality);
+ expect(valuationInput(data.resultados.TSM).engineMargin).toBeNull();
+});

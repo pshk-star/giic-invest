@@ -1,9 +1,11 @@
+import type { FinancialQuality } from "./financial-quality";
 // Valoración relativa y lectura de fundamentales — DETERMINÍSTICO y transparente.
 // Todos los supuestos son explícitos y editables; NADA se inventa. Donde falta un dato,
 // la función devuelve null y la UI lo marca como "no disponible". Estos modelos son
 // APROXIMACIONES con datos gratuitos (EDGAR), no consensos de analistas.
 
 export interface FundamentalsPayload {
+  financial_quality?:FinancialQuality;
   pe_ttm: number | null;
   eps?: number | null;            // EPS reportado (USD/ADR) → rendimiento de beneficios no circular
   eps_basis?: string | null;      // reported_annual | ttm | normalized | forward

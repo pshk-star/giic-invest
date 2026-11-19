@@ -17,6 +17,8 @@ from datetime import date
 from typing import Dict, List, Optional
 from uuid import uuid4
 from pathlib import Path
+from types import SimpleNamespace
+from app.research.financial_reconciliation import build_financial_quality
 
 from app.research.valuation_engine import evaluate_ttm, METHODOLOGY_VALIDATED, EngineOutput
 from app.research.edgar_series import build_series_from_rows, fetch_edgar_rows
@@ -87,6 +89,7 @@ def run(tickers: List[str], write: bool, snapshot_date: Optional[str], full: boo
     run_id = str(uuid4())
     results: Dict[str, dict] = {}
     rows_to_write: List[dict] = []
+    quality_sources = {}
 
     def value_one(t):
         meta = instruments.get(t, {})
@@ -103,10 +106,14 @@ def run(tickers: List[str], write: bool, snapshot_date: Optional[str], full: boo
         except Exception as e:
             erows = []; edgar = {"currency": None, "by_field": {}}
         official = None; official_err = None
+        quality_sources[t] = {"facts": {}, "vendor": eod_obj, "currency": eod.get("currency") or edgar.get("currency")}
         if prov is not None:
             try:
                 from app.jobs.official_reconcile import authoritative_ttm
-                official = authoritative_ttm(prov, t, eod_obj)
+                facts = prov._facts(t) or {}
+                quality_sources[t]["facts"] = facts
+                cached_provider = SimpleNamespace(_facts=lambda ticker: facts, _cik=prov._cik)
+                official = authoritative_ttm(cached_provider, t, eod_obj)
                 if not (official and official.get("ttm")):
                     official_err = f"ttm vacío (companyfacts? {bool(prov._facts(t))}, cik {prov._cik.get(t.upper())})"
             except Exception as e:
@@ -217,6 +224,30 @@ def run(tickers: List[str], write: bool, snapshot_date: Optional[str], full: boo
         if len(rows_to_write) == n_before:   # value_one no emitió fila: lápida defensiva
             results[t] = {"status": "no_valorable", "error": "sin fila emitida"}
             rows_to_write.append(_tombstone(t, "sin fila emitida"))
+
+    # Quality executes on every refresh, even on tombstones. No extra publication or schema.
+    for row in rows_to_write:
+        ticker = row["ticker"]
+        try:
+            report = build_financial_quality(ticker, as_of=today,
+                engine_inputs=row["payload"].get("audit_inputs"), **quality_sources.get(ticker, {}))
+        except Exception as exc:
+            report = {"schema_version":"financial-quality-v1", "ticker":ticker,
+                      "generated_at":today, "metrics":{}, "valuation_blocked":True,
+                      "blocking_reasons":[f"quality_pipeline_failed:{type(exc).__name__}"],
+                      "limitations":["Falló la conciliación; no se certifica el cálculo."]}
+        row["payload"]["financial_quality"] = report
+        results[ticker]["financial_quality"] = report
+        if report["valuation_blocked"]:
+            row["payload"]["status"] = "no_valorable"
+            results[ticker]["candidate_fair_value_usd"] = results[ticker].get("fair_value_usd")
+            results[ticker]["fair_value_usd"] = None
+            results[ticker]["status"] = "no_valorable"
+            for model in row["payload"].get("modelos", []):
+                model["candidate_fair_value_usd"] = model.get("fair_value_usd")
+                model.update(disponible=False, status="no_valorable", fair_value_usd=None,
+                             margen_seguridad_pct=None, escenarios=None, accionable=False, review_block=True)
+                model["review_reasons"] = model.get("review_reasons", []) + report["blocking_reasons"]
 
     # Sella run_kind + run_id en cada payload (el feed distingue corrida completa de parcial).
     for row in rows_to_write:

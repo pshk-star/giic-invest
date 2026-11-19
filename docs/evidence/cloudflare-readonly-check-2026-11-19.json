@@ -1,0 +1,8 @@
+{
+  "status": 400,
+  "body": "{\"success\":false,\"errors\":[{\"code\":9106,\"message\":\"Missing X-Auth-Key, X-Auth-Email or Authorization headers\"}],\"messages\":[],\"result\":null}\n",
+  "credentials_available": false,
+  "production_configuration_verified": false,
+  "environment_id": "ccarenv_b64_Y2NhcmVudl9hZTI1OWVhYTk4ODA4MTkxYmNkNDZiNTQzMGRkOTY5ZA",
+  "missing_capability": "No desktop JavaScript or open_in_codex tool available to inspect an authenticated Cloudflare session"
+}

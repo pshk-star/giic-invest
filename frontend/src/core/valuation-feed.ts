@@ -25,20 +25,23 @@ function ageOk(value: unknown, now: number, maxDays: number): boolean {
 // No fallback to an older full run, even if the latest manifest or any of its rows is invalid.
 export function latestValuations(rows: ValuationRow[], run?: ValuationRun, now = Date.now()): FundValPayload {
   const resultados: Record<string, CompanyValuation> = {};
+  let research: Record<string, CompanyValuation> = {};
   const blocked = (reason: string) => {
-    for (const t of universe.tickers) resultados[t] = invalidValuation(t, reason);
+    for (const t of universe.tickers) resultados[t] = {...invalidValuation(t, reason), financial_quality:research[t]?.financial_quality};
     return {resultados, no_calibrado_a_mercado:true};
   };
   if (!run || run.run_kind !== "full" || run.universe_version !== universe.version)
     return blocked("sin corrida completa admitida");
-  if (!ageOk(run.published_at, now, FEED_POLICY.publicationHours / 24))
-    return blocked("publicación caducada o fecha inválida (máximo 96 horas)");
   const expected = [...universe.tickers].sort().join(",");
   if (!Array.isArray(run.requested_tickers) || [...run.requested_tickers].sort().join(",") !== expected)
     return blocked("manifiesto de cobertura incompleto");
   const admitted = rows.filter(r => r.run_id === run.run_id);
   if (admitted.length !== universe.tickers.length || admitted.map(r=>r.ticker).sort().join(",") !== expected)
     return blocked("publicación incompleta o duplicada: no se recuperan Fair Values anteriores");
+  research = Object.fromEntries(admitted.filter(r => (r.payload as CompanyValuation)?.ticker === r.ticker)
+    .map(r => [r.ticker,r.payload as CompanyValuation]));
+  if (!ageOk(run.published_at, now, FEED_POLICY.publicationHours / 24))
+    return blocked("publicación caducada o fecha inválida (máximo 96 horas)");
   for (const row of admitted) {
     const t = row.ticker;
     const p = row.payload as CompanyValuation & {audit_inputs?: {price_date?: string}; ttm?: {fin_ttm?: string}} | null;
@@ -47,7 +50,7 @@ export function latestValuations(rows: ValuationRow[], run?: ValuationRun, now =
       resultados[t] = invalidValuation(t, "payload gobernante inválido");
     } else if (p.status !== "no_valorable" && (!ageOk(p.audit_inputs?.price_date, now, FEED_POLICY.priceDays)
                || !ageOk(p.ttm?.fin_ttm, now, FEED_POLICY.financialDays))) {
-      resultados[t] = invalidValuation(t, "datos caducados, futuros o sin fecha: precio máximo 7 días; TTM máximo 185 días");
+      resultados[t] = {...invalidValuation(t, "datos caducados, futuros o sin fecha: precio máximo 7 días; TTM máximo 185 días"), financial_quality:p.financial_quality};
     } else {
       // A cached/admitted object also expires when reused by an Advisor calculation.
       const expiry = Math.min(Date.parse(run.published_at) + FEED_POLICY.publicationHours / 24 * DAY,
