@@ -119,3 +119,6 @@ export interface Impact {
 }
 export function amount(v: number | null | undefined, unit = 'USD') { return v == null || !Number.isFinite(v) ? 'No disponible' : new Intl.NumberFormat('es-MX', { maximumFractionDigits: 2 }).format(v) + ' ' + unit; }
 export function percent(v: number | null | undefined) { return v == null || !Number.isFinite(v) ? 'No disponible' : new Intl.NumberFormat('es-MX', { style: 'percent', maximumFractionDigits: 2 }).format(v); }
+
+export interface SavedHypothesis {id:string;label:string;snapshot_id:string;created_at:string;result:ScenarioResult;actionable:false;methodology_validated:false}
+export interface Hypotheses {hypotheses:SavedHypothesis[];actionable:false}

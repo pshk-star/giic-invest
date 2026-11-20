@@ -5,15 +5,14 @@ Ruta funcional: Dashboard → Oportunidades → Investigación → Valoración �
 Arranque con el entorno Python/dependencias existentes:
 
 ```bash
-python scripts/research_local.py --database /ruta/giic-ledger.sqlite --credentials /ruta/credenciales-privadas.json
-npm --prefix frontend run dev:workspace
+python scripts/start_investment_workspace.py --database /ruta/giic-ledger.sqlite --credentials /ruta/credenciales-privadas.json
 ```
 
 Abrir `http://127.0.0.1:5177`. Credenciales en el archivo privado del primer comando. API y sesión reales; proxy de desarrollo del mismo origen. No se incluyen contraseñas en evidencias.
 
 - Investigación: tablas FY/TTM, márgenes/capital y gráficos; fuentes y fórmulas desplegables.
 - Oportunidades: tres percentiles de igual peso (CAGR ventas FY, margen neto y FCF TTM), sin imputación de faltantes ni ajuste sectorial. Atractivo relativo no demuestra infravaloración.
-- Valoración: puente por partidas, WACC, FCFF/déficit anual, hipótesis configuradas por el usuario y sensibilidad mecánica. Los nombres conservador/base/optimista no asignan multiplicadores ni probabilidades. Simulación fijada al snapshot visto. Sin dato material, no hay FV por acción/MOS ni recomendación.
+- Valoración: hipótesis privadas guardadas por snapshot, recuperables al recargar, exportación JSON y CSV financiero trazable; puente por partidas, WACC, FCFF/déficit anual, hipótesis configuradas por el usuario y sensibilidad mecánica. Los nombres conservador/base/optimista no asignan multiplicadores ni probabilidades. Simulación fijada al snapshot visto. Sin dato material, no hay FV por acción/MOS ni recomendación.
 - Cartera: posiciones largas y caja declaradas por usuario; pesos, concentración, industrias y P/L sin dividendos/costos. Admite títulos sin cobertura y deja NAV desconocido si falta un precio o caja. Simular impacto no ejecuta ni guarda una operación. No es contabilidad transaccional de un broker.
 - Advisor: contexto de cartera, impedimentos y enlaces; recomendaciones bloqueadas.
 

@@ -87,6 +87,8 @@ def request(path, method="GET", body=None):
 
 
 original = None
+original_case_ids = set()
+new_case_id = None
 try:
     start()
     original = request("/workspace/portfolio")
@@ -98,11 +100,33 @@ try:
         "PUT",
         {"quantity": 3, "average_cost_usd": 120},
     )
+    original_case_ids = {
+        h["id"] for h in request("/workspace/companies/NVDA/hypotheses")["hypotheses"]
+    }
+    source = request("/research/NVDA")
+    v = source["research"]["financial_ledger"]["valuation"]
+    case = request(
+        "/workspace/companies/NVDA/hypotheses",
+        "POST",
+        {
+            "snapshot_id": source["snapshot_id"],
+            "label": "base",
+            "wacc": v["wacc"]["value"],
+            "growth_initial": v["growth_initial"],
+            "growth_terminal": v["assumptions"]["terminal_growth"],
+            "roiic_initial": v["assumptions"]["roiic_initial"],
+        },
+    )
+    new_case_id = case["id"]
     before = request("/workspace/portfolio")
     stop()
     start()
     after = request("/workspace/portfolio")
     assert before == after and after["positions"][0]["quantity"] == 3
+    assert any(
+        h["id"] == new_case_id and h["actionable"] is False
+        for h in request("/workspace/companies/NVDA/hypotheses")["hypotheses"]
+    )
     result = request(
         "/workspace/portfolio/impact",
         "POST",
@@ -115,6 +139,7 @@ try:
             {
                 "actual_api_starts": 2,
                 "portfolio_unchanged_across_restart": True,
+                "private_hypothesis_survived_restart": True,
                 "simulation_did_not_mutate_positions": True,
                 "synthetic_positions_isolated": True,
                 "source_quote": after["positions"][0]["quote"],
@@ -130,6 +155,8 @@ try:
     )
 finally:
     if server is not None and token and original is not None:
+        if new_case_id and new_case_id not in original_case_ids:
+            request("/workspace/hypotheses/" + new_case_id, "DELETE")
         for position in request("/workspace/portfolio")["positions"]:
             request("/workspace/portfolio/positions/" + position["ticker"], "DELETE")
         for position in original["positions"]:

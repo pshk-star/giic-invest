@@ -228,6 +228,34 @@ def test_api_positions_are_owner_isolated_and_readonly_in_production(
         ).status_code
         == 409
     )
+    case = client.post(
+        "/workspace/companies/NVDA/hypotheses",
+        json={**parameters, "snapshot_id": sid, "label": "conservador"},
+    )
+    assert case.status_code == 200
+    case_id = case.json()["id"]
+    assert case.json()["result"]["actionable"] is False
+    assert (
+        client.post(
+            "/workspace/companies/NVDA/hypotheses",
+            json={**parameters, "snapshot_id": sid, "label": "conservador"},
+        ).json()["id"]
+        == case_id
+    )
+    assert (
+        len(client.get("/workspace/companies/NVDA/hypotheses").json()["hypotheses"])
+        == 1
+    )
+    user["id"] = 2
+    assert client.get("/workspace/companies/NVDA/hypotheses").json()["hypotheses"] == []
+    assert client.delete("/workspace/hypotheses/" + case_id).status_code == 404
+    user["id"] = 1
+    assert (
+        client.get("/workspace/companies/NVDA/hypotheses").json()["hypotheses"][0][
+            "snapshot_id"
+        ]
+        == sid
+    )
     before = client.get("/workspace/portfolio").json()
     assert (
         client.post(

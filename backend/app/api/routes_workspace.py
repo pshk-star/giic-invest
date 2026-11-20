@@ -15,6 +15,7 @@ from ..db.models import (
     FinancialResearchSnapshotRow,
     ResearchWorkspacePositionRow,
     ResearchWorkspaceAccountRow,
+    ResearchWorkspaceHypothesisRow,
     UserRow,
 )
 from .deps import get_current_user
@@ -234,3 +235,93 @@ def scenario(ticker: str, data: ScenarioInput, db: Session = Depends(get_db)):
     )
     result["snapshot_id"] = row.id
     return result
+
+
+class HypothesisInput(ScenarioInput):
+    label: Literal["conservador", "base", "optimista"]
+
+
+def hypothesis_payload(row):
+    digest = hashlib.sha256(
+        f"{row.user_id}:".encode() + row.payload_json.encode()
+    ).hexdigest()
+    if digest != row.id:
+        raise HTTPException(409, "Integridad de la hipótesis privada inválida")
+    return {
+        "id": row.id,
+        "snapshot_id": row.snapshot_id,
+        "created_at": row.created_at,
+        **json.loads(row.payload_json),
+    }
+
+
+@router.get("/companies/{ticker}/hypotheses")
+def get_hypotheses(
+    ticker: str,
+    db: Session = Depends(get_db),
+    user: UserRow = Depends(get_current_user),
+):
+    rows = db.scalars(
+        select(ResearchWorkspaceHypothesisRow)
+        .where(
+            ResearchWorkspaceHypothesisRow.user_id == user.id,
+            ResearchWorkspaceHypothesisRow.ticker == ticker.upper(),
+        )
+        .order_by(
+            ResearchWorkspaceHypothesisRow.created_at.desc(),
+            ResearchWorkspaceHypothesisRow.id.desc(),
+        )
+    )
+    return {
+        "hypotheses": [hypothesis_payload(row) for row in rows],
+        "actionable": False,
+    }
+
+
+@router.post("/companies/{ticker}/hypotheses")
+def save_hypothesis(
+    ticker: str,
+    data: HypothesisInput,
+    db: Session = Depends(get_db),
+    user: UserRow = Depends(get_current_user),
+):
+    local_write_only()
+    result = scenario(ticker, ScenarioInput(**data.model_dump(exclude={"label"})), db)
+    payload = {
+        "label": data.label,
+        "result": result,
+        "actionable": False,
+        "methodology_validated": False,
+    }
+    encoded = json.dumps(
+        payload, sort_keys=True, separators=(",", ":"), allow_nan=False
+    )
+    digest = hashlib.sha256(f"{user.id}:".encode() + encoded.encode()).hexdigest()
+    row = db.get(ResearchWorkspaceHypothesisRow, digest)
+    if row is None:
+        row = ResearchWorkspaceHypothesisRow(
+            id=digest,
+            user_id=user.id,
+            ticker=ticker.upper(),
+            snapshot_id=result["snapshot_id"],
+            payload_json=encoded,
+            created_at=datetime.now(timezone.utc),
+        )
+        db.add(row)
+        db.commit()
+    return hypothesis_payload(row)
+
+
+@router.delete("/hypotheses/{hypothesis_id}")
+def delete_hypothesis(
+    hypothesis_id: str,
+    db: Session = Depends(get_db),
+    user: UserRow = Depends(get_current_user),
+):
+    local_write_only()
+    row = db.get(ResearchWorkspaceHypothesisRow, hypothesis_id)
+    if row is None or row.user_id != user.id:
+        raise HTTPException(404, "Hipótesis privada no disponible")
+    db.delete(row)
+    db.commit()
+    return {"deleted": True, "actionable": False}

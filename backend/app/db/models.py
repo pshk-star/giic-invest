@@ -135,3 +135,14 @@ class ResearchWorkspaceAccountRow(Base):
     __tablename__ = "research_workspace_accounts"
     user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), primary_key=True)
     cash_usd: Mapped[float | None] = mapped_column(Float, nullable=True)
+
+
+class ResearchWorkspaceHypothesisRow(Base):
+    """Private diagnostic hypotheses; never governing or actionable valuations."""
+    __tablename__ = "research_workspace_hypotheses"
+    id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), index=True)
+    ticker: Mapped[str] = mapped_column(String(32), index=True)
+    snapshot_id: Mapped[str] = mapped_column(ForeignKey("financial_research_snapshots.id"))
+    payload_json: Mapped[str] = mapped_column(Text)
+    created_at: Mapped[datetime] = mapped_column(DateTime, server_default=func.now())

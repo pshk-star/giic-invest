@@ -14,7 +14,7 @@ import { FinancialQualityView } from './FinancialQualityView';
 import type { CompanyValuation } from '../core/fundval';
 import type { FundamentalsPayload } from '../core/valuation';
 
-export function CompanyResearch({ticker,fund,onQuality,onRefresh,researchOnly=false,scenarioLoader,valuationPreview=false}:{ticker:string;fund:FundamentalsPayload;onQuality?:(quality:FinancialQuality|undefined)=>void;onRefresh?:()=>void;researchOnly?:boolean;scenarioLoader?:ScenarioLoader;valuationPreview?:boolean}){
+export function CompanyResearch({ticker,fund,onQuality,onRefresh,researchOnly=false,scenarioLoader,valuationPreview=false,snapshotId}:{ticker:string;fund:FundamentalsPayload;onQuality?:(quality:FinancialQuality|undefined)=>void;onRefresh?:()=>void;researchOnly?:boolean;scenarioLoader?:ScenarioLoader;valuationPreview?:boolean;snapshotId?:string}){
  const [valuation,setValuation]=useState<CompanyValuation>();
  const [error,setError]=useState<string>();
  const [loading,setLoading]=useState(true);
@@ -44,7 +44,7 @@ export function CompanyResearch({ticker,fund,onQuality,onRefresh,researchOnly=fa
    {!loading&&<p className="text-term-warn text-xs">Esta publicación todavía no incluye conciliación automática por métrica. La ficha persistida es información histórica, no evidencia de valoración validada.</p>}
    <FinancialFiche fund={fund}/>
   </section>}
-  {isFinancialLedger(ledger,ticker)&&<><FinancialHistoryChart ledger={ledger}/><FinancialStatements ledger={ledger}/></>}
+  {isFinancialLedger(ledger,ticker)&&<><FinancialHistoryChart ledger={ledger}/><FinancialStatements ledger={ledger} snapshotId={snapshotId}/></>}
   {isFinancialLedger(ledger,ticker)&&<div id={researchOnly&&!isFinancialQuality(quality,ticker)?"financials":undefined}><FinancialLedgerView key={ticker} ledger={ledger}/></div>}
   <section id="valuation">{isFinancialLedger(ledger,ticker)&&(valuationPreview?<div className="border border-term-border rounded-xl p-4"><h3>Valoración: evidencia antes de decidir</h3><p>EV indicativo: {amount(ledger.valuation.enterprise_value,ledger.currency)}. Valor por acción: {amount(ledger.valuation.fair_value_per_listed_unit_usd)}.</p><p className="text-term-warn">No existe recomendación habilitada; revisa los impedimentos y supuestos.</p><Link className="text-term-accent" to={"/valuation/"+ticker}>Explorar puente, escenarios y sensibilidad →</Link></div>:<ValuationWorkbench key={ticker} ledger={ledger} scenarioLoader={scenarioLoader}/>)}{researchOnly?<p>Este entorno contiene investigación almacenada, sin publicación gobernante. No hay recomendación accionable.</p>:<FairValue ticker={ticker} managed valuation={valuation} loadError={error}/>}</section>
   {researchOnly&&<section id="risks"><p>Los faltantes y proxies señalados impiden declarar estas valoraciones profesionales. La prueba local no certifica Supabase ni producción.</p></section>}

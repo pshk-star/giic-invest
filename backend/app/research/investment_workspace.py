@@ -190,6 +190,33 @@ def what_if(ledger, params):
             * base["wacc"]["fx_to_usd"]
         )
     return {
+        "schema_version": "user-hypothesis-v1",
+        "provenance": {
+            "financial_as_of": ledger["as_of"],
+            "ttm_start": ledger["ttm"]["start"],
+            "ttm_end": ledger["ttm"]["end"],
+            "balance_date": ledger["balance"]["period_end"],
+            "shares_outstanding": base.get("shares_outstanding"),
+            "ordinary_per_listed_unit": ledger["shares"]["ordinary_per_listed_unit"],
+            "fx_to_usd": base["wacc"].get("fx_to_usd"),
+            "equity_adjustments": {
+                k: (base.get("bridge") or {}).get(k)
+                for k in [
+                    "debt_subtracted",
+                    "cash_added",
+                    "investments_added",
+                    "noncontrolling_subtracted",
+                    "finance_leases_disclosed",
+                    "complete",
+                ]
+            },
+            "nopat_initial": value(m, "nopat"),
+            "nopat_definition": m["nopat"]["definition"],
+            "source_urls": sorted(
+                {s["url"] for s in m["nopat"].get("sources", []) if s.get("url")}
+            ),
+            "capital_assumption_source": base["assumptions"].get("source"),
+        },
         "assumptions": params,
         "enterprise_value": ev,
         "equity_value": equity,

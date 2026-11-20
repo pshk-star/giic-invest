@@ -1,0 +1,108 @@
+{
+  "increment": "private hypotheses, traceable exports and unified local startup",
+  "branch": "feat/investment-workspace",
+  "recorded_at_utc": "2026-11-20T19:55:51.569595+00:00",
+  "verification": {
+    "environment": "real local API/JWT/SQLite/browser, no interception",
+    "source": "official ingested statements; archived USD quotes 2026-11-18",
+    "positions": "synthetic user-entered test positions in isolated workspace-proof account, not investor holdings",
+    "companies": [
+      {
+        "ticker": "NVDA",
+        "score": 91.66666666666667,
+        "snapshot_id": "4a0bdeb1718b2eb356aadd35c7e8b7bbd3aa62f71b7049053d28f13750aac670"
+      },
+      {
+        "ticker": "ASML",
+        "score": 58.333333333333336,
+        "snapshot_id": "b36d75f18082dd36560c9fb2935c760a4a619953ecfc0f5b6da3c371b831387d"
+      },
+      {
+        "ticker": "TSM",
+        "score": 58.333333333333336,
+        "snapshot_id": "44d250a4faca977cd87d4bebd7149f0e163a94abc75860de8cf31313fedf7494"
+      },
+      {
+        "ticker": "META",
+        "score": 33.333333333333336,
+        "snapshot_id": "0fba26ef2eb3cc4b5769d5ce74e6e4eb790f03250d5819980f35f563901a8fde"
+      },
+      {
+        "ticker": "PFE",
+        "score": 8.333333333333334,
+        "snapshot_id": "e7a61d8b3bec6686fc99d1bc4d88c1d4972026b91760257f1573c014fa06ecea"
+      }
+    ],
+    "visits": [
+      "http://127.0.0.1:5177/dashboard",
+      "http://127.0.0.1:5177/research/NVDA",
+      "http://127.0.0.1:5177/valuation/NVDA",
+      "http://127.0.0.1:5177/risks/NVDA",
+      "http://127.0.0.1:5177/portfolio?ticker=NVDA",
+      "http://127.0.0.1:5177/portfolio?ticker=NVDA",
+      "http://127.0.0.1:5177/advisor?ticker=NVDA",
+      "http://127.0.0.1:5177/research/TSM",
+      "http://127.0.0.1:5177/research/META",
+      "http://127.0.0.1:5177/research/PFE",
+      "http://127.0.0.1:5177/research/ASML"
+    ],
+    "base_ev": 2369595486945.252,
+    "base_fv_per_share": null,
+    "scenario_actionable": false,
+    "portfolio_nav_before": 11509.600067138672,
+    "portfolio_nav_after": 11509.600067138672,
+    "simulation_persisted": false,
+    "browser_reload_persistence": true,
+    "private_hypotheses_persisted": true,
+    "exports_verified": [
+      "CSV financial statements with native currency and source hash",
+      "Unvalidated hypothesis JSON with frozen snapshot"
+    ],
+    "errors": [],
+    "external_asset_requests": [
+      "https://fonts.googleapis.com/css2?family=Saira+Semi+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&family=Fraunces:ital,opsz,wght@0,9..144,400..560;1,9..144,400..560&family=Inter:wght@400;500;600;700&display=swap",
+      "https://fonts.googleapis.com/css2?family=Saira+Semi+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&family=Fraunces:ital,opsz,wght@0,9..144,400..560;1,9..144,400..560&family=Inter:wght@400;500;600;700&display=swap",
+      "https://fonts.googleapis.com/css2?family=Saira+Semi+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&family=Fraunces:ital,opsz,wght@0,9..144,400..560;1,9..144,400..560&family=Inter:wght@400;500;600;700&display=swap",
+      "https://fonts.googleapis.com/css2?family=Saira+Semi+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&family=Fraunces:ital,opsz,wght@0,9..144,400..560;1,9..144,400..560&family=Inter:wght@400;500;600;700&display=swap",
+      "https://fonts.googleapis.com/css2?family=Saira+Semi+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&family=Fraunces:ital,opsz,wght@0,9..144,400..560;1,9..144,400..560&family=Inter:wght@400;500;600;700&display=swap",
+      "https://fonts.googleapis.com/css2?family=Saira+Semi+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&family=Fraunces:ital,opsz,wght@0,9..144,400..560;1,9..144,400..560&family=Inter:wght@400;500;600;700&display=swap",
+      "https://fonts.googleapis.com/css2?family=Saira+Semi+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&family=Fraunces:ital,opsz,wght@0,9..144,400..560;1,9..144,400..560&family=Inter:wght@400;500;600;700&display=swap"
+    ],
+    "external_data_requests": [],
+    "production_tested": false
+  },
+  "restart_verification": {
+    "actual_api_starts": 2,
+    "portfolio_unchanged_across_restart": true,
+    "private_hypothesis_survived_restart": true,
+    "simulation_did_not_mutate_positions": true,
+    "synthetic_positions_isolated": true,
+    "source_quote": {
+      "as_of": "2026-11-18",
+      "live_verified": false,
+      "price_usd": 150.9600067138672,
+      "source": "https://github.com/pshk-star/giic-invest/actions/runs/44578245033",
+      "industry": "Semiconductors & Related Devices"
+    },
+    "quantity": 3,
+    "cash_usd": 7000,
+    "production_touched": false
+  },
+  "tests": {
+    "backend_passed": 577,
+    "backend_skipped": 15,
+    "frontend_passed": 358,
+    "typescript_vite_build": "passed after correcting TSX generic ambiguity in 3cd32ec"
+  },
+  "launcher": {
+    "real_start_verified": true,
+    "sigterm_cleanup_ports_8011_5177_verified": true
+  },
+  "limits": [
+    "SQLite/JWT/browser local services; Supabase/RLS and production not validated",
+    "Official financial sources; quotes archived 2026-11-18, not live",
+    "Synthetic isolated test positions restored",
+    "All recommendations and professional per-share Fair Values blocked",
+    "No push, merge, deploy or production migrations"
+  ]
+}
