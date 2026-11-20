@@ -3,6 +3,7 @@ export interface LedgerMetric {value:number|null;unit?:string;currency?:string;d
 export interface LedgerPeriod {start:string;end:string;method:string;metrics:Record<string,LedgerMetric>;opening_balance_date?:string}
 export interface FinancialLedger {
  economic_case?:unknown;
+ economic_model?:unknown;
  schema_version:'financial-ledger-v1';ticker:string;as_of:string;currency:string;
  balance:{period_end:string;metrics:Record<string,LedgerMetric>;balance_check:Record<string,unknown>;debt_scope:string};
  ttm:LedgerPeriod|null;latest_reported:LedgerPeriod|null;annual_history:LedgerPeriod[];
