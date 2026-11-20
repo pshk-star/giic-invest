@@ -4,7 +4,7 @@ from __future__ import annotations
 from datetime import date, datetime
 
 from sqlalchemy import (Date, DateTime, Float, ForeignKey, Integer, String,
-                        Text, UniqueConstraint, func)
+                        Text, UniqueConstraint, LargeBinary, func)
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from .base import Base
@@ -100,3 +100,22 @@ class SettingsRow(Base):
     max_weight_per_asset: Mapped[float] = mapped_column(Float, default=0.25)
     max_weight_per_sector: Mapped[float] = mapped_column(Float, default=0.40)
     min_cash: Mapped[float] = mapped_column(Float, default=0.0)
+
+
+class FinancialResearchSourceRow(Base):
+    """Original public document, content addressed. Used by the local verification API."""
+    __tablename__ = "financial_research_sources"
+    sha256: Mapped[str] = mapped_column(String(64), primary_key=True)
+    url: Mapped[str] = mapped_column(Text)
+    captured_at: Mapped[datetime] = mapped_column(DateTime)
+    media_type: Mapped[str] = mapped_column(String(80))
+    content: Mapped[bytes] = mapped_column(LargeBinary)
+
+
+class FinancialResearchSnapshotRow(Base):
+    """Append-only research artifact; never a governing full-universe publication."""
+    __tablename__ = "financial_research_snapshots"
+    id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    ticker: Mapped[str] = mapped_column(String(32), index=True)
+    payload_json: Mapped[str] = mapped_column(Text)
+    created_at: Mapped[datetime] = mapped_column(DateTime, server_default=func.now())

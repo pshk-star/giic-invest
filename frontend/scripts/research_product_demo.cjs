@@ -4,6 +4,7 @@ const {spawn}=require('node:child_process');
 const fs=require('node:fs');
 const path=require('node:path');
 const bundle=require('../../docs/evidence/research-five-2026-11-19.json');
+const ledgers=process.env.GIIC_LEDGER_FIXTURE?JSON.parse(fs.readFileSync(process.env.GIIC_LEDGER_FIXTURE,'utf8')):{};
 (async()=>{
  const port=5175,root=process.cwd();
  const server=spawn(process.execPath,[path.join(root,'node_modules/vite/bin/vite.js'),'--host','127.0.0.1','--port',String(port),'--strictPort'],{env:{...process.env,VITE_SUPABASE_URL:'https://research-demo.supabase.co',VITE_SUPABASE_ANON_KEY:'local-transport-only',VITE_FF_UNIFIED:'1',VITE_FF_SCANNER:'1',VITE_FF_FUNDVAL:'1'},stdio:'ignore'});
@@ -23,7 +24,7 @@ const bundle=require('../../docs/evidence/research-five-2026-11-19.json');
    if((mode==='feed-error'&&url.pathname.endsWith('/valuation_runs'))||(mode==='fund-error'&&url.pathname.endsWith('/fundamentals'))){await route.fulfill({status:503,contentType:'application/json',body:JSON.stringify({message:'source unavailable (injected test)'})});return;}
    if(url.pathname.includes('/auth/'))data={id:uid,email:'demo-local@example.test',aud:'authenticated'};
    if(url.pathname.endsWith('/instruments'))data=Object.entries(bundle.companies).map(([ticker,c])=>({ticker,name:c.name,asset_class:'equity',currency:'USD',status:'active',sector:null}));
-   if(url.pathname.endsWith('/fundamentals'))data=Object.entries(bundle.companies).map(([ticker,c])=>({ticker,payload:{...c.fundamentals,financial_quality:c.financial_quality}}));
+   if(url.pathname.endsWith('/fundamentals'))data=Object.entries(bundle.companies).map(([ticker,c])=>({ticker,payload:{...c.fundamentals,financial_quality:c.financial_quality,financial_ledger:ledgers[ticker]}}));
    if(url.pathname.endsWith('/prices'))data=Object.entries(bundle.companies).map(([ticker,c])=>({ticker,close:c.quote_price,currency:'USD',as_of:c.quote_date}));
    // No invented positions, capital, historical series or scanner scores. No full run is fabricated.
    await route.fulfill({status:200,contentType:'application/json',body:JSON.stringify(data)});
@@ -38,6 +39,7 @@ const bundle=require('../../docs/evidence/research-five-2026-11-19.json');
   await page.getByTestId('financial-quality').waitFor();
   for(const [ticker,c] of Object.entries(bundle.companies)){
    await visit('/research/'+ticker);await page.getByTestId('financial-quality').waitFor();
+   if(ledgers[ticker]){await page.getByTestId('financial-ledger').waitFor();if(!(await page.getByTestId('financial-ledger').innerText()).includes(ledgers[ticker].balance.period_end))throw Error(ticker+' ledger missing from active Research route');}
    const quality=page.getByTestId('financial-quality');
    const row=quality.locator('[data-metric="revenue"]');
    const expected=new Intl.NumberFormat('es-MX',{maximumFractionDigits:2}).format(c.financial_quality.metrics.revenue.official.value);

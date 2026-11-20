@@ -1,3 +1,4 @@
+import type { FinancialLedger } from './financial-ledger';
 import type { FinancialQuality } from "./financial-quality";
 // Valoración relativa y lectura de fundamentales — DETERMINÍSTICO y transparente.
 // Todos los supuestos son explícitos y editables; NADA se inventa. Donde falta un dato,
@@ -5,6 +6,7 @@ import type { FinancialQuality } from "./financial-quality";
 // APROXIMACIONES con datos gratuitos (EDGAR), no consensos de analistas.
 
 export interface FundamentalsPayload {
+  financial_ledger?: FinancialLedger;
   financial_quality?:FinancialQuality;
   pe_ttm: number | null;
   eps?: number | null;            // EPS reportado (USD/ADR) → rendimiento de beneficios no circular

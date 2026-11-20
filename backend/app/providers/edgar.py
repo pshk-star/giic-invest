@@ -359,9 +359,18 @@ def parse_companyfacts(facts: dict, ticker: str,
             "generated_at":date.today().isoformat(), "currency":ccy, "metrics":{},
             "valuation_blocked":True, "blocking_reasons":[f"quality_pipeline_failed:{type(exc).__name__}"],
             "limitations":["Conciliación no disponible; datos originales conservados sin certificar."]}
+    # Pure source-linked ledger: no additional HTTP calls and no change to governing FV.
+    from ..research.statement_sources import sec_observations
+    from ..research.financial_ledger import build_financial_ledger
+    try:
+        financial_ledger = build_financial_ledger(ticker, sec_observations(facts, ccy, date.today()), ccy, adr_ratio=adr)
+    except (ValueError, KeyError, TypeError) as exc:
+        financial_ledger = {"schema_version":"financial-ledger-unavailable", "ticker":ticker,
+                            "actionable":False, "reason":str(exc)}
     return Fundamentals(
         ticker=ticker,
         financial_quality=financial_quality,
+        financial_ledger=financial_ledger,
         pe_ttm=pe_ttm,
         eps=eps_usd,                # EPS (USD por ADR): EDGAR anual o fallback TTM (ver eps_source)
         eps_basis=eps_basis,        # reported_annual (EDGAR) | ttm (fallback) | None

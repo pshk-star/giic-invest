@@ -1,0 +1,2832 @@
+{
+  "receipt": {
+    "as_of": "2026-11-20",
+    "snapshots": {
+      "NVDA": "28368499bfdce05965fc519ed3c60e110da2f1388e6d1b7ffdb78427a808d122",
+      "META": "10e720e4f75ebbec8b572cdf5d351458f4870c550014d384787980a354473e48",
+      "PFE": "7da6932ca3594a1ebe575150fb6f6e6352f25a45877c377f28fd7ba445dabd9d",
+      "TSM": "746e781211674168c32a15fb0eaf67d885adec3a348e1fa3c07e0763639a050b",
+      "ASML": "4e15400654578c2db14294da0664ef351b62b8089907a2c34c39a1a0789cdd04"
+    },
+    "sources": [
+      {
+        "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001045810.json",
+        "sha256": "19ef503a5770f5660964b3c3aea6937579d9b359da344afe6a9adf59c63d26ff",
+        "bytes": 4092966,
+        "transport": "live HTTPS",
+        "captured_at": "2026-11-20T15:27:35.287345+00:00"
+      },
+      {
+        "url": "https://nvidianews.nvidia.com/_gallery/download_pdf/6afcc55b3d633299c104d103/",
+        "sha256": "9a18609509e46dd846f7e1f9bc18445807f332314ff28c1d27b329082dab3813",
+        "bytes": 92094,
+        "transport": "live HTTPS",
+        "captured_at": "2026-11-20T15:27:35.722069+00:00"
+      },
+      {
+        "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001326801.json",
+        "sha256": "f8e539cea9d363752df2f9bb33078c19ae897ff7f34d49fe4d9a732d032b94f7",
+        "bytes": 2810958,
+        "transport": "live HTTPS",
+        "captured_at": "2026-11-20T15:27:36.079483+00:00"
+      },
+      {
+        "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000078003.json",
+        "sha256": "8f379293683cf844f7305fbf11e15716090a9cfe2a2af9cc0ef35bb4d77c6bce",
+        "bytes": 5107152,
+        "transport": "live HTTPS",
+        "captured_at": "2026-11-20T15:27:36.606005+00:00"
+      },
+      {
+        "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001046179.json",
+        "sha256": "d3ebb91e3ad78c9482e238c4db36df60b295a3b49ca137774706f4f5e526044a",
+        "bytes": 911248,
+        "transport": "live HTTPS",
+        "captured_at": "2026-11-20T15:27:37.004505+00:00"
+      },
+      {
+        "url": "https://investor.tsmc.com/english/encrypt/files/encrypt_file/reports/2026-10/3a94d1034b9e6b22446b674f7aaf3d088a12a193/FS.pdf",
+        "sha256": "05cf01194e35c87d45b4c254a6b04ea0a4cf48af192451caebd3b3046c8d9928",
+        "bytes": 67770,
+        "transport": "live HTTPS",
+        "captured_at": "2026-11-20T15:27:38.228033+00:00"
+      },
+      {
+        "url": "https://investor.tsmc.com/english/encrypt/files/encrypt_file/reports/2025-10/5db3e377172cf60a48e4a3a2d7fb46963789ec51/FS.pdf",
+        "sha256": "8f93fe3b99b63bb78535a1b8bc7b24c973a6686cc1d1a8de45b18cfc32b46aeb",
+        "bytes": 87142,
+        "transport": "live HTTPS",
+        "captured_at": "2026-11-20T15:27:39.961807+00:00"
+      },
+      {
+        "url": "https://investor.tsmc.com/english/encrypt/files/encrypt_file/reports/2026-02/cb73d5f4e019a8f6d7a494a0f8f6c6da2dfc4ee2/FS.pdf",
+        "sha256": "c669bb64a531e615be1da826d11071f267581f81e444b58087c4c83ef45e0bcd",
+        "bytes": 126686,
+        "transport": "live HTTPS",
+        "captured_at": "2026-11-20T15:27:41.736978+00:00"
+      },
+      {
+        "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000937966.json",
+        "sha256": "28be6fd0f5608350ec396ae5d5097e45da95f4f29ad3fbd19aac328a15cce3d4",
+        "bytes": 1837771,
+        "transport": "live HTTPS",
+        "captured_at": "2026-11-20T15:27:42.092364+00:00"
+      },
+      {
+        "url": "https://www.investor.asml.com/static-files/d310262b-d037-485d-83b5-92c93cc462f0",
+        "sha256": "562ba8423b4cdb74f48c0d033f9c1571c314f525f252cffce245ad532b03e2a9",
+        "bytes": 1369295,
+        "transport": "live HTTPS",
+        "captured_at": "2026-11-20T15:27:43.175935+00:00"
+      }
+    ],
+    "production_modified": false
+  },
+  "companies": {
+    "NVDA": {
+      "snapshot_id": "28368499bfdce05965fc519ed3c60e110da2f1388e6d1b7ffdb78427a808d122",
+      "currency": "USD",
+      "balance_end": "2026-10-25",
+      "balance_check": {
+        "definition": "Identidad con cifras originales; tolerancia solo de precisi\u00f3n documental/numeraci\u00f3n.",
+        "passed": true,
+        "residual": 0.0,
+        "tolerance": 1500000.0
+      },
+      "balance_metrics": {
+        "assets": {
+          "value": 372188000000.0,
+          "quality": "reported",
+          "definition": "assets",
+          "period_end": "2026-10-25"
+        },
+        "cash": {
+          "value": 29089000000.0,
+          "quality": "reported",
+          "definition": "cash",
+          "period_end": "2026-10-25"
+        },
+        "current_assets": {
+          "value": 221994000000.0,
+          "quality": "reported",
+          "definition": "current_assets",
+          "period_end": "2026-10-25"
+        },
+        "current_liabilities": {
+          "value": 54361000000.0,
+          "quality": "reported",
+          "definition": "current_liabilities",
+          "period_end": "2026-10-25"
+        },
+        "debt_current": {
+          "value": 0.0,
+          "quality": "reported",
+          "definition": "debt_current",
+          "period_end": "2026-10-25"
+        },
+        "debt_noncurrent": {
+          "value": 32371000000.0,
+          "quality": "reported",
+          "definition": "debt_noncurrent",
+          "period_end": "2026-10-25"
+        },
+        "debt_total": {
+          "value": null,
+          "quality": "missing",
+          "definition": "Dato no disponible",
+          "period_end": null
+        },
+        "equity_parent": {
+          "value": 266666000000.0,
+          "quality": "reported",
+          "definition": "equity_parent",
+          "period_end": "2026-10-25"
+        },
+        "equity_total": {
+          "value": 266666000000.0,
+          "quality": "reported",
+          "definition": "equity_total",
+          "period_end": "2026-10-25"
+        },
+        "finance_leases": {
+          "value": null,
+          "quality": "missing",
+          "definition": "Dato no disponible",
+          "period_end": null
+        },
+        "finance_leases_current": {
+          "value": null,
+          "quality": "missing",
+          "definition": "Dato no disponible",
+          "period_end": null
+        },
+        "finance_leases_noncurrent": {
+          "value": null,
+          "quality": "missing",
+          "definition": "Dato no disponible",
+          "period_end": null
+        },
+        "financial_debt": {
+          "value": 32371000000.0,
+          "quality": "derived",
+          "definition": "Deuda corriente + deuda no corriente",
+          "period_end": "2026-10-25"
+        },
+        "ic": {
+          "value": 245525000000.0,
+          "quality": "estimated",
+          "definition": "Equity total + deuda identificada \u2212 caja \u2212 inversiones corrientes",
+          "period_end": "2026-10-25"
+        },
+        "inventory": {
+          "value": 39724000000.0,
+          "quality": "reported",
+          "definition": "inventory",
+          "period_end": "2026-10-25"
+        },
+        "investments_current": {
+          "value": 24423000000.0,
+          "quality": "reported",
+          "definition": "investments_current",
+          "period_end": "2026-10-25"
+        },
+        "leases_finance": {
+          "value": null,
+          "quality": "missing",
+          "definition": "Lease financiero corriente + no corriente",
+          "period_end": "2026-10-25"
+        },
+        "leases_ifrs_total": {
+          "value": null,
+          "quality": "missing",
+          "definition": "Dato no disponible",
+          "period_end": null
+        },
+        "leases_operating": {
+          "value": null,
+          "quality": "missing",
+          "definition": "Lease operativo corriente + no corriente",
+          "period_end": "2026-10-25"
+        },
+        "liabilities": {
+          "value": 105522000000.0,
+          "quality": "reported",
+          "definition": "liabilities",
+          "period_end": "2026-10-25"
+        },
+        "lt_debt_current": {
+          "value": null,
+          "quality": "missing",
+          "definition": "Dato no disponible",
+          "period_end": null
+        },
+        "nci": {
+          "value": null,
+          "quality": "missing",
+          "definition": "Dato no disponible",
+          "period_end": null
+        },
+        "net_debt_identified": {
+          "value": 3282000000.0,
+          "quality": "derived",
+          "definition": "Deuda identificada \u2212 caja (inversiones separadas)",
+          "period_end": "2026-10-25"
+        },
+        "nwc_core": {
+          "value": 99683000000.0,
+          "quality": "derived",
+          "definition": "Cuentas por cobrar + inventario \u2212 cuentas por pagar",
+          "period_end": "2026-10-25"
+        },
+        "nwc_proxy": {
+          "value": 114121000000.0,
+          "quality": "estimated",
+          "definition": "Activos corrientes \u2212 caja \u2212 inversiones \u2212 pasivos corrientes + deuda corriente",
+          "period_end": "2026-10-25"
+        },
+        "operating_leases_current": {
+          "value": null,
+          "quality": "missing",
+          "definition": "Dato no disponible",
+          "period_end": null
+        },
+        "operating_leases_noncurrent": {
+          "value": 5777000000.0,
+          "quality": "reported",
+          "definition": "operating_leases_noncurrent",
+          "period_end": "2026-10-25"
+        },
+        "payables": {
+          "value": 21074000000.0,
+          "quality": "reported",
+          "definition": "payables",
+          "period_end": "2026-10-25"
+        },
+        "receivables": {
+          "value": 81033000000.0,
+          "quality": "reported",
+          "definition": "receivables",
+          "period_end": "2026-10-25"
+        },
+        "short_borrowings": {
+          "value": null,
+          "quality": "missing",
+          "definition": "Dato no disponible",
+          "period_end": null
+        }
+      },
+      "ttm": {
+        "start": "2025-10-27",
+        "end": "2026-10-25",
+        "source_periods": {
+          "annual": [
+            "2025-01-27",
+            "2026-01-25"
+          ],
+          "current": [
+            "2026-01-26",
+            "2026-10-25"
+          ],
+          "previous": [
+            "2025-01-27",
+            "2025-10-26"
+          ]
+        },
+        "metrics": {
+          "average_ic": {
+            "value": 156140500000.0,
+            "unit": "USD",
+            "quality": "estimated",
+            "definition": "(IC inicial + IC final) / 2"
+          },
+          "capex": {
+            "value": 10140000000.0,
+            "unit": "USD",
+            "quality": "derived",
+            "definition": "FY + YTD actual \u2212 YTD previo (misma moneda y ejercicio fiscal)"
+          },
+          "cash_bridge": {
+            "value": null,
+            "unit": "USD",
+            "quality": "missing",
+            "definition": "CFO + flujo inversor + flujo de financiaci\u00f3n + efecto FX"
+          },
+          "cash_bridge_residual": {
+            "value": null,
+            "unit": "USD",
+            "quality": "missing",
+            "definition": "\u0394caja del balance \u2212 puente de flujos reportados"
+          },
+          "cash_change": {
+            "value": 17603000000.0,
+            "unit": "USD",
+            "quality": "derived",
+            "definition": "Caja final \u2212 caja inicial"
+          },
+          "cashflow_adjustments_unallocated": {
+            "value": -71584000000.0,
+            "unit": "USD",
+            "quality": "derived",
+            "definition": "CFO \u2212 utilidad neta \u2212 D&A"
+          },
+          "cashflow_residual": {
+            "value": null,
+            "unit": "USD",
+            "quality": "missing",
+            "definition": "FCFF contable \u2212 FCFF desde CFO"
+          },
+          "cf_wc": {
+            "value": null,
+            "unit": "USD",
+            "quality": "missing",
+            "definition": "FY + YTD actual \u2212 YTD previo (misma moneda y ejercicio fiscal)"
+          },
+          "cff": {
+            "value": null,
+            "unit": "USD",
+            "quality": "missing",
+            "definition": "FY + YTD actual \u2212 YTD previo (misma moneda y ejercicio fiscal)"
+          },
+          "cfi": {
+            "value": null,
+            "unit": "USD",
+            "quality": "missing",
+            "definition": "FY + YTD actual \u2212 YTD previo (misma moneda y ejercicio fiscal)"
+          },
+          "debt_issued": {
+            "value": null,
+            "unit": "USD",
+            "quality": "missing",
+            "definition": "FY + YTD actual \u2212 YTD previo (misma moneda y ejercicio fiscal)"
+          },
+          "debt_repaid": {
+            "value": 1000000000.0,
+            "unit": "USD",
+            "quality": "derived",
+            "definition": "FY + YTD actual \u2212 YTD previo (misma moneda y ejercicio fiscal)"
+          },
+          "delta_nwc": {
+            "value": 83313000000.0,
+            "unit": "USD",
+            "quality": "estimated",
+            "definition": "NWC proxy final \u2212 NWC proxy inicial"
+          },
+          "dna": {
+            "value": 4190000000.0,
+            "unit": "USD",
+            "quality": "derived",
+            "definition": "FY + YTD actual \u2212 YTD previo (misma moneda y ejercicio fiscal)"
+          },
+          "ebit": {
+            "value": 239090000000.0,
+            "unit": "USD",
+            "quality": "derived",
+            "definition": "FY + YTD actual \u2212 YTD previo (misma moneda y ejercicio fiscal)"
+          },
+          "fcf": {
+            "value": 148723000000.0,
+            "unit": "USD",
+            "quality": "derived",
+            "definition": "CFO \u2212 CAPEX en efectivo"
+          },
+          "fcfe": {
+            "value": null,
+            "unit": "USD",
+            "quality": "missing",
+            "definition": "CFO \u2212 CAPEX + financiaci\u00f3n neta identificada"
+          },
+          "fcff": {
+            "value": 110481433231.79175,
+            "unit": "USD",
+            "quality": "estimated",
+            "definition": "NOPAT + D&A \u2212 CAPEX \u2212 \u0394NWC proxy"
+          },
+          "fcff_cashflow": {
+            "value": null,
+            "unit": "USD",
+            "quality": "missing",
+            "definition": "CFO \u2212 CAPEX + inter\u00e9s despu\u00e9s de impuestos"
+          },
+          "fx_cash": {
+            "value": null,
+            "unit": "USD",
+            "quality": "missing",
+            "definition": "FY + YTD actual \u2212 YTD previo (misma moneda y ejercicio fiscal)"
+          },
+          "interest_after_tax": {
+            "value": null,
+            "unit": "USD",
+            "quality": "missing",
+            "definition": "Gasto por inter\u00e9s \u00d7 (1 \u2212 tasa efectiva); no Kd marginal"
+          },
+          "interest_expense": {
+            "value": null,
+            "unit": "USD",
+            "quality": "missing",
+            "definition": "FY + YTD actual \u2212 YTD previo (misma moneda y ejercicio fiscal)"
+          },
+          "interest_paid": {
+            "value": null,
+            "unit": "USD",
+            "quality": "missing",
+            "definition": "FY + YTD actual \u2212 YTD previo (misma moneda y ejercicio fiscal)"
+          },
+          "net_borrowing": {
+            "value": null,
+            "unit": "USD",
+            "quality": "missing",
+            "definition": "Deuda emitida \u2212 principal reembolsado identificado"
+          },
+          "net_income": {
+            "value": 226257000000.0,
+            "unit": "USD",
+            "quality": "derived",
+            "definition": "FY + YTD actual \u2212 YTD previo (misma moneda y ejercicio fiscal)"
+          },
+          "nopat": {
+            "value": 199744433231.79175,
+            "unit": "USD",
+            "quality": "estimated",
+            "definition": "EBIT \u00d7 (1 \u2212 tasa efectiva reportada)"
+          },
+          "ocf": {
+            "value": 158863000000.0,
+            "unit": "USD",
+            "quality": "derived",
+            "definition": "FY + YTD actual \u2212 YTD previo (misma moneda y ejercicio fiscal)"
+          },
+          "pretax": {
+            "value": 270825000000.0,
+            "unit": "USD",
+            "quality": "derived",
+            "definition": "FY + YTD actual \u2212 YTD previo (misma moneda y ejercicio fiscal)"
+          },
+          "reinvestment": {
+            "value": 89263000000.0,
+            "unit": "USD",
+            "quality": "estimated",
+            "definition": "CAPEX \u2212 D&A + \u0394NWC proxy"
+          },
+          "revenue": {
+            "value": 361808000000.0,
+            "unit": "USD",
+            "quality": "derived",
+            "definition": "FY + YTD actual \u2212 YTD previo (misma moneda y ejercicio fiscal)"
+          },
+          "roic": {
+            "value": 1.2792608787072652,
+            "unit": "ratio",
+            "quality": "estimated",
+            "definition": "NOPAT del per\u00edodo / capital invertido medio, sin floor/cap; no anualizado"
+          },
+          "sbc": {
+            "value": null,
+            "unit": "USD",
+            "quality": "missing",
+            "definition": "FY + YTD actual \u2212 YTD previo (misma moneda y ejercicio fiscal)"
+          },
+          "shares_basic": {
+            "value": 24221000000.0,
+            "unit": "shares",
+            "quality": "derived",
+            "definition": "Promedio ponderado por d\u00edas: FY + YTD actual \u2212 YTD previo; no suma de promedios"
+          },
+          "shares_diluted": {
+            "value": 24322750000.0,
+            "unit": "shares",
+            "quality": "derived",
+            "definition": "Promedio ponderado por d\u00edas: FY + YTD actual \u2212 YTD previo; no suma de promedios"
+          },
+          "tax": {
+            "value": 44568000000.0,
+            "unit": "USD",
+            "quality": "derived",
+            "definition": "FY + YTD actual \u2212 YTD previo (misma moneda y ejercicio fiscal)"
+          },
+          "tax_rate": {
+            "value": 0.16456383273331487,
+            "unit": "ratio",
+            "quality": "derived",
+            "definition": "Gasto fiscal / beneficio antes de impuestos"
+          }
+        }
+      },
+      "valuation": {
+        "actionable": false,
+        "assumptions": {
+          "beta": 1.7,
+          "erp": 0.048,
+          "fx_to_usd": 1.0,
+          "horizon": 10,
+          "kd_pre_tax": 0.052000000000000005,
+          "methodology_validated": false,
+          "params_date": "2026-11",
+          "risk_free": 0.042,
+          "roiic_initial": 0.15,
+          "source": "Par\u00e1metros manuales heredados de valuation_engine.py (SHA P0 69819ae); no fuentes de mercado verificadas hoy.",
+          "source_url": "https://github.com/pshk-star/giic-invest/blob/69819ae3cca1ecebe9a3708568de86ee8a556586/backend/app/research/valuation_engine.py",
+          "terminal_growth": 0.025
+        },
+        "blocking_reasons": [
+          "Puente de equity incompleto: inversi\u00f3n, minoritarios o inclusi\u00f3n de leases financieros no conciliados; no se publica FV por acci\u00f3n"
+        ],
+        "bridge": {
+          "cash_added": 29089000000.0,
+          "complete": false,
+          "debt_subtracted": 32371000000.0,
+          "enterprise_value": 2369595486945.252,
+          "finance_leases_disclosed": null,
+          "investments_added": 24423000000.0,
+          "lease_inclusion_in_debt": "requires source classification; not automatically added again",
+          "noncontrolling_subtracted": null
+        },
+        "denominator_policy": "\u00daltima cantidad ordinaria vigente conocida; no es promedio diluido ni modelo de diluci\u00f3n futura",
+        "enterprise_value": 2369595486945.252,
+        "equity_before_unverified_adjustments": 2390736486945.252,
+        "equity_value": null,
+        "explicit_pv": 360726441454.47095,
+        "fair_value_per_listed_unit_usd": null,
+        "fcff_initial_projected": -133162955487.86118,
+        "growth_initial": 0.25,
+        "growth_terminal": 0.025,
+        "limitations": [
+          "DCF indicativo; supuestos de crecimiento/ROIIC y costes de capital no validados econ\u00f3micamente.",
+          "Leases operativos: gasto operativo, sin segunda deducci\u00f3n autom\u00e1tica en EV. Financiados se muestran aparte; verificar inclusi\u00f3n en deuda.",
+          "Denominador por t\u00edtulo: acciones vigentes; diluidas ponderadas son una medida de EPS, no una cantidad vigente.",
+          "SBC/diluci\u00f3n futura, caja operativa y otros derechos sobre equity requieren pol\u00edticas econ\u00f3micas adicionales."
+        ],
+        "listed_unit_ratio": 1,
+        "method": "FCFF",
+        "methodology_validated": false,
+        "projection": [
+          {
+            "fcff": -166453694359.82648,
+            "growth": 0.25,
+            "nopat": 249680541539.7397,
+            "present_value": -148236459942.43063,
+            "reinvestment": 416134235899.56616,
+            "roiic_assumed": 0.15,
+            "year": 1
+          },
+          {
+            "fcff": -142955679626.14996,
+            "growth": 0.225,
+            "nopat": 305858663386.18115,
+            "present_value": -113376907634.94772,
+            "reinvestment": 448814343012.3311,
+            "roiic_assumed": 0.15333333333333332,
+            "year": 2
+          },
+          {
+            "fcff": -101519045719.6687,
+            "growth": 0.2,
+            "nopat": 367030396063.41736,
+            "present_value": -71702172743.55708,
+            "reinvestment": 468549441783.08606,
+            "roiic_assumed": 0.15666666666666665,
+            "year": 3
+          },
+          {
+            "fcff": -40430692066.36072,
+            "growth": 0.175,
+            "nopat": 431260715374.51544,
+            "present_value": -25430655873.71443,
+            "reinvestment": 471691407440.87616,
+            "roiic_assumed": 0.16,
+            "year": 4
+          },
+          {
+            "fcff": 40485699810.66876,
+            "growth": 0.15,
+            "nopat": 495949822680.69275,
+            "present_value": 22678254918.651543,
+            "reinvestment": 455464122870.024,
+            "roiic_assumed": 0.16333333333333333,
+            "year": 5
+          },
+          {
+            "fcff": 139485887628.94482,
+            "growth": 0.125,
+            "nopat": 557943550515.7793,
+            "present_value": 69582471275.18709,
+            "reinvestment": 418457662886.8345,
+            "roiic_assumed": 0.16666666666666666,
+            "year": 6
+          },
+          {
+            "fcff": 252715608174.79425,
+            "growth": 0.09999999999999998,
+            "nopat": 613737905567.3573,
+            "present_value": 112269875369.28522,
+            "reinvestment": 361022297392.56305,
+            "roiic_assumed": 0.16999999999999998,
+            "year": 7
+          },
+          {
+            "fcff": 374291602505.8618,
+            "growth": 0.07500000000000001,
+            "nopat": 659768248484.909,
+            "present_value": 148082198970.8193,
+            "reinvestment": 285476645979.04724,
+            "roiic_assumed": 0.17333333333333334,
+            "year": 8
+          },
+          {
+            "fcff": 496693454991.46936,
+            "growth": 0.04999999999999999,
+            "nopat": 692756660909.1545,
+            "present_value": 175001916613.45624,
+            "reinvestment": 196063205917.6852,
+            "roiic_assumed": 0.17666666666666667,
+            "year": 9
+          },
+          {
+            "fcff": 611453969455.2328,
+            "growth": 0.025000000000000022,
+            "nopat": 710075577431.8833,
+            "present_value": 191857920501.7215,
+            "reinvestment": 98621607976.65056,
+            "roiic_assumed": 0.18,
+            "year": 10
+          }
+        ],
+        "reinvestment_rate_initial": 1.6666666666666667,
+        "shares_date": "2026-08-21",
+        "shares_outstanding": {
+          "currency": null,
+          "definition": "shares_outstanding",
+          "inputs": [],
+          "known_at": "2026-08-26",
+          "metric": "shares_outstanding",
+          "notes": [],
+          "period_end": "2026-08-21",
+          "period_start": null,
+          "precision": null,
+          "priority": 10,
+          "published_at": "2026-08-26",
+          "quality": "reported",
+          "raw_value": 24100000000,
+          "source": {
+            "accession": "0001045810-26-000075",
+            "concept": "EntityCommonStockSharesOutstanding",
+            "kind": "SEC cover",
+            "sha256": "19ef503a5770f5660964b3c3aea6937579d9b359da344afe6a9adf59c63d26ff",
+            "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/"
+          },
+          "sources": [
+            {
+              "accession": "0001045810-26-000075",
+              "concept": "EntityCommonStockSharesOutstanding",
+              "kind": "SEC cover",
+              "sha256": "19ef503a5770f5660964b3c3aea6937579d9b359da344afe6a9adf59c63d26ff",
+              "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/"
+            }
+          ],
+          "unit": "shares",
+          "value": 24100000000
+        },
+        "status": "partial_equity_bridge",
+        "terminal": {
+          "definition": "FCFF a\u00f1o n+1 / (WACC \u2212 g), descontado al presente; ROIIC terminal supuesto heredado",
+          "fcff_next_year": 626740318691.6136,
+          "growth": 0.025,
+          "nopat_next_year": 727827466867.6803,
+          "present_value": 2008869045490.781,
+          "roiic_assumed": 0.18,
+          "undiscounted_value": 6402294722933.0625,
+          "weight_in_ev": 0.8477687675209498
+        },
+        "terminal_pv": 2008869045490.781,
+        "terminal_weight": 0.8477687675209498,
+        "wacc": {
+          "beta": 1.7,
+          "currency": "USD",
+          "debt_reporting_currency": 32371000000.0,
+          "debt_weight": 0.008819217228849752,
+          "equity_weight": 0.9911807827711503,
+          "erp": 0.048,
+          "fx_to_usd": 1.0,
+          "historical_interest_over_debt": null,
+          "kd_after_tax": 0.04344268069786763,
+          "kd_pre_tax": 0.052000000000000005,
+          "ke": 0.12360000000000002,
+          "market_cap_reporting_currency": 3638136161804.199,
+          "quote": {
+            "as_of": "2026-11-18",
+            "price_usd": 150.9600067138672,
+            "source": "Read-only archived governing run; not a live quote"
+          },
+          "risk_free": 0.042,
+          "source": "Par\u00e1metros manuales heredados de valuation_engine.py (SHA P0 69819ae); no fuentes de mercado verificadas hoy.",
+          "tax_shield_proxy": 0.16456383273331487,
+          "value": 0.12289307518859224
+        }
+      },
+      "source_receipts": [
+        {
+          "bytes": 4092966,
+          "captured_at": "2026-11-20T15:27:35.287345+00:00",
+          "sha256": "19ef503a5770f5660964b3c3aea6937579d9b359da344afe6a9adf59c63d26ff",
+          "transport": "live HTTPS",
+          "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001045810.json"
+        },
+        {
+          "bytes": 92094,
+          "captured_at": "2026-11-20T15:27:35.722069+00:00",
+          "sha256": "9a18609509e46dd846f7e1f9bc18445807f332314ff28c1d27b329082dab3813",
+          "transport": "live HTTPS",
+          "url": "https://nvidianews.nvidia.com/_gallery/download_pdf/6afcc55b3d633299c104d103/"
+        }
+      ]
+    },
+    "META": {
+      "snapshot_id": "10e720e4f75ebbec8b572cdf5d351458f4870c550014d384787980a354473e48",
+      "currency": "USD",
+      "balance_end": "2026-09-30",
+      "balance_check": {
+        "definition": "Identidad con cifras originales; tolerancia solo de precisi\u00f3n documental/numeraci\u00f3n.",
+        "passed": true,
+        "residual": 0.0,
+        "tolerance": 0.478836
+      },
+      "balance_metrics": {
+        "assets": {
+          "value": 478836000000.0,
+          "quality": "reported",
+          "definition": "assets",
+          "period_end": "2026-09-30"
+        },
+        "cash": {
+          "value": 11222000000.0,
+          "quality": "reported",
+          "definition": "cash",
+          "period_end": "2026-09-30"
+        },
+        "current_assets": {
+          "value": 119900000000.0,
+          "quality": "reported",
+          "definition": "current_assets",
+          "period_end": "2026-09-30"
+        },
+        "current_liabilities": {
+          "value": 63011000000.0,
+          "quality": "reported",
+          "definition": "current_liabilities",
+          "period_end": "2026-09-30"
+        },
+        "debt_current": {
+          "value": null,
+          "quality": "missing",
+          "definition": "Dato no disponible",
+          "period_end": null
+        },
+        "debt_noncurrent": {
+          "value": 80922000000.0,
+          "quality": "reported",
+          "definition": "debt_noncurrent",
+          "period_end": "2026-09-30"
+        },
+        "debt_total": {
+          "value": null,
+          "quality": "missing",
+          "definition": "Dato no disponible",
+          "period_end": null
+        },
+        "equity_parent": {
+          "value": 272386000000.0,
+          "quality": "reported",
+          "definition": "equity_parent",
+          "period_end": "2026-09-30"
+        },
+        "equity_total": {
+          "value": 272386000000.0,
+          "quality": "reported",
+          "definition": "equity_total",
+          "period_end": "2026-09-30"
+        },
+        "finance_leases": {
+          "value": null,
+          "quality": "missing",
+          "definition": "Dato no disponible",
+          "period_end": null
+        },
+        "finance_leases_current": {
+          "value": null,
+          "quality": "missing",
+          "definition": "Dato no disponible",
+          "period_end": null
+        },
+        "finance_leases_noncurrent": {
+          "value": null,
+          "quality": "missing",
+          "definition": "Dato no disponible",
+          "period_end": null
+        },
+        "financial_debt": {
+          "value": 83669000000.0,
+          "quality": "estimated",
+          "definition": "Subtotal de deuda de largo plazo, incluida su parte corriente",
+          "period_end": "2026-09-30"
+        },
+        "ic": {
+          "value": 273606000000.0,
+          "quality": "estimated",
+          "definition": "Equity total + deuda identificada \u2212 caja \u2212 inversiones corrientes",
+          "period_end": "2026-09-30"
+        },
+        "inventory": {
+          "value": null,
+          "quality": "missing",
+          "definition": "Dato no disponible",
+          "period_end": null
+        },
+        "investments_current": {
+          "value": 71227000000.0,
+          "quality": "reported",
+          "definition": "investments_current",
+          "period_end": "2026-09-30"
+        },
+        "leases_finance": {
+          "value": null,
+          "quality": "missing",
+          "definition": "Lease financiero corriente + no corriente",
+          "period_end": "2026-09-30"
+        },
+        "leases_ifrs_total": {
+          "value": null,
+          "quality": "missing",
+          "definition": "Dato no disponible",
+          "period_end": null
+        },
+        "leases_operating": {
+          "value": 31173000000.0,
+          "quality": "derived",
+          "definition": "Lease operativo corriente + no corriente",
+          "period_end": "2026-09-30"
+        },
+        "liabilities": {
+          "value": 206450000000.0,
+          "quality": "reported",
+          "definition": "liabilities",
+          "period_end": "2026-09-30"
+        },
+        "lt_debt_current": {
+          "value": 2747000000.0,
+          "quality": "reported",
+          "definition": "lt_debt_current",
+          "period_end": "2026-09-30"
+        },
+        "nci": {
+          "value": null,
+          "quality": "missing",
+          "definition": "Dato no disponible",
+          "period_end": null
+        },
+        "net_debt_identified": {
+          "value": 72447000000.0,
+          "quality": "estimated",
+          "definition": "Deuda identificada \u2212 caja (inversiones separadas)",
+          "period_end": "2026-09-30"
+        },
+        "nwc_core": {
+          "value": null,
+          "quality": "missing",
+          "definition": "Cuentas por cobrar + inventario \u2212 cuentas por pagar",
+          "period_end": "2026-09-30"
+        },
+        "nwc_proxy": {
+          "value": null,
+          "quality": "missing",
+          "definition": "Activos corrientes \u2212 caja \u2212 inversiones \u2212 pasivos corrientes + deuda corriente",
+          "period_end": "2026-09-30"
+        },
+        "operating_leases_current": {
+          "value": 2522000000.0,
+          "quality": "reported",
+          "definition": "operating_leases_current",
+          "period_end": "2026-09-30"
+        },
+        "operating_leases_noncurrent": {
+          "value": 28651000000.0,
+          "quality": "reported",
+          "definition": "operating_leases_noncurrent",
+          "period_end": "2026-09-30"
+        },
+        "payables": {
+          "value": 19097000000.0,
+          "quality": "reported",
+          "definition": "payables",
+          "period_end": "2026-09-30"
+        },
+        "receivables": {
+          "value": 22716000000.0,
+          "quality": "reported",
+          "definition": "receivables",
+          "period_end": "2026-09-30"
+        },
+        "short_borrowings": {
+          "value": null,
+          "quality": "missing",
+          "definition": "Dato no disponible",
+          "period_end": null
+        }
+      },
+      "ttm": {
+        "start": "2025-10-01",
+        "end": "2026-09-30",
+        "source_periods": {
+          "annual": [
+            "2025-01-01",
+            "2025-12-31"
+          ],
+          "current": [
+            "2026-01-01",
+            "2026-09-30"
+          ],
+          "previous": [
+            "2025-01-01",
+            "2025-09-30"
+          ]
+        },
+        "metrics": {
+          "average_ic": {
+            "value": null,
+            "unit": "USD",
+            "quality": "missing",
+            "definition": "(IC inicial + IC final) / 2"
+          },
+          "capex": {
+            "value": 104438000000.0,
+            "unit": "USD",
+            "quality": "derived",
+            "definition": "FY + YTD actual \u2212 YTD previo (misma moneda y ejercicio fiscal)"
+          },
+          "cash_bridge": {
+            "value": 12413000000.0,
+            "unit": "USD",
+            "quality": "derived",
+            "definition": "CFO + flujo inversor + flujo de financiaci\u00f3n + efecto FX"
+          },
+          "cash_bridge_residual": {
+            "value": -11378000000.0,
+            "unit": "USD",
+            "quality": "derived",
+            "definition": "\u0394caja del balance \u2212 puente de flujos reportados"
+          },
+          "cash_change": {
+            "value": 1035000000.0,
+            "unit": "USD",
+            "quality": "derived",
+            "definition": "Caja final \u2212 caja inicial"
+          },
+          "cashflow_adjustments_unallocated": {
+            "value": 32918000000.0,
+            "unit": "USD",
+            "quality": "derived",
+            "definition": "CFO \u2212 utilidad neta \u2212 D&A"
+          },
+          "cashflow_residual": {
+            "value": null,
+            "unit": "USD",
+            "quality": "missing",
+            "definition": "FCFF contable \u2212 FCFF desde CFO"
+          },
+          "cf_wc": {
+            "value": null,
+            "unit": "USD",
+            "quality": "missing",
+            "definition": "FY + YTD actual \u2212 YTD previo (misma moneda y ejercicio fiscal)"
+          },
+          "cff": {
+            "value": 27831000000.0,
+            "unit": "USD",
+            "quality": "derived",
+            "definition": "FY + YTD actual \u2212 YTD previo (misma moneda y ejercicio fiscal)"
+          },
+          "cfi": {
+            "value": -148496000000.0,
+            "unit": "USD",
+            "quality": "derived",
+            "definition": "FY + YTD actual \u2212 YTD previo (misma moneda y ejercicio fiscal)"
+          },
+          "debt_issued": {
+            "value": 54816000000.0,
+            "unit": "USD",
+            "quality": "derived",
+            "definition": "FY + YTD actual \u2212 YTD previo (misma moneda y ejercicio fiscal)"
+          },
+          "debt_repaid": {
+            "value": null,
+            "unit": "USD",
+            "quality": "missing",
+            "definition": "FY + YTD actual \u2212 YTD previo (misma moneda y ejercicio fiscal)"
+          },
+          "delta_nwc": {
+            "value": null,
+            "unit": "USD",
+            "quality": "missing",
+            "definition": "NWC proxy final \u2212 NWC proxy inicial"
+          },
+          "dna": {
+            "value": 24920000000.0,
+            "unit": "USD",
+            "quality": "derived",
+            "definition": "FY + YTD actual \u2212 YTD previo (misma moneda y ejercicio fiscal)"
+          },
+          "ebit": {
+            "value": 79380000000.0,
+            "unit": "USD",
+            "quality": "derived",
+            "definition": "FY + YTD actual \u2212 YTD previo (misma moneda y ejercicio fiscal)"
+          },
+          "fcf": {
+            "value": 28649000000.0,
+            "unit": "USD",
+            "quality": "derived",
+            "definition": "CFO \u2212 CAPEX en efectivo"
+          },
+          "fcfe": {
+            "value": null,
+            "unit": "USD",
+            "quality": "missing",
+            "definition": "CFO \u2212 CAPEX + financiaci\u00f3n neta identificada"
+          },
+          "fcff": {
+            "value": null,
+            "unit": "USD",
+            "quality": "missing",
+            "definition": "NOPAT + D&A \u2212 CAPEX \u2212 \u0394NWC proxy"
+          },
+          "fcff_cashflow": {
+            "value": 31122218213.86455,
+            "unit": "USD",
+            "quality": "estimated",
+            "definition": "CFO \u2212 CAPEX + inter\u00e9s despu\u00e9s de impuestos"
+          },
+          "fx_cash": {
+            "value": -9000000.0,
+            "unit": "USD",
+            "quality": "derived",
+            "definition": "FY + YTD actual \u2212 YTD previo (misma moneda y ejercicio fiscal)"
+          },
+          "interest_after_tax": {
+            "value": 2473218213.86455,
+            "unit": "USD",
+            "quality": "estimated",
+            "definition": "Gasto por inter\u00e9s \u00d7 (1 \u2212 tasa efectiva); no Kd marginal"
+          },
+          "interest_expense": {
+            "value": 2592000000.0,
+            "unit": "USD",
+            "quality": "derived",
+            "definition": "FY + YTD actual \u2212 YTD previo (misma moneda y ejercicio fiscal)"
+          },
+          "interest_paid": {
+            "value": 1461000000.0,
+            "unit": "USD",
+            "quality": "derived",
+            "definition": "FY + YTD actual \u2212 YTD previo (misma moneda y ejercicio fiscal)"
+          },
+          "net_borrowing": {
+            "value": null,
+            "unit": "USD",
+            "quality": "missing",
+            "definition": "Deuda emitida \u2212 principal reembolsado identificado"
+          },
+          "net_income": {
+            "value": 75249000000.0,
+            "unit": "USD",
+            "quality": "derived",
+            "definition": "FY + YTD actual \u2212 YTD previo (misma moneda y ejercicio fiscal)"
+          },
+          "nopat": {
+            "value": 75742307799.60184,
+            "unit": "USD",
+            "quality": "estimated",
+            "definition": "EBIT \u00d7 (1 \u2212 tasa efectiva reportada)"
+          },
+          "ocf": {
+            "value": 133087000000.0,
+            "unit": "USD",
+            "quality": "derived",
+            "definition": "FY + YTD actual \u2212 YTD previo (misma moneda y ejercicio fiscal)"
+          },
+          "pretax": {
+            "value": 78863000000.0,
+            "unit": "USD",
+            "quality": "derived",
+            "definition": "FY + YTD actual \u2212 YTD previo (misma moneda y ejercicio fiscal)"
+          },
+          "reinvestment": {
+            "value": null,
+            "unit": "USD",
+            "quality": "missing",
+            "definition": "CAPEX \u2212 D&A + \u0394NWC proxy"
+          },
+          "revenue": {
+            "value": 241605000000.0,
+            "unit": "USD",
+            "quality": "derived",
+            "definition": "FY + YTD actual \u2212 YTD previo (misma moneda y ejercicio fiscal)"
+          },
+          "roic": {
+            "value": null,
+            "unit": "ratio",
+            "quality": "missing",
+            "definition": "NOPAT del per\u00edodo / capital invertido medio, sin floor/cap; no anualizado"
+          },
+          "sbc": {
+            "value": 26943000000.0,
+            "unit": "USD",
+            "quality": "derived",
+            "definition": "FY + YTD actual \u2212 YTD previo (misma moneda y ejercicio fiscal)"
+          },
+          "shares_basic": {
+            "value": 2538202739.7260275,
+            "unit": "shares",
+            "quality": "derived",
+            "definition": "Promedio ponderado por d\u00edas: FY + YTD actual \u2212 YTD previo; no suma de promedios"
+          },
+          "shares_diluted": {
+            "value": 2566520547.9452057,
+            "unit": "shares",
+            "quality": "derived",
+            "definition": "Promedio ponderado por d\u00edas: FY + YTD actual \u2212 YTD previo; no suma de promedios"
+          },
+          "tax": {
+            "value": 3614000000.0,
+            "unit": "USD",
+            "quality": "derived",
+            "definition": "FY + YTD actual \u2212 YTD previo (misma moneda y ejercicio fiscal)"
+          },
+          "tax_rate": {
+            "value": 0.045826306379417474,
+            "unit": "ratio",
+            "quality": "derived",
+            "definition": "Gasto fiscal / beneficio antes de impuestos"
+          }
+        }
+      },
+      "valuation": {
+        "actionable": false,
+        "assumptions": {
+          "beta": 1.2,
+          "erp": 0.048,
+          "fx_to_usd": 1.0,
+          "horizon": 10,
+          "kd_pre_tax": 0.052000000000000005,
+          "methodology_validated": false,
+          "params_date": "2026-11",
+          "risk_free": 0.042,
+          "roiic_initial": 0.15,
+          "source": "Par\u00e1metros manuales heredados de valuation_engine.py (SHA P0 69819ae); no fuentes de mercado verificadas hoy.",
+          "source_url": "https://github.com/pshk-star/giic-invest/blob/69819ae3cca1ecebe9a3708568de86ee8a556586/backend/app/research/valuation_engine.py",
+          "terminal_growth": 0.025
+        },
+        "blocking_reasons": [
+          "Faltan inputs para DCF: shares_outstanding",
+          "Alcance de deuda incompleto; no se calcula WACC con un subtotal como deuda total"
+        ],
+        "enterprise_value": null,
+        "equity_value": null,
+        "fair_value_per_listed_unit_usd": null,
+        "limitations": [
+          "DCF indicativo; supuestos de crecimiento/ROIIC y costes de capital no validados econ\u00f3micamente.",
+          "Leases operativos: gasto operativo, sin segunda deducci\u00f3n autom\u00e1tica en EV. Financiados se muestran aparte; verificar inclusi\u00f3n en deuda.",
+          "Denominador por t\u00edtulo: acciones vigentes; diluidas ponderadas son una medida de EPS, no una cantidad vigente.",
+          "SBC/diluci\u00f3n futura, caja operativa y otros derechos sobre equity requieren pol\u00edticas econ\u00f3micas adicionales."
+        ],
+        "listed_unit_ratio": 1,
+        "method": "FCFF",
+        "methodology_validated": false,
+        "projection": [],
+        "shares_outstanding": {
+          "currency": null,
+          "definition": "Dato no disponible",
+          "inputs": [],
+          "notes": [],
+          "period_end": null,
+          "period_start": null,
+          "quality": "missing",
+          "sources": [],
+          "unit": "shares",
+          "value": null
+        },
+        "status": "blocked",
+        "wacc": {
+          "beta": 1.2,
+          "debt_weight": null,
+          "equity_weight": null,
+          "erp": 0.048,
+          "kd_pre_tax": 0.052000000000000005,
+          "ke": 0.0996,
+          "params_date": "2026-11",
+          "risk_free": 0.042,
+          "source": "Par\u00e1metros manuales heredados de valuation_engine.py (SHA P0 69819ae); no fuentes de mercado verificadas hoy.",
+          "source_url": "https://github.com/pshk-star/giic-invest/blob/69819ae3cca1ecebe9a3708568de86ee8a556586/backend/app/research/valuation_engine.py",
+          "value": null
+        }
+      },
+      "source_receipts": [
+        {
+          "bytes": 2810958,
+          "captured_at": "2026-11-20T15:27:36.079483+00:00",
+          "sha256": "f8e539cea9d363752df2f9bb33078c19ae897ff7f34d49fe4d9a732d032b94f7",
+          "transport": "live HTTPS",
+          "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001326801.json"
+        }
+      ]
+    },
+    "PFE": {
+      "snapshot_id": "7da6932ca3594a1ebe575150fb6f6e6352f25a45877c377f28fd7ba445dabd9d",
+      "currency": "USD",
+      "balance_end": "2026-09-27",
+      "balance_check": {
+        "definition": "Identidad con cifras originales; tolerancia solo de precisi\u00f3n documental/numeraci\u00f3n.",
+        "passed": true,
+        "residual": 0.0,
+        "tolerance": 0.204544
+      },
+      "balance_metrics": {
+        "assets": {
+          "value": 204544000000.0,
+          "quality": "reported",
+          "definition": "assets",
+          "period_end": "2026-09-27"
+        },
+        "cash": {
+          "value": 1824000000.0,
+          "quality": "reported",
+          "definition": "cash",
+          "period_end": "2026-09-27"
+        },
+        "current_assets": {
+          "value": 45009000000.0,
+          "quality": "reported",
+          "definition": "current_assets",
+          "period_end": "2026-09-27"
+        },
+        "current_liabilities": {
+          "value": 31726000000.0,
+          "quality": "reported",
+          "definition": "current_liabilities",
+          "period_end": "2026-09-27"
+        },
+        "debt_current": {
+          "value": 2674000000.0,
+          "quality": "reported",
+          "definition": "debt_current",
+          "period_end": "2026-09-27"
+        },
+        "debt_noncurrent": {
+          "value": 59997000000.0,
+          "quality": "reported",
+          "definition": "debt_noncurrent",
+          "period_end": "2026-09-27"
+        },
+        "debt_total": {
+          "value": null,
+          "quality": "missing",
+          "definition": "Dato no disponible",
+          "period_end": null
+        },
+        "equity_parent": {
+          "value": 89001000000.0,
+          "quality": "reported",
+          "definition": "equity_parent",
+          "period_end": "2026-09-27"
+        },
+        "equity_total": {
+          "value": 89301000000.0,
+          "quality": "reported",
+          "definition": "equity_total",
+          "period_end": "2026-09-27"
+        },
+        "finance_leases": {
+          "value": null,
+          "quality": "missing",
+          "definition": "Dato no disponible",
+          "period_end": null
+        },
+        "finance_leases_current": {
+          "value": null,
+          "quality": "missing",
+          "definition": "Dato no disponible",
+          "period_end": null
+        },
+        "finance_leases_noncurrent": {
+          "value": null,
+          "quality": "missing",
+          "definition": "Dato no disponible",
+          "period_end": null
+        },
+        "financial_debt": {
+          "value": 62671000000.0,
+          "quality": "derived",
+          "definition": "Deuda corriente + deuda no corriente",
+          "period_end": "2026-09-27"
+        },
+        "ic": {
+          "value": null,
+          "quality": "missing",
+          "definition": "Equity total + deuda identificada \u2212 caja \u2212 inversiones corrientes",
+          "period_end": "2026-09-27"
+        },
+        "inventory": {
+          "value": 10022000000.0,
+          "quality": "reported",
+          "definition": "inventory",
+          "period_end": "2026-09-27"
+        },
+        "investments_current": {
+          "value": null,
+          "quality": "missing",
+          "definition": "Dato no disponible",
+          "period_end": null
+        },
+        "leases_finance": {
+          "value": null,
+          "quality": "missing",
+          "definition": "Lease financiero corriente + no corriente",
+          "period_end": "2026-09-27"
+        },
+        "leases_ifrs_total": {
+          "value": null,
+          "quality": "missing",
+          "definition": "Dato no disponible",
+          "period_end": null
+        },
+        "leases_operating": {
+          "value": null,
+          "quality": "missing",
+          "definition": "Lease operativo corriente + no corriente",
+          "period_end": "2026-09-27"
+        },
+        "liabilities": {
+          "value": 115243000000.0,
+          "quality": "reported",
+          "definition": "liabilities",
+          "period_end": "2026-09-27"
+        },
+        "lt_debt_current": {
+          "value": 2604000000.0,
+          "quality": "reported",
+          "definition": "lt_debt_current",
+          "period_end": "2026-09-27"
+        },
+        "nci": {
+          "value": 299000000.0,
+          "quality": "reported",
+          "definition": "nci",
+          "period_end": "2026-09-27"
+        },
+        "net_debt_identified": {
+          "value": 60847000000.0,
+          "quality": "derived",
+          "definition": "Deuda identificada \u2212 caja (inversiones separadas)",
+          "period_end": "2026-09-27"
+        },
+        "nwc_core": {
+          "value": 20144000000.0,
+          "quality": "derived",
+          "definition": "Cuentas por cobrar + inventario \u2212 cuentas por pagar",
+          "period_end": "2026-09-27"
+        },
+        "nwc_proxy": {
+          "value": null,
+          "quality": "missing",
+          "definition": "Activos corrientes \u2212 caja \u2212 inversiones \u2212 pasivos corrientes + deuda corriente",
+          "period_end": "2026-09-27"
+        },
+        "operating_leases_current": {
+          "value": null,
+          "quality": "missing",
+          "definition": "Dato no disponible",
+          "period_end": null
+        },
+        "operating_leases_noncurrent": {
+          "value": null,
+          "quality": "missing",
+          "definition": "Dato no disponible",
+          "period_end": null
+        },
+        "payables": {
+          "value": 4070000000.0,
+          "quality": "reported",
+          "definition": "payables",
+          "period_end": "2026-09-27"
+        },
+        "receivables": {
+          "value": 14192000000.0,
+          "quality": "reported",
+          "definition": "receivables",
+          "period_end": "2026-09-27"
+        },
+        "short_borrowings": {
+          "value": null,
+          "quality": "missing",
+          "definition": "Dato no disponible",
+          "period_end": null
+        }
+      },
+      "ttm": {
+        "start": "2025-09-29",
+        "end": "2026-09-27",
+        "source_periods": {
+          "annual": [
+            "2025-01-01",
+            "2025-12-31"
+          ],
+          "current": [
+            "2026-01-01",
+            "2026-09-27"
+          ],
+          "previous": [
+            "2025-01-01",
+            "2025-09-28"
+          ]
+        },
+        "metrics": {
+          "average_ic": {
+            "value": null,
+            "unit": "USD",
+            "quality": "missing",
+            "definition": "(IC inicial + IC final) / 2"
+          },
+          "capex": {
+            "value": 2387000000.0,
+            "unit": "USD",
+            "quality": "derived",
+            "definition": "FY + YTD actual \u2212 YTD previo (misma moneda y ejercicio fiscal)"
+          },
+          "cash_bridge": {
+            "value": 484000000.0,
+            "unit": "USD",
+            "quality": "derived",
+            "definition": "CFO + flujo inversor + flujo de financiaci\u00f3n + efecto FX"
+          },
+          "cash_bridge_residual": {
+            "value": -3000000.0,
+            "unit": "USD",
+            "quality": "derived",
+            "definition": "\u0394caja del balance \u2212 puente de flujos reportados"
+          },
+          "cash_change": {
+            "value": 481000000.0,
+            "unit": "USD",
+            "quality": "derived",
+            "definition": "Caja final \u2212 caja inicial"
+          },
+          "cashflow_adjustments_unallocated": {
+            "value": 3641000000.0,
+            "unit": "USD",
+            "quality": "derived",
+            "definition": "CFO \u2212 utilidad neta \u2212 D&A"
+          },
+          "cashflow_residual": {
+            "value": null,
+            "unit": "USD",
+            "quality": "missing",
+            "definition": "FCFF contable \u2212 FCFF desde CFO"
+          },
+          "cf_wc": {
+            "value": null,
+            "unit": "USD",
+            "quality": "missing",
+            "definition": "FY + YTD actual \u2212 YTD previo (misma moneda y ejercicio fiscal)"
+          },
+          "cff": {
+            "value": -8429000000.0,
+            "unit": "USD",
+            "quality": "derived",
+            "definition": "FY + YTD actual \u2212 YTD previo (misma moneda y ejercicio fiscal)"
+          },
+          "cfi": {
+            "value": -5281000000.0,
+            "unit": "USD",
+            "quality": "derived",
+            "definition": "FY + YTD actual \u2212 YTD previo (misma moneda y ejercicio fiscal)"
+          },
+          "debt_issued": {
+            "value": 5991000000.0,
+            "unit": "USD",
+            "quality": "derived",
+            "definition": "FY + YTD actual \u2212 YTD previo (misma moneda y ejercicio fiscal)"
+          },
+          "debt_repaid": {
+            "value": 4257000000.0,
+            "unit": "USD",
+            "quality": "derived",
+            "definition": "FY + YTD actual \u2212 YTD previo (misma moneda y ejercicio fiscal)"
+          },
+          "delta_nwc": {
+            "value": null,
+            "unit": "USD",
+            "quality": "missing",
+            "definition": "NWC proxy final \u2212 NWC proxy inicial"
+          },
+          "dna": {
+            "value": 6499000000.0,
+            "unit": "USD",
+            "quality": "derived",
+            "definition": "FY + YTD actual \u2212 YTD previo (misma moneda y ejercicio fiscal)"
+          },
+          "ebit": {
+            "value": null,
+            "unit": "USD",
+            "quality": "missing",
+            "definition": "FY + YTD actual \u2212 YTD previo (misma moneda y ejercicio fiscal)"
+          },
+          "fcf": {
+            "value": 11786000000.0,
+            "unit": "USD",
+            "quality": "derived",
+            "definition": "CFO \u2212 CAPEX en efectivo"
+          },
+          "fcfe": {
+            "value": 13520000000.0,
+            "unit": "USD",
+            "quality": "estimated",
+            "definition": "CFO \u2212 CAPEX + financiaci\u00f3n neta identificada"
+          },
+          "fcff": {
+            "value": null,
+            "unit": "USD",
+            "quality": "missing",
+            "definition": "NOPAT + D&A \u2212 CAPEX \u2212 \u0394NWC proxy"
+          },
+          "fcff_cashflow": {
+            "value": 14376719718.30986,
+            "unit": "USD",
+            "quality": "estimated",
+            "definition": "CFO \u2212 CAPEX + inter\u00e9s despu\u00e9s de impuestos"
+          },
+          "fx_cash": {
+            "value": 21000000.0,
+            "unit": "USD",
+            "quality": "derived",
+            "definition": "FY + YTD actual \u2212 YTD previo (misma moneda y ejercicio fiscal)"
+          },
+          "interest_after_tax": {
+            "value": 2590719718.3098593,
+            "unit": "USD",
+            "quality": "estimated",
+            "definition": "Gasto por inter\u00e9s \u00d7 (1 \u2212 tasa efectiva); no Kd marginal"
+          },
+          "interest_expense": {
+            "value": 2709000000.0,
+            "unit": "USD",
+            "quality": "derived",
+            "definition": "FY + YTD actual \u2212 YTD previo (misma moneda y ejercicio fiscal)"
+          },
+          "interest_paid": {
+            "value": 2805000000.0,
+            "unit": "USD",
+            "quality": "derived",
+            "definition": "FY + YTD actual \u2212 YTD previo (misma moneda y ejercicio fiscal)"
+          },
+          "net_borrowing": {
+            "value": 1734000000.0,
+            "unit": "USD",
+            "quality": "derived",
+            "definition": "Deuda emitida \u2212 principal reembolsado identificado"
+          },
+          "net_income": {
+            "value": 4033000000.0,
+            "unit": "USD",
+            "quality": "derived",
+            "definition": "FY + YTD actual \u2212 YTD previo (misma moneda y ejercicio fiscal)"
+          },
+          "nopat": {
+            "value": null,
+            "unit": "USD",
+            "quality": "missing",
+            "definition": "EBIT \u00d7 (1 \u2212 tasa efectiva reportada)"
+          },
+          "ocf": {
+            "value": 14173000000.0,
+            "unit": "USD",
+            "quality": "derived",
+            "definition": "FY + YTD actual \u2212 YTD previo (misma moneda y ejercicio fiscal)"
+          },
+          "pretax": {
+            "value": 4260000000.0,
+            "unit": "USD",
+            "quality": "derived",
+            "definition": "FY + YTD actual \u2212 YTD previo (misma moneda y ejercicio fiscal)"
+          },
+          "reinvestment": {
+            "value": null,
+            "unit": "USD",
+            "quality": "missing",
+            "definition": "CAPEX \u2212 D&A + \u0394NWC proxy"
+          },
+          "revenue": {
+            "value": 63624000000.0,
+            "unit": "USD",
+            "quality": "derived",
+            "definition": "FY + YTD actual \u2212 YTD previo (misma moneda y ejercicio fiscal)"
+          },
+          "roic": {
+            "value": null,
+            "unit": "ratio",
+            "quality": "missing",
+            "definition": "NOPAT del per\u00edodo / capital invertido medio, sin floor/cap; no anualizado"
+          },
+          "sbc": {
+            "value": 1108000000.0,
+            "unit": "USD",
+            "quality": "derived",
+            "definition": "FY + YTD actual \u2212 YTD previo (misma moneda y ejercicio fiscal)"
+          },
+          "shares_basic": {
+            "value": 5694129120.879121,
+            "unit": "shares",
+            "quality": "derived",
+            "definition": "Promedio ponderado por d\u00edas: FY + YTD actual \u2212 YTD previo; no suma de promedios"
+          },
+          "shares_diluted": {
+            "value": 5734519230.769231,
+            "unit": "shares",
+            "quality": "derived",
+            "definition": "Promedio ponderado por d\u00edas: FY + YTD actual \u2212 YTD previo; no suma de promedios"
+          },
+          "tax": {
+            "value": 186000000.0,
+            "unit": "USD",
+            "quality": "derived",
+            "definition": "FY + YTD actual \u2212 YTD previo (misma moneda y ejercicio fiscal)"
+          },
+          "tax_rate": {
+            "value": 0.04366197183098591,
+            "unit": "ratio",
+            "quality": "derived",
+            "definition": "Gasto fiscal / beneficio antes de impuestos"
+          }
+        }
+      },
+      "valuation": {
+        "actionable": false,
+        "assumptions": {
+          "beta": 0.62,
+          "erp": 0.048,
+          "fx_to_usd": 1.0,
+          "horizon": 10,
+          "kd_pre_tax": 0.052000000000000005,
+          "methodology_validated": false,
+          "params_date": "2026-11",
+          "risk_free": 0.042,
+          "roiic_initial": 0.15,
+          "source": "Par\u00e1metros manuales heredados de valuation_engine.py (SHA P0 69819ae); no fuentes de mercado verificadas hoy.",
+          "source_url": "https://github.com/pshk-star/giic-invest/blob/69819ae3cca1ecebe9a3708568de86ee8a556586/backend/app/research/valuation_engine.py",
+          "terminal_growth": 0.025
+        },
+        "blocking_reasons": [
+          "Faltan inputs para DCF: ebit, nopat, ic"
+        ],
+        "enterprise_value": null,
+        "equity_value": null,
+        "fair_value_per_listed_unit_usd": null,
+        "limitations": [
+          "DCF indicativo; supuestos de crecimiento/ROIIC y costes de capital no validados econ\u00f3micamente.",
+          "Leases operativos: gasto operativo, sin segunda deducci\u00f3n autom\u00e1tica en EV. Financiados se muestran aparte; verificar inclusi\u00f3n en deuda.",
+          "Denominador por t\u00edtulo: acciones vigentes; diluidas ponderadas son una medida de EPS, no una cantidad vigente.",
+          "SBC/diluci\u00f3n futura, caja operativa y otros derechos sobre equity requieren pol\u00edticas econ\u00f3micas adicionales."
+        ],
+        "listed_unit_ratio": 1,
+        "method": "FCFF",
+        "methodology_validated": false,
+        "projection": [],
+        "shares_outstanding": {
+          "currency": null,
+          "definition": "shares_outstanding",
+          "inputs": [],
+          "known_at": "2026-11-03",
+          "metric": "shares_outstanding",
+          "notes": [],
+          "period_end": "2026-10-28",
+          "period_start": null,
+          "precision": null,
+          "priority": 10,
+          "published_at": "2026-11-03",
+          "quality": "reported",
+          "raw_value": 5699853733,
+          "source": {
+            "accession": "0000078003-26-000127",
+            "concept": "EntityCommonStockSharesOutstanding",
+            "kind": "SEC cover",
+            "sha256": "8f379293683cf844f7305fbf11e15716090a9cfe2a2af9cc0ef35bb4d77c6bce",
+            "url": "https://www.sec.gov/Archives/edgar/data/78003/000007800326000127/"
+          },
+          "sources": [
+            {
+              "accession": "0000078003-26-000127",
+              "concept": "EntityCommonStockSharesOutstanding",
+              "kind": "SEC cover",
+              "sha256": "8f379293683cf844f7305fbf11e15716090a9cfe2a2af9cc0ef35bb4d77c6bce",
+              "url": "https://www.sec.gov/Archives/edgar/data/78003/000007800326000127/"
+            }
+          ],
+          "unit": "shares",
+          "value": 5699853733
+        },
+        "status": "blocked",
+        "wacc": {
+          "beta": 0.62,
+          "debt_weight": null,
+          "equity_weight": null,
+          "erp": 0.048,
+          "kd_pre_tax": 0.052000000000000005,
+          "ke": 0.07176,
+          "params_date": "2026-11",
+          "risk_free": 0.042,
+          "source": "Par\u00e1metros manuales heredados de valuation_engine.py (SHA P0 69819ae); no fuentes de mercado verificadas hoy.",
+          "source_url": "https://github.com/pshk-star/giic-invest/blob/69819ae3cca1ecebe9a3708568de86ee8a556586/backend/app/research/valuation_engine.py",
+          "value": null
+        }
+      },
+      "source_receipts": [
+        {
+          "bytes": 5107152,
+          "captured_at": "2026-11-20T15:27:36.606005+00:00",
+          "sha256": "8f379293683cf844f7305fbf11e15716090a9cfe2a2af9cc0ef35bb4d77c6bce",
+          "transport": "live HTTPS",
+          "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000078003.json"
+        }
+      ]
+    },
+    "TSM": {
+      "snapshot_id": "746e781211674168c32a15fb0eaf67d885adec3a348e1fa3c07e0763639a050b",
+      "currency": "TWD",
+      "balance_end": "2026-09-30",
+      "balance_check": {
+        "definition": "Identidad con cifras originales; tolerancia solo de precisi\u00f3n documental/numeraci\u00f3n.",
+        "passed": true,
+        "residual": 0.0,
+        "tolerance": 1500000.0
+      },
+      "balance_metrics": {
+        "assets": {
+          "value": 10052888000000.0,
+          "quality": "reported",
+          "definition": "assets",
+          "period_end": "2026-09-30"
+        },
+        "cash": {
+          "value": 3621894000000.0,
+          "quality": "reported",
+          "definition": "cash",
+          "period_end": "2026-09-30"
+        },
+        "current_assets": {
+          "value": 5084926000000.0,
+          "quality": "reported",
+          "definition": "current_assets",
+          "period_end": "2026-09-30"
+        },
+        "current_liabilities": {
+          "value": 1967745000000.0,
+          "quality": "reported",
+          "definition": "current_liabilities",
+          "period_end": "2026-09-30"
+        },
+        "debt_current": {
+          "value": 213198000000.0,
+          "quality": "reported",
+          "definition": "debt_current",
+          "period_end": "2026-09-30"
+        },
+        "debt_noncurrent": {
+          "value": 770315000000.0,
+          "quality": "reported",
+          "definition": "debt_noncurrent",
+          "period_end": "2026-09-30"
+        },
+        "debt_total": {
+          "value": null,
+          "quality": "missing",
+          "definition": "Dato no disponible",
+          "period_end": null
+        },
+        "equity_parent": {
+          "value": 6997902000000.0,
+          "quality": "reported",
+          "definition": "equity_parent",
+          "period_end": "2026-09-30"
+        },
+        "equity_total": {
+          "value": 7043228000000.0,
+          "quality": "reported",
+          "definition": "equity_total",
+          "period_end": "2026-09-30"
+        },
+        "finance_leases": {
+          "value": null,
+          "quality": "missing",
+          "definition": "Dato no disponible",
+          "period_end": null
+        },
+        "finance_leases_current": {
+          "value": null,
+          "quality": "missing",
+          "definition": "Dato no disponible",
+          "period_end": null
+        },
+        "finance_leases_noncurrent": {
+          "value": null,
+          "quality": "missing",
+          "definition": "Dato no disponible",
+          "period_end": null
+        },
+        "financial_debt": {
+          "value": 983513000000.0,
+          "quality": "estimated",
+          "definition": "Deuda corriente + deuda no corriente",
+          "period_end": "2026-09-30"
+        },
+        "ic": {
+          "value": 4009762000000.0,
+          "quality": "estimated",
+          "definition": "Equity total + deuda identificada \u2212 caja \u2212 inversiones corrientes",
+          "period_end": "2026-09-30"
+        },
+        "inventory": {
+          "value": 427753000000.0,
+          "quality": "reported",
+          "definition": "inventory",
+          "period_end": "2026-09-30"
+        },
+        "investments_current": {
+          "value": 395085000000.0,
+          "quality": "reported",
+          "definition": "investments_current",
+          "period_end": "2026-09-30"
+        },
+        "leases_finance": {
+          "value": null,
+          "quality": "missing",
+          "definition": "Lease financiero corriente + no corriente",
+          "period_end": "2026-09-30"
+        },
+        "leases_ifrs_total": {
+          "value": null,
+          "quality": "missing",
+          "definition": "Dato no disponible",
+          "period_end": null
+        },
+        "leases_operating": {
+          "value": null,
+          "quality": "missing",
+          "definition": "Lease operativo corriente + no corriente",
+          "period_end": "2026-09-30"
+        },
+        "liabilities": {
+          "value": 3009660000000.0,
+          "quality": "reported",
+          "definition": "liabilities",
+          "period_end": "2026-09-30"
+        },
+        "lt_debt_current": {
+          "value": null,
+          "quality": "missing",
+          "definition": "Dato no disponible",
+          "period_end": null
+        },
+        "nci": {
+          "value": 45326000000.0,
+          "quality": "reported",
+          "definition": "nci",
+          "period_end": "2026-09-30"
+        },
+        "net_debt_identified": {
+          "value": -2638381000000.0,
+          "quality": "estimated",
+          "definition": "Deuda identificada \u2212 caja (inversiones separadas)",
+          "period_end": "2026-09-30"
+        },
+        "nwc_core": {
+          "value": 788680000000.0,
+          "quality": "derived",
+          "definition": "Cuentas por cobrar + inventario \u2212 cuentas por pagar",
+          "period_end": "2026-09-30"
+        },
+        "nwc_proxy": {
+          "value": -686600000000.0,
+          "quality": "estimated",
+          "definition": "Activos corrientes \u2212 caja \u2212 inversiones \u2212 pasivos corrientes + deuda corriente",
+          "period_end": "2026-09-30"
+        },
+        "operating_leases_current": {
+          "value": null,
+          "quality": "missing",
+          "definition": "Dato no disponible",
+          "period_end": null
+        },
+        "operating_leases_noncurrent": {
+          "value": null,
+          "quality": "missing",
+          "definition": "Dato no disponible",
+          "period_end": null
+        },
+        "payables": {
+          "value": 122630000000.0,
+          "quality": "reported",
+          "definition": "payables",
+          "period_end": "2026-09-30"
+        },
+        "receivables": {
+          "value": 483557000000.0,
+          "quality": "reported",
+          "definition": "receivables",
+          "period_end": "2026-09-30"
+        },
+        "short_borrowings": {
+          "value": null,
+          "quality": "missing",
+          "definition": "Dato no disponible",
+          "period_end": null
+        }
+      },
+      "ttm": {
+        "start": "2025-10-01",
+        "end": "2026-09-30",
+        "source_periods": {
+          "annual": [
+            "2025-01-01",
+            "2025-12-31"
+          ],
+          "current": [
+            "2026-01-01",
+            "2026-09-30"
+          ],
+          "previous": [
+            "2025-01-01",
+            "2025-09-30"
+          ]
+        },
+        "metrics": {
+          "average_ic": {
+            "value": 3625471500000.0,
+            "unit": "TWD",
+            "quality": "estimated",
+            "definition": "(IC inicial + IC final) / 2"
+          },
+          "capex": {
+            "value": 1646877000000.0,
+            "unit": "TWD",
+            "quality": "derived",
+            "definition": "FY + YTD actual \u2212 YTD previo (misma moneda y ejercicio fiscal)"
+          },
+          "cash_bridge": {
+            "value": null,
+            "unit": "TWD",
+            "quality": "missing",
+            "definition": "CFO + flujo inversor + flujo de financiaci\u00f3n + efecto FX"
+          },
+          "cash_bridge_residual": {
+            "value": null,
+            "unit": "TWD",
+            "quality": "missing",
+            "definition": "\u0394caja del balance \u2212 puente de flujos reportados"
+          },
+          "cash_change": {
+            "value": 1151135000000.0,
+            "unit": "TWD",
+            "quality": "derived",
+            "definition": "Caja final \u2212 caja inicial"
+          },
+          "cashflow_adjustments_unallocated": {
+            "value": -167017000000.0,
+            "unit": "TWD",
+            "quality": "derived",
+            "definition": "CFO \u2212 utilidad neta \u2212 D&A"
+          },
+          "cashflow_residual": {
+            "value": null,
+            "unit": "TWD",
+            "quality": "missing",
+            "definition": "FCFF contable \u2212 FCFF desde CFO"
+          },
+          "cf_wc": {
+            "value": -277523000000.0,
+            "unit": "TWD",
+            "quality": "derived",
+            "definition": "FY + YTD actual \u2212 YTD previo (misma moneda y ejercicio fiscal)"
+          },
+          "cff": {
+            "value": null,
+            "unit": "TWD",
+            "quality": "missing",
+            "definition": "FY + YTD actual \u2212 YTD previo (misma moneda y ejercicio fiscal)"
+          },
+          "cfi": {
+            "value": null,
+            "unit": "TWD",
+            "quality": "missing",
+            "definition": "FY + YTD actual \u2212 YTD previo (misma moneda y ejercicio fiscal)"
+          },
+          "debt_issued": {
+            "value": 77600000000.0,
+            "unit": "TWD",
+            "quality": "derived",
+            "definition": "FY + YTD actual \u2212 YTD previo (misma moneda y ejercicio fiscal)"
+          },
+          "debt_repaid": {
+            "value": null,
+            "unit": "TWD",
+            "quality": "missing",
+            "definition": "FY + YTD actual \u2212 YTD previo (misma moneda y ejercicio fiscal)"
+          },
+          "delta_nwc": {
+            "value": -171879000000.0,
+            "unit": "TWD",
+            "quality": "estimated",
+            "definition": "NWC proxy final \u2212 NWC proxy inicial"
+          },
+          "dna": {
+            "value": 746304000000.0,
+            "unit": "TWD",
+            "quality": "derived",
+            "definition": "FY + YTD actual \u2212 YTD previo (misma moneda y ejercicio fiscal)"
+          },
+          "ebit": {
+            "value": 2866917000000.0,
+            "unit": "TWD",
+            "quality": "derived",
+            "definition": "FY + YTD actual \u2212 YTD previo (misma moneda y ejercicio fiscal)"
+          },
+          "fcf": {
+            "value": 1480749000000.0,
+            "unit": "TWD",
+            "quality": "derived",
+            "definition": "CFO \u2212 CAPEX en efectivo"
+          },
+          "fcfe": {
+            "value": null,
+            "unit": "TWD",
+            "quality": "missing",
+            "definition": "CFO \u2212 CAPEX + financiaci\u00f3n neta identificada"
+          },
+          "fcff": {
+            "value": 1663826251576.811,
+            "unit": "TWD",
+            "quality": "estimated",
+            "definition": "NOPAT + D&A \u2212 CAPEX \u2212 \u0394NWC proxy"
+          },
+          "fcff_cashflow": {
+            "value": null,
+            "unit": "TWD",
+            "quality": "missing",
+            "definition": "CFO \u2212 CAPEX + inter\u00e9s despu\u00e9s de impuestos"
+          },
+          "fx_cash": {
+            "value": null,
+            "unit": "TWD",
+            "quality": "missing",
+            "definition": "FY + YTD actual \u2212 YTD previo (misma moneda y ejercicio fiscal)"
+          },
+          "interest_after_tax": {
+            "value": null,
+            "unit": "TWD",
+            "quality": "missing",
+            "definition": "Gasto por inter\u00e9s \u00d7 (1 \u2212 tasa efectiva); no Kd marginal"
+          },
+          "interest_expense": {
+            "value": null,
+            "unit": "TWD",
+            "quality": "missing",
+            "definition": "FY + YTD actual \u2212 YTD previo (misma moneda y ejercicio fiscal)"
+          },
+          "interest_paid": {
+            "value": 20054000000.0,
+            "unit": "TWD",
+            "quality": "derived",
+            "definition": "FY + YTD actual \u2212 YTD previo (misma moneda y ejercicio fiscal)"
+          },
+          "net_borrowing": {
+            "value": null,
+            "unit": "TWD",
+            "quality": "missing",
+            "definition": "Deuda emitida \u2212 principal reembolsado identificado"
+          },
+          "net_income": {
+            "value": 2548339000000.0,
+            "unit": "TWD",
+            "quality": "derived",
+            "definition": "FY + YTD actual \u2212 YTD previo (misma moneda y ejercicio fiscal)"
+          },
+          "nopat": {
+            "value": 2392520251576.811,
+            "unit": "TWD",
+            "quality": "estimated",
+            "definition": "EBIT \u00d7 (1 \u2212 tasa efectiva reportada)"
+          },
+          "ocf": {
+            "value": 3127626000000.0,
+            "unit": "TWD",
+            "quality": "derived",
+            "definition": "FY + YTD actual \u2212 YTD previo (misma moneda y ejercicio fiscal)"
+          },
+          "pretax": {
+            "value": 3053632000000.0,
+            "unit": "TWD",
+            "quality": "derived",
+            "definition": "FY + YTD actual \u2212 YTD previo (misma moneda y ejercicio fiscal)"
+          },
+          "reinvestment": {
+            "value": 728694000000.0,
+            "unit": "TWD",
+            "quality": "estimated",
+            "definition": "CAPEX \u2212 D&A + \u0394NWC proxy"
+          },
+          "revenue": {
+            "value": 4944817000000.0,
+            "unit": "TWD",
+            "quality": "derived",
+            "definition": "FY + YTD actual \u2212 YTD previo (misma moneda y ejercicio fiscal)"
+          },
+          "roic": {
+            "value": 0.6599197515624687,
+            "unit": "ratio",
+            "quality": "estimated",
+            "definition": "NOPAT del per\u00edodo / capital invertido medio, sin floor/cap; no anualizado"
+          },
+          "sbc": {
+            "value": null,
+            "unit": "TWD",
+            "quality": "missing",
+            "definition": "FY + YTD actual \u2212 YTD previo (misma moneda y ejercicio fiscal)"
+          },
+          "shares_basic": {
+            "value": null,
+            "unit": "shares",
+            "quality": "missing",
+            "definition": "Promedio ponderado por d\u00edas: FY + YTD actual \u2212 YTD previo; no suma de promedios"
+          },
+          "shares_diluted": {
+            "value": 25932495890.410957,
+            "unit": "shares",
+            "quality": "derived",
+            "definition": "Promedio ponderado por d\u00edas: FY + YTD actual \u2212 YTD previo; no suma de promedios"
+          },
+          "tax": {
+            "value": 505293000000.0,
+            "unit": "TWD",
+            "quality": "derived",
+            "definition": "FY + YTD actual \u2212 YTD previo (misma moneda y ejercicio fiscal)"
+          },
+          "tax_rate": {
+            "value": 0.16547278781464173,
+            "unit": "ratio",
+            "quality": "derived",
+            "definition": "Gasto fiscal / beneficio antes de impuestos"
+          }
+        }
+      },
+      "valuation": {
+        "actionable": false,
+        "assumptions": {
+          "beta": 1.05,
+          "erp": 0.07,
+          "fx_to_usd": 0.031,
+          "horizon": 10,
+          "kd_pre_tax": 0.025,
+          "methodology_validated": false,
+          "params_date": "2026-11",
+          "risk_free": 0.015,
+          "roiic_initial": 0.15,
+          "source": "Par\u00e1metros manuales heredados de valuation_engine.py (SHA P0 69819ae); no fuentes de mercado verificadas hoy.",
+          "source_url": "https://github.com/pshk-star/giic-invest/blob/69819ae3cca1ecebe9a3708568de86ee8a556586/backend/app/research/valuation_engine.py",
+          "terminal_growth": 0.015
+        },
+        "blocking_reasons": [
+          "Alcance de deuda incompleto; no se calcula WACC con un subtotal como deuda total",
+          "Cantidad vigente de acciones antigua"
+        ],
+        "enterprise_value": null,
+        "equity_value": null,
+        "fair_value_per_listed_unit_usd": null,
+        "limitations": [
+          "DCF indicativo; supuestos de crecimiento/ROIIC y costes de capital no validados econ\u00f3micamente.",
+          "Leases operativos: gasto operativo, sin segunda deducci\u00f3n autom\u00e1tica en EV. Financiados se muestran aparte; verificar inclusi\u00f3n en deuda.",
+          "Denominador por t\u00edtulo: acciones vigentes; diluidas ponderadas son una medida de EPS, no una cantidad vigente.",
+          "SBC/diluci\u00f3n futura, caja operativa y otros derechos sobre equity requieren pol\u00edticas econ\u00f3micas adicionales."
+        ],
+        "listed_unit_ratio": 5,
+        "method": "FCFF",
+        "methodology_validated": false,
+        "projection": [],
+        "shares_outstanding": {
+          "currency": null,
+          "definition": "shares_outstanding",
+          "inputs": [],
+          "known_at": "2026-04-16",
+          "metric": "shares_outstanding",
+          "notes": [],
+          "period_end": "2025-12-31",
+          "period_start": null,
+          "precision": null,
+          "priority": 10,
+          "published_at": "2026-04-16",
+          "quality": "reported",
+          "raw_value": 25932524521,
+          "source": {
+            "accession": "0001628280-26-025362",
+            "concept": "EntityCommonStockSharesOutstanding",
+            "kind": "SEC cover",
+            "sha256": "d3ebb91e3ad78c9482e238c4db36df60b295a3b49ca137774706f4f5e526044a",
+            "url": "https://www.sec.gov/Archives/edgar/data/1046179/000162828026025362/"
+          },
+          "sources": [
+            {
+              "accession": "0001628280-26-025362",
+              "concept": "EntityCommonStockSharesOutstanding",
+              "kind": "SEC cover",
+              "sha256": "d3ebb91e3ad78c9482e238c4db36df60b295a3b49ca137774706f4f5e526044a",
+              "url": "https://www.sec.gov/Archives/edgar/data/1046179/000162828026025362/"
+            }
+          ],
+          "unit": "shares",
+          "value": 25932524521
+        },
+        "status": "blocked",
+        "wacc": {
+          "beta": 1.05,
+          "debt_weight": null,
+          "equity_weight": null,
+          "erp": 0.07,
+          "kd_pre_tax": 0.025,
+          "ke": 0.08850000000000001,
+          "params_date": "2026-11",
+          "risk_free": 0.015,
+          "source": "Par\u00e1metros manuales heredados de valuation_engine.py (SHA P0 69819ae); no fuentes de mercado verificadas hoy.",
+          "source_url": "https://github.com/pshk-star/giic-invest/blob/69819ae3cca1ecebe9a3708568de86ee8a556586/backend/app/research/valuation_engine.py",
+          "value": null
+        }
+      },
+      "source_receipts": [
+        {
+          "bytes": 911248,
+          "captured_at": "2026-11-20T15:27:37.004505+00:00",
+          "sha256": "d3ebb91e3ad78c9482e238c4db36df60b295a3b49ca137774706f4f5e526044a",
+          "transport": "live HTTPS",
+          "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001046179.json"
+        },
+        {
+          "bytes": 67770,
+          "captured_at": "2026-11-20T15:27:38.228033+00:00",
+          "sha256": "05cf01194e35c87d45b4c254a6b04ea0a4cf48af192451caebd3b3046c8d9928",
+          "transport": "live HTTPS",
+          "url": "https://investor.tsmc.com/english/encrypt/files/encrypt_file/reports/2026-10/3a94d1034b9e6b22446b674f7aaf3d088a12a193/FS.pdf"
+        },
+        {
+          "bytes": 87142,
+          "captured_at": "2026-11-20T15:27:39.961807+00:00",
+          "sha256": "8f93fe3b99b63bb78535a1b8bc7b24c973a6686cc1d1a8de45b18cfc32b46aeb",
+          "transport": "live HTTPS",
+          "url": "https://investor.tsmc.com/english/encrypt/files/encrypt_file/reports/2025-10/5db3e377172cf60a48e4a3a2d7fb46963789ec51/FS.pdf"
+        },
+        {
+          "bytes": 126686,
+          "captured_at": "2026-11-20T15:27:41.736978+00:00",
+          "sha256": "c669bb64a531e615be1da826d11071f267581f81e444b58087c4c83ef45e0bcd",
+          "transport": "live HTTPS",
+          "url": "https://investor.tsmc.com/english/encrypt/files/encrypt_file/reports/2026-02/cb73d5f4e019a8f6d7a494a0f8f6c6da2dfc4ee2/FS.pdf"
+        }
+      ]
+    },
+    "ASML": {
+      "snapshot_id": "4e15400654578c2db14294da0664ef351b62b8089907a2c34c39a1a0789cdd04",
+      "currency": "EUR",
+      "balance_end": "2026-09-27",
+      "balance_check": {
+        "definition": "Identidad con cifras originales; tolerancia solo de precisi\u00f3n documental/numeraci\u00f3n.",
+        "passed": true,
+        "residual": 0.0,
+        "tolerance": 150000.0
+      },
+      "balance_metrics": {
+        "assets": {
+          "value": 58981200000.0,
+          "quality": "reported",
+          "definition": "assets",
+          "period_end": "2026-09-27"
+        },
+        "cash": {
+          "value": 8030900000.0,
+          "quality": "reported",
+          "definition": "cash",
+          "period_end": "2026-09-27"
+        },
+        "current_assets": {
+          "value": 37025900000.0,
+          "quality": "reported",
+          "definition": "current_assets",
+          "period_end": "2026-09-27"
+        },
+        "current_liabilities": {
+          "value": 24904300000.0,
+          "quality": "reported",
+          "definition": "current_liabilities",
+          "period_end": "2026-09-27"
+        },
+        "debt_current": {
+          "value": null,
+          "quality": "missing",
+          "definition": "Dato no disponible",
+          "period_end": null
+        },
+        "debt_noncurrent": {
+          "value": 1963000000.0,
+          "quality": "reported",
+          "definition": "debt_noncurrent",
+          "period_end": "2026-09-27"
+        },
+        "debt_total": {
+          "value": null,
+          "quality": "missing",
+          "definition": "Dato no disponible",
+          "period_end": null
+        },
+        "equity_parent": {
+          "value": 22063900000.0,
+          "quality": "reported",
+          "definition": "equity_parent",
+          "period_end": "2026-09-27"
+        },
+        "equity_total": {
+          "value": 22063900000.0,
+          "quality": "reported",
+          "definition": "equity_total",
+          "period_end": "2026-09-27"
+        },
+        "finance_leases": {
+          "value": null,
+          "quality": "missing",
+          "definition": "Dato no disponible",
+          "period_end": null
+        },
+        "finance_leases_current": {
+          "value": null,
+          "quality": "missing",
+          "definition": "Dato no disponible",
+          "period_end": null
+        },
+        "finance_leases_noncurrent": {
+          "value": null,
+          "quality": "missing",
+          "definition": "Dato no disponible",
+          "period_end": null
+        },
+        "financial_debt": {
+          "value": null,
+          "quality": "missing",
+          "definition": "Subtotal de deuda de largo plazo, incluida su parte corriente",
+          "period_end": "2026-09-27"
+        },
+        "ic": {
+          "value": null,
+          "quality": "missing",
+          "definition": "Equity total + deuda identificada \u2212 caja \u2212 inversiones corrientes",
+          "period_end": "2026-09-27"
+        },
+        "inventory": {
+          "value": 11907300000.0,
+          "quality": "reported",
+          "definition": "inventory",
+          "period_end": "2026-09-27"
+        },
+        "investments_current": {
+          "value": 4704200000.0,
+          "quality": "reported",
+          "definition": "investments_current",
+          "period_end": "2026-09-27"
+        },
+        "leases_finance": {
+          "value": null,
+          "quality": "missing",
+          "definition": "Lease financiero corriente + no corriente",
+          "period_end": "2026-09-27"
+        },
+        "leases_ifrs_total": {
+          "value": null,
+          "quality": "missing",
+          "definition": "Dato no disponible",
+          "period_end": null
+        },
+        "leases_operating": {
+          "value": null,
+          "quality": "missing",
+          "definition": "Lease operativo corriente + no corriente",
+          "period_end": "2026-09-27"
+        },
+        "liabilities": {
+          "value": 36917300000.0,
+          "quality": "reported",
+          "definition": "liabilities",
+          "period_end": "2026-09-27"
+        },
+        "lt_debt_current": {
+          "value": null,
+          "quality": "missing",
+          "definition": "Dato no disponible",
+          "period_end": null
+        },
+        "nci": {
+          "value": null,
+          "quality": "missing",
+          "definition": "Dato no disponible",
+          "period_end": null
+        },
+        "net_debt_identified": {
+          "value": null,
+          "quality": "missing",
+          "definition": "Deuda identificada \u2212 caja (inversiones separadas)",
+          "period_end": "2026-09-27"
+        },
+        "nwc_core": {
+          "value": null,
+          "quality": "missing",
+          "definition": "Cuentas por cobrar + inventario \u2212 cuentas por pagar",
+          "period_end": "2026-09-27"
+        },
+        "nwc_proxy": {
+          "value": null,
+          "quality": "missing",
+          "definition": "Activos corrientes \u2212 caja \u2212 inversiones \u2212 pasivos corrientes + deuda corriente",
+          "period_end": "2026-09-27"
+        },
+        "operating_leases_current": {
+          "value": null,
+          "quality": "missing",
+          "definition": "Dato no disponible",
+          "period_end": null
+        },
+        "operating_leases_noncurrent": {
+          "value": null,
+          "quality": "missing",
+          "definition": "Dato no disponible",
+          "period_end": null
+        },
+        "payables": {
+          "value": null,
+          "quality": "missing",
+          "definition": "Dato no disponible",
+          "period_end": null
+        },
+        "receivables": {
+          "value": 9252800000.0,
+          "quality": "reported",
+          "definition": "receivables",
+          "period_end": "2026-09-27"
+        },
+        "short_borrowings": {
+          "value": null,
+          "quality": "missing",
+          "definition": "Dato no disponible",
+          "period_end": null
+        }
+      },
+      "ttm": {
+        "start": "2025-09-29",
+        "end": "2026-09-27",
+        "source_periods": {
+          "annual": [
+            "2025-01-01",
+            "2025-12-31"
+          ],
+          "current": [
+            "2026-01-01",
+            "2026-09-27"
+          ],
+          "previous": [
+            "2025-01-01",
+            "2025-09-28"
+          ]
+        },
+        "metrics": {
+          "average_ic": {
+            "value": null,
+            "unit": "EUR",
+            "quality": "missing",
+            "definition": "(IC inicial + IC final) / 2"
+          },
+          "capex": {
+            "value": 1563000000.0,
+            "unit": "EUR",
+            "quality": "derived",
+            "definition": "FY + YTD actual \u2212 YTD previo (misma moneda y ejercicio fiscal)"
+          },
+          "cash_bridge": {
+            "value": null,
+            "unit": "EUR",
+            "quality": "missing",
+            "definition": "CFO + flujo inversor + flujo de financiaci\u00f3n + efecto FX"
+          },
+          "cash_bridge_residual": {
+            "value": null,
+            "unit": "EUR",
+            "quality": "missing",
+            "definition": "\u0394caja del balance \u2212 puente de flujos reportados"
+          },
+          "cash_change": {
+            "value": null,
+            "unit": "EUR",
+            "quality": "missing",
+            "definition": "Caja final \u2212 caja inicial"
+          },
+          "cashflow_adjustments_unallocated": {
+            "value": 8226800000.0,
+            "unit": "EUR",
+            "quality": "derived",
+            "definition": "CFO \u2212 utilidad neta \u2212 D&A"
+          },
+          "cashflow_residual": {
+            "value": null,
+            "unit": "EUR",
+            "quality": "missing",
+            "definition": "FCFF contable \u2212 FCFF desde CFO"
+          },
+          "cf_wc": {
+            "value": null,
+            "unit": "EUR",
+            "quality": "missing",
+            "definition": "FY + YTD actual \u2212 YTD previo (misma moneda y ejercicio fiscal)"
+          },
+          "cff": {
+            "value": null,
+            "unit": "EUR",
+            "quality": "missing",
+            "definition": "FY + YTD actual \u2212 YTD previo (misma moneda y ejercicio fiscal)"
+          },
+          "cfi": {
+            "value": null,
+            "unit": "EUR",
+            "quality": "missing",
+            "definition": "FY + YTD actual \u2212 YTD previo (misma moneda y ejercicio fiscal)"
+          },
+          "debt_issued": {
+            "value": 739200000.0,
+            "unit": "EUR",
+            "quality": "derived",
+            "definition": "FY + YTD actual \u2212 YTD previo (misma moneda y ejercicio fiscal)"
+          },
+          "debt_repaid": {
+            "value": null,
+            "unit": "EUR",
+            "quality": "missing",
+            "definition": "FY + YTD actual \u2212 YTD previo (misma moneda y ejercicio fiscal)"
+          },
+          "delta_nwc": {
+            "value": null,
+            "unit": "EUR",
+            "quality": "missing",
+            "definition": "NWC proxy final \u2212 NWC proxy inicial"
+          },
+          "dna": {
+            "value": 1024200000.0,
+            "unit": "EUR",
+            "quality": "derived",
+            "definition": "FY + YTD actual \u2212 YTD previo (misma moneda y ejercicio fiscal)"
+          },
+          "ebit": {
+            "value": 15217700000.0,
+            "unit": "EUR",
+            "quality": "derived",
+            "definition": "FY + YTD actual \u2212 YTD previo (misma moneda y ejercicio fiscal)"
+          },
+          "fcf": {
+            "value": 21162300000.0,
+            "unit": "EUR",
+            "quality": "derived",
+            "definition": "CFO \u2212 CAPEX en efectivo"
+          },
+          "fcfe": {
+            "value": null,
+            "unit": "EUR",
+            "quality": "missing",
+            "definition": "CFO \u2212 CAPEX + financiaci\u00f3n neta identificada"
+          },
+          "fcff": {
+            "value": null,
+            "unit": "EUR",
+            "quality": "missing",
+            "definition": "NOPAT + D&A \u2212 CAPEX \u2212 \u0394NWC proxy"
+          },
+          "fcff_cashflow": {
+            "value": null,
+            "unit": "EUR",
+            "quality": "missing",
+            "definition": "CFO \u2212 CAPEX + inter\u00e9s despu\u00e9s de impuestos"
+          },
+          "fx_cash": {
+            "value": null,
+            "unit": "EUR",
+            "quality": "missing",
+            "definition": "FY + YTD actual \u2212 YTD previo (misma moneda y ejercicio fiscal)"
+          },
+          "interest_after_tax": {
+            "value": null,
+            "unit": "EUR",
+            "quality": "missing",
+            "definition": "Gasto por inter\u00e9s \u00d7 (1 \u2212 tasa efectiva); no Kd marginal"
+          },
+          "interest_expense": {
+            "value": null,
+            "unit": "EUR",
+            "quality": "missing",
+            "definition": "FY + YTD actual \u2212 YTD previo (misma moneda y ejercicio fiscal)"
+          },
+          "interest_paid": {
+            "value": null,
+            "unit": "EUR",
+            "quality": "missing",
+            "definition": "FY + YTD actual \u2212 YTD previo (misma moneda y ejercicio fiscal)"
+          },
+          "net_borrowing": {
+            "value": null,
+            "unit": "EUR",
+            "quality": "missing",
+            "definition": "Deuda emitida \u2212 principal reembolsado identificado"
+          },
+          "net_income": {
+            "value": 13474300000.0,
+            "unit": "EUR",
+            "quality": "derived",
+            "definition": "FY + YTD actual \u2212 YTD previo (misma moneda y ejercicio fiscal)"
+          },
+          "nopat": {
+            "value": 12630045020.720755,
+            "unit": "EUR",
+            "quality": "estimated",
+            "definition": "EBIT \u00d7 (1 \u2212 tasa efectiva reportada)"
+          },
+          "ocf": {
+            "value": 22725300000.0,
+            "unit": "EUR",
+            "quality": "derived",
+            "definition": "FY + YTD actual \u2212 YTD previo (misma moneda y ejercicio fiscal)"
+          },
+          "pretax": {
+            "value": 15877800000.0,
+            "unit": "EUR",
+            "quality": "derived",
+            "definition": "FY + YTD actual \u2212 YTD previo (misma moneda y ejercicio fiscal)"
+          },
+          "reinvestment": {
+            "value": null,
+            "unit": "EUR",
+            "quality": "missing",
+            "definition": "CAPEX \u2212 D&A + \u0394NWC proxy"
+          },
+          "revenue": {
+            "value": 39473500000.0,
+            "unit": "EUR",
+            "quality": "derived",
+            "definition": "FY + YTD actual \u2212 YTD previo (misma moneda y ejercicio fiscal)"
+          },
+          "roic": {
+            "value": null,
+            "unit": "ratio",
+            "quality": "missing",
+            "definition": "NOPAT del per\u00edodo / capital invertido medio, sin floor/cap; no anualizado"
+          },
+          "sbc": {
+            "value": 218400000.0,
+            "unit": "EUR",
+            "quality": "derived",
+            "definition": "FY + YTD actual \u2212 YTD previo (misma moneda y ejercicio fiscal)"
+          },
+          "shares_basic": {
+            "value": null,
+            "unit": "shares",
+            "quality": "missing",
+            "definition": "Promedio ponderado por d\u00edas: FY + YTD actual \u2212 YTD previo; no suma de promedios"
+          },
+          "shares_diluted": {
+            "value": null,
+            "unit": "shares",
+            "quality": "missing",
+            "definition": "Promedio ponderado por d\u00edas: FY + YTD actual \u2212 YTD previo; no suma de promedios"
+          },
+          "tax": {
+            "value": 2699900000.0,
+            "unit": "EUR",
+            "quality": "derived",
+            "definition": "FY + YTD actual \u2212 YTD previo (misma moneda y ejercicio fiscal)"
+          },
+          "tax_rate": {
+            "value": 0.17004244920580938,
+            "unit": "ratio",
+            "quality": "derived",
+            "definition": "Gasto fiscal / beneficio antes de impuestos"
+          }
+        }
+      },
+      "valuation": {
+        "actionable": false,
+        "assumptions": {
+          "beta": 1.3,
+          "erp": 0.055,
+          "fx_to_usd": 1.08,
+          "horizon": 10,
+          "kd_pre_tax": 0.036,
+          "methodology_validated": false,
+          "params_date": "2026-11",
+          "risk_free": 0.026,
+          "roiic_initial": 0.15,
+          "source": "Par\u00e1metros manuales heredados de valuation_engine.py (SHA P0 69819ae); no fuentes de mercado verificadas hoy.",
+          "source_url": "https://github.com/pshk-star/giic-invest/blob/69819ae3cca1ecebe9a3708568de86ee8a556586/backend/app/research/valuation_engine.py",
+          "terminal_growth": 0.022
+        },
+        "blocking_reasons": [
+          "Faltan inputs para DCF: financial_debt, ic",
+          "Alcance de deuda incompleto; no se calcula WACC con un subtotal como deuda total",
+          "Cantidad vigente de acciones antigua"
+        ],
+        "enterprise_value": null,
+        "equity_value": null,
+        "fair_value_per_listed_unit_usd": null,
+        "limitations": [
+          "DCF indicativo; supuestos de crecimiento/ROIIC y costes de capital no validados econ\u00f3micamente.",
+          "Leases operativos: gasto operativo, sin segunda deducci\u00f3n autom\u00e1tica en EV. Financiados se muestran aparte; verificar inclusi\u00f3n en deuda.",
+          "Denominador por t\u00edtulo: acciones vigentes; diluidas ponderadas son una medida de EPS, no una cantidad vigente.",
+          "SBC/diluci\u00f3n futura, caja operativa y otros derechos sobre equity requieren pol\u00edticas econ\u00f3micas adicionales."
+        ],
+        "listed_unit_ratio": 1,
+        "method": "FCFF",
+        "methodology_validated": false,
+        "projection": [],
+        "shares_outstanding": {
+          "currency": null,
+          "definition": "shares_outstanding",
+          "inputs": [],
+          "known_at": "2026-02-25",
+          "metric": "shares_outstanding",
+          "notes": [],
+          "period_end": "2025-12-31",
+          "period_start": null,
+          "precision": null,
+          "priority": 0,
+          "published_at": "2026-02-25",
+          "quality": "reported",
+          "raw_value": 385417665,
+          "source": {
+            "accession": "0001628280-26-011378",
+            "concept": "CommonStockSharesOutstanding",
+            "description": "Number of shares of common stock outstanding. Common stock represent the ownership interest in a corporation.",
+            "form": "20-F",
+            "kind": "SEC XBRL",
+            "sha256": "28be6fd0f5608350ec396ae5d5097e45da95f4f29ad3fbd19aac328a15cce3d4",
+            "taxonomy": "us-gaap",
+            "url": "https://www.sec.gov/Archives/edgar/data/937966/000162828026011378/"
+          },
+          "sources": [
+            {
+              "accession": "0001628280-26-011378",
+              "concept": "CommonStockSharesOutstanding",
+              "description": "Number of shares of common stock outstanding. Common stock represent the ownership interest in a corporation.",
+              "form": "20-F",
+              "kind": "SEC XBRL",
+              "sha256": "28be6fd0f5608350ec396ae5d5097e45da95f4f29ad3fbd19aac328a15cce3d4",
+              "taxonomy": "us-gaap",
+              "url": "https://www.sec.gov/Archives/edgar/data/937966/000162828026011378/"
+            }
+          ],
+          "unit": "shares",
+          "value": 385417665.0
+        },
+        "status": "blocked",
+        "wacc": {
+          "beta": 1.3,
+          "debt_weight": null,
+          "equity_weight": null,
+          "erp": 0.055,
+          "kd_pre_tax": 0.036,
+          "ke": 0.0975,
+          "params_date": "2026-11",
+          "risk_free": 0.026,
+          "source": "Par\u00e1metros manuales heredados de valuation_engine.py (SHA P0 69819ae); no fuentes de mercado verificadas hoy.",
+          "source_url": "https://github.com/pshk-star/giic-invest/blob/69819ae3cca1ecebe9a3708568de86ee8a556586/backend/app/research/valuation_engine.py",
+          "value": null
+        }
+      },
+      "source_receipts": [
+        {
+          "bytes": 1837771,
+          "captured_at": "2026-11-20T15:27:42.092364+00:00",
+          "sha256": "28be6fd0f5608350ec396ae5d5097e45da95f4f29ad3fbd19aac328a15cce3d4",
+          "transport": "live HTTPS",
+          "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000937966.json"
+        },
+        {
+          "bytes": 1369295,
+          "captured_at": "2026-11-20T15:27:43.175935+00:00",
+          "sha256": "562ba8423b4cdb74f48c0d033f9c1571c314f525f252cffce245ad532b03e2a9",
+          "transport": "live HTTPS",
+          "url": "https://www.investor.asml.com/static-files/d310262b-d037-485d-83b5-92c93cc462f0"
+        }
+      ]
+    }
+  }
+}

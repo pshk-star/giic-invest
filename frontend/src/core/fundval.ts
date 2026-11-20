@@ -1,3 +1,4 @@
+import type { FinancialLedger } from './financial-ledger';
 import type { FinancialQuality } from "./financial-quality";
 // P1.9 — Tipos del payload de valoración fundamental. El cálculo vive en el backend
 // (app/jobs/fundamental_valuation.py); el frontend SOLO renderiza. No se duplica aritmética.
@@ -58,6 +59,7 @@ export interface ModelBlock {
 }
 
 export interface CompanyValuation {
+  financial_ledger?: FinancialLedger;
   financial_quality?: FinancialQuality;
   feed_valid_until?: string; // Read-time coverage/freshness admission; never recalculates the FV.
   status?: "consistente" | "en_revision" | "no_valorable";

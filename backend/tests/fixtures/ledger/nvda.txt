@@ -1,0 +1,183 @@
+NVIDIA CORPORATION
+                             CONDENSED CONSOLIDATED STATEMENTS OF INCOME
+                                            (In millions, except per share data)
+                                                       (Unaudited)
+
+
+
+
+                                                              Three Months Ended                 Nine Months Ended
+                                                          October 25,       October 26,      October 25,   October 26,
+                                                               2026                2025          2026          2025
+
+
+Revenue                                                   $    115,844      $       57,006   $   293,681   $    147,811
+Cost of revenue                                                  29,168             15,157        73,705         45,441
+Gross profit                                                     86,676             41,849       219,976        102,370
+
+
+Operating expenses
+  Research and development                                        7,454              4,705        20,829         12,985
+  Sales, general and administrative                               1,702              1,134         4,356          3,297
+
+    Total operating expenses                                      9,156              5,839        25,185         16,282
+
+
+Operating income                                                 77,520             36,010       194,791         86,088
+Other income, net                                                 1,497              1,926        25,636          4,964
+
+
+Income before income tax                                         79,017             37,936       220,427         91,052
+Income tax expense                                               13,730              6,026        37,130         13,945
+Net income                                                $      65,287     $       31,910   $   183,297   $     77,107
+
+
+Net income per share:
+  Basic                                                   $        2.71     $         1.31   $      7.58   $         3.16
+  Diluted                                                 $        2.70     $         1.30   $      7.55   $         3.14
+
+
+Weighted average shares used in per share
+computation:
+
+  Basic                                                          24,106             24,327        24,194         24,378
+  Diluted                                                        24,186             24,483        24,287         24,542
+
+
+
+
+                                                NVIDIA CORPORATION
+                                 CONDENSED CONSOLIDATED BALANCE SHEETS
+                                              (In millions)
+
+
+
+
+                                              (Unaudited)
+
+
+
+
+                                                              October 25,       January 25,
+                                                                  2026              2026
+ASSETS
+
+
+Current assets:
+  Cash and cash equivalents                                   $    29,089       $    10,605
+  Marketable debt securities                                       24,423            39,065
+  Marketable equity securities                                     44,219            12,886
+  Accounts receivable, net                                         81,033            38,466
+  Inventories                                                      39,724            21,403
+  Prepaid expenses and other current assets                         3,506             3,180
+
+    Total current assets                                          221,994           125,605
+
+
+Property and equipment, net                                        19,227            10,383
+Operating lease assets                                              6,383             2,867
+Goodwill                                                           26,451            20,832
+Intangible assets, net                                              4,056             3,306
+Deferred income tax assets                                         11,383            13,258
+Non-marketable securities                                          65,528            22,251
+Other assets                                                       17,166             8,301
+    Total assets                                              $   372,188       $   206,803
+
+
+LIABILITIES AND SHAREHOLDERS' EQUITY
+
+
+Current liabilities:
+  Accounts payable                                            $    21,074       $     9,812
+  Accrued and other current liabilities                            33,287            21,352
+  Short-term debt                                                           -              999
+    Total current liabilities                                      54,361            32,163
+
+
+
+Long-term debt                                                     32,371             7,469
+Long-term operating lease liabilities                               5,777             2,572
+Other long-term liabilities                                        13,013             7,306
+
+    Total liabilities                                             105,522            49,510
+
+
+Shareholders' equity                                              266,666           157,293
+    Total liabilities and shareholders' equity                                                 $   372,188    $   206,803
+
+
+
+
+                                                  NVIDIA CORPORATION
+                            CONDENSED CONSOLIDATED STATEMENTS OF CASH FLOWS
+                                                          (In millions)
+                                                          (Unaudited)
+
+
+
+
+                                                                Three Months Ended                 Nine Months Ended
+                                                            October 25,      October 26,       October 25,    October 26,
+                                                                2026             2025              2026           2025
+
+
+Cash flows from operating activities:
+Net income                                                 $      65,287     $    31,910       $   183,297    $    77,107
+Adjustments to reconcile net income to net cash
+provided by operating activities:
+  Stock-based compensation expense                                  2,088          1,655             6,042          4,753
+  Depreciation and amortization                                     1,254           752              3,378          2,031
+  Deferred income taxes                                               676           124              1,658         (2,035)
+  Losses from derivatives, net                                        492                 -           829                 -
+  Gains from equity securities, net                                (1,767)        (1,354)          (25,474)        (3,426)
+  Other                                                              (183)              (80)          (298)          (276)
+Changes in operating assets and liabilities, net of
+acquisitions:
+  Accounts receivable                                            (18,052)         (5,583)          (42,642)       (10,325)
+  Inventories                                                      (8,148)        (4,823)          (18,352)        (9,703)
+  Prepaid expenses and other assets                                (1,366)              (89)        (7,846)            857
+  Accounts payable                                                  4,424           (223)            8,550          2,032
+  Accrued and other current liabilities                             1,651          1,129             9,666          4,204
+  Other long-term liabilities                                       1,897           332              3,867          1,311
+
+Net cash provided by operating activities                         48,253          23,750           122,675         66,530
+
+
+Cash flows from investing activities:
+  Proceeds from sales and maturities of debt securities           21,258           2,728            47,821          9,467
+  Proceeds from sales of equity securities                          2,253                2           9,493               72
+  Purchases of equity securities                                 (15,696)         (3,706)          (58,100)        (4,952)
+  Purchases of debt securities                                   (11,414)         (5,718)          (33,191)       (19,826)
+  Purchases related to property and equipment and
+  intangible assets                                                (4,422)        (1,637)           (8,856)        (4,758)
+  Acquisitions, net of cash acquired and other                     (2,718)          (694)           (3,031)        (1,370)
+
+Net cash used in investing activities                            (10,739)         (9,025)          (45,864)       (21,367)
+Cash flows from financing activities:
+
+
+  Proceeds related to issuance of debt, net of costs                              -                       -         24,896                       -
+  Proceeds related to employee stock plans                                  279                      274                 795                643
+  Payments related to repurchases of common stock                     (22,122)                  (12,456)            (61,166)          (36,271)
+  Dividends paid                                                        (6,026)                      (243)          (12,316)             (732)
+
+                                                                        (1,707)                  (2,429)             (6,238)           (5,809)
+  Payments related to employee stock plan taxes
+  Groq, Inc.                                                                      -                       -          (2,944)                     -
+  Repayment of debt                                                     (1,000)                           -          (1,000)                     -
+  Principal payments on property and equipment and
+  intangible assets                                                           (54)                    (24)               (147)              (97)
+  Other                                                                    (238)                          -              (207)                   -
+
+Net cash used in financing activities                                 (30,868)                  (14,878)            (58,327)          (42,266)
+
+
+Change in cash and cash equivalents                                     6,646                        (153)          18,484              2,897
+Cash and cash equivalents at beginning of period                       22,443                   11,639              10,605              8,589
+
+Cash and cash equivalents at end of period                     $       29,089             $     11,486        $     29,089       $     11,486
+
+
+
+
+                                                   NVIDIA CORPORATION

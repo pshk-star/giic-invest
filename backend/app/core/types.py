@@ -99,6 +99,7 @@ class Fundamentals:
     currency: Optional[str] = None        # divisa de reporte (EDGAR): USD, EUR, TWD, ...
     as_of: Optional[str] = None           # fin del último periodo anual usado (YYYY-MM-DD)
     taxonomy: Optional[str] = None        # us-gaap | ifrs-full (procedencia)
+    financial_ledger: Optional[dict] = None  # Source-linked indicative research; never a governing valuation.
     financial_quality: Optional[dict] = None  # Automatic document-level Research evidence; no model certification.
     is_sample: bool = False
 

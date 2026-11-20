@@ -236,6 +236,25 @@ def run(tickers: List[str], write: bool, snapshot_date: Optional[str], full: boo
                       "generated_at":today, "metrics":{}, "valuation_blocked":True,
                       "blocking_reasons":[f"quality_pipeline_failed:{type(exc).__name__}"],
                       "limitations":["Falló la conciliación; no se certifica el cálculo."]}
+        # Diagnostic ledger shares the original observations and publication transaction.
+        # It never replaces models, actionability, admission controls or economic assumptions.
+        try:
+            from app.research.statement_sources import sec_observations
+            from app.research.financial_ledger import build_financial_ledger
+            source = quality_sources.get(ticker, {})
+            ccy = report.get("currency") or source.get("currency")
+            instrument = instruments.get(ticker, {})
+            price = prices.get(ticker, {})
+            ledger = build_financial_ledger(ticker,
+                sec_observations(source.get("facts") or {}, ccy, date.fromisoformat(today)), ccy,
+                as_of=today, adr_ratio=float(instrument.get("adr_ratio") or 1),
+                quote={"price_usd":price.get("close") if price.get("currency")=="USD" else None,
+                       "as_of":price.get("as_of"), "source":"Dated stored price; not independently verified by ledger"})
+        except Exception as exc:
+            ledger = {"schema_version":"financial-ledger-unavailable", "ticker":ticker,
+                      "actionable":False, "reason":f"{type(exc).__name__}: {exc}"}
+        row["payload"]["financial_ledger"] = ledger
+        results[ticker]["financial_ledger"] = ledger
         row["payload"]["financial_quality"] = report
         results[ticker]["financial_quality"] = report
         if report["valuation_blocked"]:

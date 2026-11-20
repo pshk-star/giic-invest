@@ -1,0 +1,31 @@
+{
+  "kind": "archived_read_only_quotes_not_live",
+  "source": "https://github.com/pshk-star/giic-invest/actions/runs/44578245033",
+  "resultados": {
+    "NVDA": {
+      "precio": 150.9600067138672,
+      "precio_fecha": "2026-11-18",
+      "adr": 1.0
+    },
+    "TSM": {
+      "precio": 362.6199951171875,
+      "precio_fecha": "2026-11-18",
+      "adr": 5.0
+    },
+    "META": {
+      "precio": 616.3800048828125,
+      "precio_fecha": "2026-11-18",
+      "adr": 1.0
+    },
+    "PFE": {
+      "precio": 28.059999465942383,
+      "precio_fecha": "2026-11-18",
+      "adr": 1.0
+    },
+    "ASML": {
+      "precio": 1395.27001953125,
+      "precio_fecha": "2026-11-18",
+      "adr": 1.0
+    }
+  }
+}

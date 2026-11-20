@@ -1,3 +1,5 @@
+import { FinancialLedgerView } from './FinancialLedgerView';
+import { isFinancialLedger } from '../core/financial-ledger';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { getFundamentalValuations } from '../data';
@@ -20,6 +22,7 @@ export function CompanyResearch({ticker,fund,onQuality,onRefresh}:{ticker:string
    .finally(()=>{if(current)setLoading(false);});
   return()=>{current=false;};
  },[ticker,refresh]);
+ const ledger=valuation?.financial_ledger??fund.financial_ledger;
  const quality=valuation?.financial_quality??fund.financial_quality;
  useEffect(()=>{onQuality?.(isFinancialQuality(quality,ticker)?quality:undefined);},[quality,ticker,onQuality]);
  return <>
@@ -36,6 +39,7 @@ export function CompanyResearch({ticker,fund,onQuality,onRefresh}:{ticker:string
    {!loading&&<p className="text-term-warn text-xs">Esta publicación todavía no incluye conciliación automática por métrica. La ficha persistida es información histórica, no evidencia de valoración validada.</p>}
    <FinancialFiche fund={fund}/>
   </section>}
+  {isFinancialLedger(ledger,ticker)&&<FinancialLedgerView key={ticker} ledger={ledger}/>}
   <section id="valuation"><FairValue ticker={ticker} managed valuation={valuation} loadError={error}/></section>
  </>;
 }
