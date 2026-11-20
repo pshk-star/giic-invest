@@ -80,8 +80,15 @@ def reported(obs, ccy, definition=None):
         "definition": definition or obs.get("definition", obs["metric"]),
         "quality": obs.get("quality", "reported"),
         "sources": [obs["source"]],
-        "inputs": [],
-        "notes": [],
+        "inputs": obs.get("inputs", []),
+        "notes": obs.get("notes", [])
+        + (
+            [
+                "Se concilian hechos redondeados del mismo período: se conserva el de mayor precisión documental; los intervalos declarados se solapan."
+            ]
+            if obs.get("rounding_reconciliation")
+            else []
+        ),
     }
 
 
@@ -135,6 +142,8 @@ def balance(observations, end, ccy):
         "cash",
         "investments_current",
         "debt_total",
+        "debt_face_disclosed",
+        "debt_discount_costs",
         "debt_current",
         "debt_noncurrent",
         "lt_debt_current",
@@ -190,6 +199,25 @@ def balance(observations, end, ccy):
         m["financial_debt"]["notes"].append(
             "El documento resumido no acredita ausencia de otros préstamos no corrientes."
         )
+    m["debt_carrying_reconstructed"] = derive(
+        "debt_carrying_reconstructed",
+        "Valor nominal de deuda de largo plazo − descuento y costos de emisión no amortizados",
+        {"face": m["debt_face_disclosed"], "costs": m["debt_discount_costs"]},
+        lambda face, costs: face - costs,
+        ccy,
+        end=end,
+        notes=[
+            "Conciliación nominal/contable de deuda de largo plazo; no acredita ausencia de otros préstamos a corto plazo."
+        ],
+    )
+    m["debt_book_residual"] = derive(
+        "debt_book_residual",
+        "Subtotal de deuda del balance − deuda reconstruida de la nota",
+        {"balance": m["financial_debt"], "note": m["debt_carrying_reconstructed"]},
+        lambda balance, note: balance - note,
+        ccy,
+        end=end,
+    )
     if m["finance_leases"]["value"] is not None:
         m["leases_finance"] = m["finance_leases"]
     else:
@@ -689,6 +717,14 @@ def valuation(observations, b, period, ccy, ticker, quote, adr, assumptions, as_
         result["blocking_reasons"].append("Ratio ADR difiere del documento oficial")
         return result
     sh = pick(observations, "shares_outstanding", instant=True)
+    if (
+        sh
+        and sh.get("source", {}).get("class_coverage")
+        and sh["source"].get("economic_rights_verified") is not True
+    ):
+        result["blocking_reasons"].append(
+            "Cantidad por clases conciliada; equivalencia económica de clases para aplicar un único precio todavía no acreditada"
+        )
     result["shares_outstanding"] = reported(sh, "shares")
     result["listed_unit_ratio"] = adr
     m = (period or {}).get("metrics", {})

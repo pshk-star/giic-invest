@@ -18,6 +18,7 @@ from app.db.session import init_db, SessionLocal, engine
 from app.db.models import FinancialResearchSourceRow, FinancialResearchSnapshotRow
 from app.research.statement_sources import sec_observations, pdf_observations
 from app.research.financial_ledger import build_financial_ledger
+from app.research.filing_sources import filing_observations
 
 ISSUERS = {
     "NVDA": (
@@ -91,7 +92,7 @@ def immutable_tables():
                 )
 
 
-def ingest(source_dir, *, refresh=False, quote_path=None):
+def ingest(source_dir, *, refresh=False, quote_path=None, with_filings=True):
     local_only()
     source_dir = Path(source_dir)
     source_dir.mkdir(parents=True, exist_ok=True)
@@ -155,6 +156,56 @@ def ingest(source_dir, *, refresh=False, quote_path=None):
         for name, profile, url in pdfs:
             path, _ = capture(name, url, "application/pdf")
             obs.extend(pdf_observations(path, profile, url, as_of, fiscal_history=obs))
+        discovery_sha = None
+        if with_filings:
+            submissions_path, discovery_sha = capture(
+                ticker + "-submissions.json",
+                f"https://data.sec.gov/submissions/CIK{cik:010d}.json",
+                "application/json",
+            )
+            recent = json.loads(submissions_path.read_bytes())["filings"]["recent"]
+            eligible = [
+                i
+                for i, f in enumerate(recent["form"])
+                if f in ("10-Q", "10-K", "20-F") and recent["filingDate"][i] <= as_of
+            ]
+            if not eligible:
+                raise ValueError(f"No dated official filing available for {ticker}")
+            selected = [eligible[0]]
+            # A complete annual operating statement is required for the FY+YTD−YTD bridge.
+            if ticker == "PFE":
+                annual = next(
+                    (i for i in eligible if recent["form"][i] == "10-K"), None
+                )
+                if annual is not None and annual not in selected:
+                    selected.append(annual)
+            for index in selected:
+                accession = recent["accessionNumber"][index]
+                filing_url = f'https://www.sec.gov/Archives/edgar/data/{cik}/{accession.replace("-", "")}/{recent["primaryDocument"][index]}'
+                filename = ticker + (
+                    "-filing.html" if index == selected[0] else "-annual-filing.html"
+                )
+                filing_path, _ = capture(filename, filing_url, "text/html")
+                parsed_filing = filing_observations(
+                    filing_path.read_bytes(),
+                    cik=cik,
+                    ccy=ccy,
+                    url=filing_url,
+                    accession=accession,
+                    filed=recent["filingDate"][index],
+                    form=recent["form"][index],
+                    cutoff=date.fromisoformat(as_of),
+                    share_classes=(
+                        ["us-gaap:CommonClassAMember", "us-gaap:CommonClassBMember"]
+                        if ticker == "META"
+                        else None
+                    ),
+                )
+                if not any(o["metric"] == "assets" for o in parsed_filing):
+                    raise ValueError(
+                        f"Missing official balance in requested filing: {ticker} {accession}"
+                    )
+                obs.extend(parsed_filing)
         q = quotes.get(ticker, {})
         quote = (
             {
@@ -173,7 +224,8 @@ def ingest(source_dir, *, refresh=False, quote_path=None):
             "source_receipts": [
                 r
                 for r in receipts
-                if r["sha256"] in {o["source"].get("sha256") for o in obs}
+                if r["sha256"]
+                in ({o["source"].get("sha256") for o in obs} | {discovery_sha})
             ],
             "environment": "local development; no production publication",
             "observations": obs,
@@ -220,8 +272,18 @@ if __name__ == "__main__":
     parser.add_argument("--refresh", action="store_true")
     parser.add_argument("--quotes")
     parser.add_argument("--receipt")
+    parser.add_argument(
+        "--skip-filings",
+        action="store_true",
+        help="Deliberate reduced-coverage replay; not the complete official-source verification",
+    )
     args = parser.parse_args()
-    result = ingest(args.source_dir, refresh=args.refresh, quote_path=args.quotes)
+    result = ingest(
+        args.source_dir,
+        refresh=args.refresh,
+        quote_path=args.quotes,
+        with_filings=not args.skip_filings,
+    )
     output = json.dumps(result, indent=2)
     if args.receipt:
         Path(args.receipt).write_text(output)

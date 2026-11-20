@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { Panel } from "./Panel";
-import { getFundamentalValuations } from "../data";
 import { engineBlock, valuationInput } from "../core/valuation-feed";
 import { governingValuation } from "../core/valuation-policy";
 import { scenarioFv, type CompanyValuation } from "../core/fundval";
@@ -13,7 +12,7 @@ export function FairValue({ ticker, valuation, managed = false, loadError }: { t
     if (managed) return;
     let live = true;
     setCv(undefined); setError(undefined);
-    getFundamentalValuations().then(d => {if(live) setCv(d.resultados[ticker]);})
+    import('../data').then(({getFundamentalValuations})=>getFundamentalValuations()).then(d => {if(live) setCv(d.resultados[ticker]);})
       .catch(e => {if(live) setError(String(e));});
     return () => { live = false; };
   }, [ticker,managed]);

@@ -1,5 +1,7 @@
 # Entrega funcional: Research y construcción financiera del valor
 
+Esta entrega conserva su captura original. La continuación con documentos completos y conciliaciones adicionales está en [ENTREGA_LEDGER_DOCUMENTOS_COMPLETOS.md](ENTREGA_LEDGER_DOCUMENTOS_COMPLETOS.md).
+
 Fecha de comprobación: 20 de noviembre de 2026. Desarrollo local, sin merge, despliegue, migraciones productivas ni nuevas suscripciones.
 
 Se añadió un ledger financiero al Research existente. Cada cifra permite desplegar su definición, las cantidades de entrada, fechas, moneda y documentos. Los resultados incompletos se conservan como investigación y nunca sustituyen la política gobernante del PR #2.

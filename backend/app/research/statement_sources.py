@@ -204,6 +204,7 @@ def sec_observations(facts, ccy, cutoff):
                                     src,
                                     published=r["filed"],
                                     raw=r["val"],
+                                    precision=r.get("precision"),
                                 ),
                                 "priority": priority,
                             }
@@ -282,6 +283,31 @@ def pick(observations, metric, *, end=None, start=None, instant=False, annual=Fa
         )
     ]
     if len({r["value"] for r in peers}) > 1:
+        precise = [
+            r
+            for r in peers
+            if r["value"] is not None
+            and isinstance(r.get("precision"), (int, float))
+            and r["precision"] > 0
+        ]
+        if precise:
+            best = min(precise, key=lambda r: r["precision"])
+            if all(
+                r["value"] is not None
+                and abs(r["value"] - best["value"])
+                <= ((r.get("precision") or 0) + best["precision"]) / 2
+                for r in peers
+            ):
+                return {
+                    **best,
+                    "rounding_reconciliation": {
+                        "policy": "most precise fact; all other facts overlap their disclosed rounding intervals",
+                        "observations": [
+                            {"value": r["value"], "precision": r.get("precision")}
+                            for r in peers
+                        ],
+                    },
+                }
         return {
             **chosen,
             "value": None,

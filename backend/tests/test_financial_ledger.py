@@ -416,3 +416,25 @@ def test_dedicated_sectors_cannot_enter_generic_dcf():
     assert l["valuation"]["method"] == "RIM"
     assert l["valuation"]["enterprise_value"] is None
     assert l["valuation"]["blocking_reasons"]
+
+
+def test_disclosed_rounding_can_reconcile_but_cannot_hide_material_conflict():
+    precise = {**obs("assets", 32667300000), "precision": 100000}
+    coarse = {**obs("assets", 32700000000), "precision": 100000000}
+    r = pick([precise, coarse], "assets", instant=True)
+    assert r["value"] == 32667300000
+    assert r["rounding_reconciliation"]
+    assert pick([precise, {**coarse, "value": 33000000000}], "assets")["value"] is None
+    # Unknown precision never supplies an invented economic tolerance.
+    assert pick([obs("cash", 10), obs("cash", 11)], "cash")["value"] is None
+
+
+def test_face_and_carrying_debt_bridge_does_not_change_total_scope():
+    rows = balanced() + [
+        obs("debt_face_disclosed", 250),
+        obs("debt_discount_costs", 10),
+    ]
+    b = balance(rows, "2026-09-30", "USD")
+    assert b["metrics"]["debt_carrying_reconstructed"]["value"] == 240
+    assert b["metrics"]["debt_book_residual"]["value"] == 0
+    assert b["metrics"]["financial_debt"]["value"] == 240

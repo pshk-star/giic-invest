@@ -58,8 +58,8 @@ def local_db(tmp_path, monkeypatch):
 
 def test_real_sqlite_replay_and_immutable_originals(local_db):
     engine, path = local_db
-    first = job.ingest(path)
-    second = job.ingest(path)
+    first = job.ingest(path, with_filings=False)
+    second = job.ingest(path, with_filings=False)
     assert first["snapshots"] == second["snapshots"]
     with engine.connect() as db:
         assert db.scalar(text("select count(*) from financial_research_snapshots")) == 2
@@ -74,10 +74,10 @@ def test_real_sqlite_replay_and_immutable_originals(local_db):
 
 def test_provider_failure_leaves_previous_publication_unchanged(local_db):
     engine, path = local_db
-    first = job.ingest(path)
+    first = job.ingest(path, with_filings=False)
     (path / "PFE.json").unlink()
     with pytest.raises(FileNotFoundError):
-        job.ingest(path)
+        job.ingest(path, with_filings=False)
     with engine.connect() as db:
         assert set(
             db.scalars(text("select id from financial_research_snapshots"))
@@ -95,7 +95,7 @@ def test_failure_during_transaction_rolls_back_all_documents_and_snapshots(local
             )
         )
     with pytest.raises(IntegrityError):
-        job.ingest(path)
+        job.ingest(path, with_filings=False)
     with engine.connect() as db:
         assert db.scalar(text("select count(*) from financial_research_snapshots")) == 0
         assert db.scalar(text("select count(*) from financial_research_sources")) == 0
@@ -119,14 +119,45 @@ def test_real_http_provider_error_cannot_replace_stored_research(local_db, monke
     from urllib.error import URLError
 
     engine, path = local_db
-    first = job.ingest(path)
+    first = job.ingest(path, with_filings=False)
 
     def fail(*args, **kwargs):
         raise URLError("official provider unavailable")
 
     monkeypatch.setattr(job.urllib.request, "urlopen", fail)
     with pytest.raises(URLError):
-        job.ingest(path, refresh=True)
+        job.ingest(path, refresh=True, with_filings=False)
+    with engine.connect() as db:
+        assert set(
+            db.scalars(text("select id from financial_research_snapshots"))
+        ) == set(first["snapshots"].values())
+
+
+def test_requested_filing_without_admissible_facts_cannot_publish_reduced_coverage(
+    local_db,
+):
+    engine, path = local_db
+    first = job.ingest(path, with_filings=False)
+    for ticker in ("META", "PFE"):
+        (path / (ticker + "-submissions.json")).write_text(
+            json.dumps(
+                {
+                    "filings": {
+                        "recent": {
+                            "form": ["10-Q"],
+                            "filingDate": ["2026-11-01"],
+                            "accessionNumber": ["0000000000-26-000001"],
+                            "primaryDocument": ["report.htm"],
+                        }
+                    }
+                }
+            )
+        )
+        (path / (ticker + "-filing.html")).write_text(
+            "<html>provider error page with HTTP 200</html>"
+        )
+    with pytest.raises(ValueError, match="Missing official balance"):
+        job.ingest(path)
     with engine.connect() as db:
         assert set(
             db.scalars(text("select id from financial_research_snapshots"))

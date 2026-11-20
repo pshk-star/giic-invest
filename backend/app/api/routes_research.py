@@ -33,7 +33,13 @@ def source(sha: str, db: Session = Depends(get_db)):
     return Response(
         row.content,
         media_type=row.media_type,
-        headers={"ETag": sha, "Cache-Control": "private, max-age=3600"},
+        headers={
+            "ETag": sha,
+            "Cache-Control": "private, max-age=3600",
+            "Content-Disposition": f'attachment; filename="{sha}"',
+            "X-Content-Type-Options": "nosniff",
+            "Content-Security-Policy": "sandbox; default-src 'none'",
+        },
     )
 
 
