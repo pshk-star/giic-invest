@@ -17,3 +17,8 @@ body {
 .tabnum {
   font-variant-numeric: tabular-nums;
 }
+
+@layer components {
+ .workspace-input { @apply block w-full bg-term-bg border border-term-border rounded-lg p-2 mt-1; }
+ .workspace-button { @apply border border-term-accent bg-term-panel2 text-term-accent rounded-lg px-4 py-2 hover:brightness-125 disabled:opacity-50; }
+}

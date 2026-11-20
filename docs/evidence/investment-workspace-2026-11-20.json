@@ -1,0 +1,243 @@
+{
+  "source_ingestion": {
+    "as_of": "2026-11-20",
+    "snapshots": {
+      "NVDA": "4a0bdeb1718b2eb356aadd35c7e8b7bbd3aa62f71b7049053d28f13750aac670",
+      "META": "0fba26ef2eb3cc4b5769d5ce74e6e4eb790f03250d5819980f35f563901a8fde",
+      "PFE": "e7a61d8b3bec6686fc99d1bc4d88c1d4972026b91760257f1573c014fa06ecea",
+      "TSM": "44d250a4faca977cd87d4bebd7149f0e163a94abc75860de8cf31313fedf7494",
+      "ASML": "b36d75f18082dd36560c9fb2935c760a4a619953ecfc0f5b6da3c371b831387d"
+    },
+    "sources": [
+      {
+        "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001045810.json",
+        "sha256": "19ef503a5770f5660964b3c3aea6937579d9b359da344afe6a9adf59c63d26ff",
+        "bytes": 4092966,
+        "transport": "live HTTPS",
+        "captured_at": "2026-11-20T18:59:37.873655+00:00"
+      },
+      {
+        "url": "https://nvidianews.nvidia.com/_gallery/download_pdf/6afcc55b3d633299c104d103/",
+        "sha256": "9a18609509e46dd846f7e1f9bc18445807f332314ff28c1d27b329082dab3813",
+        "bytes": 92094,
+        "transport": "live HTTPS",
+        "captured_at": "2026-11-20T18:59:38.420215+00:00"
+      },
+      {
+        "url": "https://data.sec.gov/submissions/CIK0001045810.json",
+        "sha256": "bd9dbcb9c9fb2ed73869cb524b442ebbc838eb9da2ec8166b1deae6d872a14db",
+        "bytes": 160255,
+        "transport": "live HTTPS",
+        "captured_at": "2026-11-20T18:59:38.614928+00:00"
+      },
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm",
+        "sha256": "e728694fe7884515d5716c3e3ab228ab23975c2862482878201e2fdd6eef7792",
+        "bytes": 1517166,
+        "transport": "live HTTPS",
+        "captured_at": "2026-11-20T18:59:39.047755+00:00"
+      },
+      {
+        "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001326801.json",
+        "sha256": "f8e539cea9d363752df2f9bb33078c19ae897ff7f34d49fe4d9a732d032b94f7",
+        "bytes": 2810958,
+        "transport": "live HTTPS",
+        "captured_at": "2026-11-20T18:59:39.488965+00:00"
+      },
+      {
+        "url": "https://data.sec.gov/submissions/CIK0001326801.json",
+        "sha256": "3e1406ff428ce0dd62925f8974adc636243e6b5ff5aaa842f2e7c85793fcf3d9",
+        "bytes": 157592,
+        "transport": "live HTTPS",
+        "captured_at": "2026-11-20T18:59:39.715231+00:00"
+      },
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026066773/meta-20260930.htm",
+        "sha256": "4031e3f2079f28b46df24ce05aeb397245f51d297f10d605181bb52fe32872af",
+        "bytes": 1826169,
+        "transport": "live HTTPS",
+        "captured_at": "2026-11-20T18:59:40.094192+00:00"
+      },
+      {
+        "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000078003.json",
+        "sha256": "8f379293683cf844f7305fbf11e15716090a9cfe2a2af9cc0ef35bb4d77c6bce",
+        "bytes": 5107152,
+        "transport": "live HTTPS",
+        "captured_at": "2026-11-20T18:59:40.589757+00:00"
+      },
+      {
+        "url": "https://data.sec.gov/submissions/CIK0000078003.json",
+        "sha256": "94f78686c0309554038655d39d897a867c4c8a5fb08922fb05afab93a409d686",
+        "bytes": 145811,
+        "transport": "live HTTPS",
+        "captured_at": "2026-11-20T18:59:40.808623+00:00"
+      },
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/78003/000007800326000127/pfe-20260927.htm",
+        "sha256": "59f4c7ed321d5ff74585f186ae8e25522ec2b5c9c07f497c7f1bc594c6156025",
+        "bytes": 2817014,
+        "transport": "live HTTPS",
+        "captured_at": "2026-11-20T18:59:41.101335+00:00"
+      },
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/78003/000007800326000026/pfe-20251231.htm",
+        "sha256": "0d1062e1759f4ee8e68d798d860fa9e880e4a7255640d4c7b3f3cc18ac4999c8",
+        "bytes": 5222443,
+        "transport": "live HTTPS",
+        "captured_at": "2026-11-20T18:59:42.094968+00:00"
+      },
+      {
+        "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001046179.json",
+        "sha256": "d3ebb91e3ad78c9482e238c4db36df60b295a3b49ca137774706f4f5e526044a",
+        "bytes": 911248,
+        "transport": "live HTTPS",
+        "captured_at": "2026-11-20T18:59:42.787971+00:00"
+      },
+      {
+        "url": "https://investor.tsmc.com/english/encrypt/files/encrypt_file/reports/2026-10/3a94d1034b9e6b22446b674f7aaf3d088a12a193/FS.pdf",
+        "sha256": "05cf01194e35c87d45b4c254a6b04ea0a4cf48af192451caebd3b3046c8d9928",
+        "bytes": 67770,
+        "transport": "live HTTPS",
+        "captured_at": "2026-11-20T18:59:43.185418+00:00"
+      },
+      {
+        "url": "https://investor.tsmc.com/english/encrypt/files/encrypt_file/reports/2025-10/5db3e377172cf60a48e4a3a2d7fb46963789ec51/FS.pdf",
+        "sha256": "8f93fe3b99b63bb78535a1b8bc7b24c973a6686cc1d1a8de45b18cfc32b46aeb",
+        "bytes": 87142,
+        "transport": "live HTTPS",
+        "captured_at": "2026-11-20T18:59:44.587599+00:00"
+      },
+      {
+        "url": "https://investor.tsmc.com/english/encrypt/files/encrypt_file/reports/2026-02/cb73d5f4e019a8f6d7a494a0f8f6c6da2dfc4ee2/FS.pdf",
+        "sha256": "c669bb64a531e615be1da826d11071f267581f81e444b58087c4c83ef45e0bcd",
+        "bytes": 126686,
+        "transport": "live HTTPS",
+        "captured_at": "2026-11-20T18:59:46.202027+00:00"
+      },
+      {
+        "url": "https://data.sec.gov/submissions/CIK0001046179.json",
+        "sha256": "f1f0470bbd95da08c1ca7dcf64ffef9bdcd40ed2efde452f31fb3f5886d38ca1",
+        "bytes": 162235,
+        "transport": "live HTTPS",
+        "captured_at": "2026-11-20T18:59:46.353331+00:00"
+      },
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/1046179/000162828026025362/tsm-20251231.htm",
+        "sha256": "2cf19f2d060f0c78d0fd4fb8d25df1785c7c8bebefff4d38f5499b7bdff6bb62",
+        "bytes": 10355935,
+        "transport": "live HTTPS",
+        "captured_at": "2026-11-20T18:59:47.575296+00:00"
+      },
+      {
+        "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000937966.json",
+        "sha256": "28be6fd0f5608350ec396ae5d5097e45da95f4f29ad3fbd19aac328a15cce3d4",
+        "bytes": 1837771,
+        "transport": "live HTTPS",
+        "captured_at": "2026-11-20T18:59:48.851240+00:00"
+      },
+      {
+        "url": "https://www.investor.asml.com/static-files/d310262b-d037-485d-83b5-92c93cc462f0",
+        "sha256": "562ba8423b4cdb74f48c0d033f9c1571c314f525f252cffce245ad532b03e2a9",
+        "bytes": 1369295,
+        "transport": "live HTTPS",
+        "captured_at": "2026-11-20T18:59:49.966369+00:00"
+      },
+      {
+        "url": "https://data.sec.gov/submissions/CIK0000937966.json",
+        "sha256": "2048ecc83b9e53d318b8f2ba07036d19ded2d304d6471b82fd8317b951d9ba0a",
+        "bytes": 97279,
+        "transport": "live HTTPS",
+        "captured_at": "2026-11-20T18:59:50.134280+00:00"
+      },
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/937966/000162828026011378/asml-20251231.htm",
+        "sha256": "1eae06b0ecedddce1ffcc7bb36ca6b05e7de29b4286419d208351ded8cc3d933",
+        "bytes": 24864734,
+        "transport": "live HTTPS",
+        "captured_at": "2026-11-20T18:59:51.856894+00:00"
+      }
+    ],
+    "production_modified": false
+  },
+  "browser": {
+    "environment": "real local API/JWT/SQLite/browser, no interception",
+    "source": "official ingested statements; archived USD quotes 2026-11-18",
+    "positions": "synthetic user-entered test positions in isolated workspace-proof account, not investor holdings",
+    "companies": [
+      {
+        "ticker": "NVDA",
+        "score": 91.66666666666667,
+        "snapshot_id": "4a0bdeb1718b2eb356aadd35c7e8b7bbd3aa62f71b7049053d28f13750aac670"
+      },
+      {
+        "ticker": "ASML",
+        "score": 58.333333333333336,
+        "snapshot_id": "b36d75f18082dd36560c9fb2935c760a4a619953ecfc0f5b6da3c371b831387d"
+      },
+      {
+        "ticker": "TSM",
+        "score": 58.333333333333336,
+        "snapshot_id": "44d250a4faca977cd87d4bebd7149f0e163a94abc75860de8cf31313fedf7494"
+      },
+      {
+        "ticker": "META",
+        "score": 33.333333333333336,
+        "snapshot_id": "0fba26ef2eb3cc4b5769d5ce74e6e4eb790f03250d5819980f35f563901a8fde"
+      },
+      {
+        "ticker": "PFE",
+        "score": 8.333333333333334,
+        "snapshot_id": "e7a61d8b3bec6686fc99d1bc4d88c1d4972026b91760257f1573c014fa06ecea"
+      }
+    ],
+    "visits": [
+      "http://127.0.0.1:5177/dashboard",
+      "http://127.0.0.1:5177/research/NVDA",
+      "http://127.0.0.1:5177/valuation/NVDA",
+      "http://127.0.0.1:5177/risks/NVDA",
+      "http://127.0.0.1:5177/portfolio?ticker=NVDA",
+      "http://127.0.0.1:5177/portfolio?ticker=NVDA",
+      "http://127.0.0.1:5177/advisor?ticker=NVDA",
+      "http://127.0.0.1:5177/research/TSM",
+      "http://127.0.0.1:5177/research/META",
+      "http://127.0.0.1:5177/research/PFE",
+      "http://127.0.0.1:5177/research/ASML"
+    ],
+    "base_ev": 2369595486945.252,
+    "base_fv_per_share": null,
+    "scenario_actionable": false,
+    "portfolio_nav_before": 11509.600067138672,
+    "portfolio_nav_after": 11509.600067138672,
+    "simulation_persisted": false,
+    "browser_reload_persistence": true,
+    "errors": [],
+    "external_asset_requests": [
+      "https://fonts.googleapis.com/css2?family=Saira+Semi+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&family=Fraunces:ital,opsz,wght@0,9..144,400..560;1,9..144,400..560&family=Inter:wght@400;500;600;700&display=swap",
+      "https://fonts.googleapis.com/css2?family=Saira+Semi+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&family=Fraunces:ital,opsz,wght@0,9..144,400..560;1,9..144,400..560&family=Inter:wght@400;500;600;700&display=swap",
+      "https://fonts.googleapis.com/css2?family=Saira+Semi+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&family=Fraunces:ital,opsz,wght@0,9..144,400..560;1,9..144,400..560&family=Inter:wght@400;500;600;700&display=swap",
+      "https://fonts.googleapis.com/css2?family=Saira+Semi+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&family=Fraunces:ital,opsz,wght@0,9..144,400..560;1,9..144,400..560&family=Inter:wght@400;500;600;700&display=swap",
+      "https://fonts.googleapis.com/css2?family=Saira+Semi+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&family=Fraunces:ital,opsz,wght@0,9..144,400..560;1,9..144,400..560&family=Inter:wght@400;500;600;700&display=swap",
+      "https://fonts.googleapis.com/css2?family=Saira+Semi+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&family=Fraunces:ital,opsz,wght@0,9..144,400..560;1,9..144,400..560&family=Inter:wght@400;500;600;700&display=swap"
+    ],
+    "external_data_requests": [],
+    "production_tested": false
+  },
+  "portfolio_persistence": {
+    "actual_api_starts": 2,
+    "portfolio_unchanged_across_restart": true,
+    "simulation_did_not_mutate_positions": true,
+    "synthetic_positions_isolated": true,
+    "source_quote": {
+      "as_of": "2026-11-18",
+      "live_verified": false,
+      "price_usd": 150.9600067138672,
+      "source": "https://github.com/pshk-star/giic-invest/actions/runs/44578245033",
+      "industry": "Semiconductors & Related Devices"
+    },
+    "quantity": 3,
+    "cash_usd": 7000,
+    "production_touched": false
+  },
+  "financial_blocking": "No recommendations enabled, no final per-share value for incomplete bridges",
+  "source_note": "Official documents real; quotes archived; test holdings synthetic and isolated; production not tested"
+}

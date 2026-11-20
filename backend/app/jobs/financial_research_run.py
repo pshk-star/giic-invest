@@ -101,11 +101,8 @@ def ingest(source_dir, *, refresh=False, quote_path=None, with_filings=True):
     documents = {}
     payloads = {}
     receipts = []
-    quotes = (
-        json.loads(Path(quote_path).read_text()).get("resultados", {})
-        if quote_path
-        else {}
-    )
+    quote_document = json.loads(Path(quote_path).read_text()) if quote_path else {}
+    quotes = quote_document.get("resultados", {})
 
     def capture(filename, url, media):
         path = source_dir / filename
@@ -157,13 +154,15 @@ def ingest(source_dir, *, refresh=False, quote_path=None, with_filings=True):
             path, _ = capture(name, url, "application/pdf")
             obs.extend(pdf_observations(path, profile, url, as_of, fiscal_history=obs))
         discovery_sha = None
+        submissions = {}
         if with_filings:
             submissions_path, discovery_sha = capture(
                 ticker + "-submissions.json",
                 f"https://data.sec.gov/submissions/CIK{cik:010d}.json",
                 "application/json",
             )
-            recent = json.loads(submissions_path.read_bytes())["filings"]["recent"]
+            submissions = json.loads(submissions_path.read_bytes())
+            recent = submissions["filings"]["recent"]
             eligible = [
                 i
                 for i, f in enumerate(recent["form"])
@@ -211,7 +210,9 @@ def ingest(source_dir, *, refresh=False, quote_path=None, with_filings=True):
             {
                 "price_usd": q.get("precio"),
                 "as_of": q.get("precio_fecha"),
-                "source": "Read-only archived governing run; not a live quote",
+                "source": quote_document.get("source")
+                or "Read-only archived governing run; not a live quote",
+                "live_verified": False,
             }
             if q
             else None
@@ -220,6 +221,14 @@ def ingest(source_dir, *, refresh=False, quote_path=None, with_filings=True):
             ticker, obs, ccy, as_of=as_of, quote=quote, adr_ratio=adr
         )
         payloads[ticker] = {
+            "issuer": {
+                "name": facts.get("entityName", ticker),
+                "cik": cik,
+                "industry": submissions.get("sicDescription"),
+                "sic": submissions.get("sic"),
+                "source": f"https://data.sec.gov/submissions/CIK{cik:010d}.json",
+            },
+            "quote": quote,
             "financial_ledger": ledger,
             "source_receipts": [
                 r

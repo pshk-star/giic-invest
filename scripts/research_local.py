@@ -36,7 +36,7 @@ env = {
     "SECRET_KEY": credentials["secret"],
     "ADMIN_USERNAME": credentials["username"],
     "ADMIN_PASSWORD": credentials["password"],
-    "CORS_ORIGINS": "http://127.0.0.1:5176",
+    "CORS_ORIGINS": "http://127.0.0.1:5176,http://127.0.0.1:5177",
     "PYTHONPATH": str(repo / "backend"),
 }
 subprocess.run(

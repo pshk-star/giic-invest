@@ -119,3 +119,19 @@ class FinancialResearchSnapshotRow(Base):
     ticker: Mapped[str] = mapped_column(String(32), index=True)
     payload_json: Mapped[str] = mapped_column(Text)
     created_at: Mapped[datetime] = mapped_column(DateTime, server_default=func.now())
+
+
+class ResearchWorkspacePositionRow(Base):
+    """User-declared local research positions. Never brokerage execution."""
+    __tablename__ = "research_workspace_positions"
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), primary_key=True)
+    ticker: Mapped[str] = mapped_column(String(32), primary_key=True)
+    quantity: Mapped[float] = mapped_column(Float)
+    average_cost_usd: Mapped[float | None] = mapped_column(Float, nullable=True)
+    declared_at: Mapped[datetime] = mapped_column(DateTime, server_default=func.now())
+
+
+class ResearchWorkspaceAccountRow(Base):
+    __tablename__ = "research_workspace_accounts"
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), primary_key=True)
+    cash_usd: Mapped[float | None] = mapped_column(Float, nullable=True)

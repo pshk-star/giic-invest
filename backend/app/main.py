@@ -5,7 +5,7 @@ from fastapi import Depends, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import select
 
-from .api import routes_research
+from .api import routes_research, routes_workspace
 from .config import get_settings
 from .api import (routes_auth, routes_health, routes_market, routes_portfolio,
                   routes_scanner)
@@ -38,6 +38,7 @@ app.include_router(routes_portfolio.router, dependencies=_auth)
 app.include_router(routes_market.router, dependencies=_auth)
 app.include_router(routes_scanner.router, dependencies=_auth)
 app.include_router(routes_research.router, dependencies=_auth)
+app.include_router(routes_workspace.router, dependencies=_auth)
 
 
 def _seed_admin():

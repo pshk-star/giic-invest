@@ -1,6 +1,8 @@
 /// <reference types="vite/client" />
 
 interface ImportMetaEnv {
+  readonly VITE_LOCAL_WORKSPACE?: string;
+  readonly VITE_LOCAL_API_URL?: string;
   // P1.9 — feature flag reversible de la vista de valoración fundamental (experimental).
   readonly VITE_FF_FUNDVAL?: string;
   // P2.1 — feature flag reversible de Advisor 3.0 (experimental).
