@@ -1,3 +1,4 @@
+import {FinancialExecutiveView} from './FinancialExecutiveView';
 import { useState } from 'react';
 import { ledgerValue, type FinancialLedger, type LedgerMetric } from '../core/financial-ledger';
 function Metric({name,metric}:{name:string;metric:LedgerMetric}){
@@ -20,6 +21,8 @@ export function FinancialLedgerView({ledger}:{ledger:FinancialLedger}){
  return <section data-testid="financial-ledger" className="space-y-4 p-4 border border-term-border rounded">
  <h2 className="text-xl">Cómo se construye el valor de {ledger.ticker}</h2>
  <p role="note" className="text-term-warn">Investigación indicativa. Metodología bloqueada; sin recomendaciones automatizadas. Datos conocidos al {ledger.as_of}.</p>
+ <FinancialExecutiveView ledger={ledger}/>
+ <details data-testid="financial-ledger-detail"><summary className="cursor-pointer text-term-accent">Detalle financiero y fuentes: balance, flujos, capital y valoración</summary>
  <h3>Balance más reciente — {ledger.balance.period_end} · {ledger.currency}</h3>
  <p>No se mezclan saldos de fechas diferentes. Despliega cada cifra para ver definición y evidencia.</p>
  {['assets','liabilities','equity_total','cash','investments_current','financial_debt','debt_face_disclosed','debt_discount_costs','debt_carrying_reconstructed','debt_book_residual','leases_finance','leases_ifrs_total','leases_operating','net_debt_identified','ic','nwc_core','nwc_proxy'].map(k=>bm[k]&&<Metric key={k} name={ledger.labels[k]??({assets:'Activos totales',liabilities:'Pasivos totales',equity_total:'Patrimonio total',investments_current:'Inversiones financieras corrientes',net_debt_identified:'Deuda identificada menos caja',leases_ifrs_total:'Arrendamientos IFRS totales (sin separar categorías)',debt_face_disclosed:'Valor nominal de deuda de largo plazo',debt_discount_costs:'Descuento y costos de emisión no amortizados',debt_carrying_reconstructed:'Deuda contable reconstruida de la nota',debt_book_residual:'Diferencia deuda del balance vs nota',average_ic:'Capital invertido medio',cash_change:'Cambio de caja entre balances',cash_bridge:'Puente de caja desde operaciones, inversión, financiación y FX',cash_bridge_residual:'Residual de caja pendiente de conciliación'} as Record<string,string>)[k]??k} metric={bm[k]}/>)}
@@ -38,5 +41,6 @@ export function FinancialLedgerView({ledger}:{ledger:FinancialLedger}){
  <ExplainValues title="WACC: componentes, pesos, moneda y fórmulas" value={v.wacc}/><ExplainValues title="Supuestos heredados del motor: no verificados ni recalibrados" value={v.assumptions}/><ExplainValues title="Puente EV → Equity; partidas sin conciliar" value={v.bridge}/><ExplainValues title="Valor terminal: flujo sostenible y descuento" value={(v as typeof v & {terminal?:Record<string,unknown>}).terminal}/>
  {!!v.projection.length&&<details><summary>Proyección: crecimiento, reinversión, ROIIC y FCFF por año</summary><table className="w-full text-xs"><thead><tr><th>Año</th><th>g</th><th>ROIIC supuesto</th><th>NOPAT</th><th>Reinversión</th><th>FCFF</th></tr></thead><tbody>{v.projection.map(p=><tr key={p.year}>{['year','growth','roiic_assumed','nopat','reinvestment','fcff'].map(k=><td key={k}>{new Intl.NumberFormat('es',{maximumFractionDigits:3}).format(p[k])}</td>)}</tr>)}</tbody></table></details>}
  {ledger.limitations.map((n,i)=><p key={i} className="text-sm">{n}</p>)}
+ </details>
  </section>;
 }

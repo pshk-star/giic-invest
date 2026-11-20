@@ -11,6 +11,10 @@ from datetime import date, timedelta
 from app.research.statement_sources import pick, FLOW_FIELDS
 from app.research.financial_reconciliation import _day
 from app.research import valuation_engine as engine
+from app.research.valuation_explanation import (
+    equity_bridge_controls,
+    financing_diagnostic,
+)
 
 LABELS = {
     "revenue": "Ingresos",
@@ -697,6 +701,8 @@ def valuation(observations, b, period, ccy, ticker, quote, adr, assumptions, as_
         "equity_value": None,
         "fair_value_per_listed_unit_usd": None,
         "blocking_reasons": [],
+        "bridge_controls": equity_bridge_controls(b),
+        "financing_diagnostic": None,
         "limitations": [
             "DCF indicativo; supuestos de crecimiento/ROIIC y costes de capital no validados económicamente.",
             "Leases operativos: gasto operativo, sin segunda deducción automática en EV. Financiados se muestran aparte; verificar inclusión en deuda.",
@@ -901,13 +907,7 @@ def valuation(observations, b, period, ccy, ticker, quote, adr, assumptions, as_
     nci = bm["nci"]["value"]
     eq = ev - debt + required["cash"]
     # Investments and minority adjustments remain explicit. Missing does not become zero.
-    lease_clear = bm["leases_finance"]["value"] == 0
-    bridge_complete = (
-        invest is not None
-        and nci is not None
-        and lease_clear
-        and b["debt_scope"].startswith(("total_reported", "current_plus_noncurrent"))
-    )
+    bridge_complete = all(c["passed"] for c in result["bridge_controls"])
     if invest is not None:
         eq += invest
     if nci is not None:
@@ -941,8 +941,8 @@ def valuation(observations, b, period, ccy, ticker, quote, adr, assumptions, as_
         denominator_policy="Última cantidad ordinaria vigente conocida; no es promedio diluido ni modelo de dilución futura",
     )
     if not bridge_complete:
-        result["blocking_reasons"].append(
-            "Puente de equity incompleto: inversión, minoritarios o inclusión de leases financieros no conciliados; no se publica FV por acción"
+        result["blocking_reasons"].extend(
+            c["reason"] for c in result["bridge_controls"] if not c["passed"]
         )
     nopat = required["nopat"]
     r0 = assumptions["roiic_initial"]
@@ -964,6 +964,7 @@ def valuation(observations, b, period, ccy, ticker, quote, adr, assumptions, as_
                 "present_value": fcff / (1 + wacc) ** year,
             }
         )
+    result["financing_diagnostic"] = financing_diagnostic(result["projection"])
     result["terminal"] = {
         "growth": gt,
         "roiic_assumed": rt,

@@ -1,0 +1,12 @@
+import type {FinancialLedger} from '../core/financial-ledger';
+import {ledgerValue} from '../core/financial-ledger';
+export function FinancialExecutiveView({ledger}:{ledger:FinancialLedger}){
+ const m=ledger.ttm?.metrics,b=ledger.balance.metrics,v=ledger.valuation,f=v.financing_diagnostic;
+ const cards:[string,string][]=[['Ventas últimos doce meses',ledgerValue(m?.revenue)],['Utilidad neta últimos doce meses',ledgerValue(m?.net_income)],['Flujo libre: CFO menos CAPEX',ledgerValue(m?.fcf)],['Deuda financiera identificada',ledgerValue(b.financial_debt)],['Retorno sobre capital medio · proxy',ledgerValue(m?.roic)],['Valor por acción',v.fair_value_per_listed_unit_usd==null?'Bloqueado':ledgerValue({value:v.fair_value_per_listed_unit_usd,unit:'USD'})]];
+ return <div data-testid="financial-executive" className="space-y-3">
+ <h3 className="text-lg">La empresa en seis preguntas</h3><p className="text-sm">Balance al {ledger.balance.period_end}. Flujos {ledger.ttm?`${ledger.ttm.start} → ${ledger.ttm.end}`:'sin TTM admisible'}. La deuda puede ser un subtotal; ROIC y valoración conservan los límites señalados abajo.</p>
+ <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">{cards.map(([label,value])=><div className="border border-term-border p-3 rounded" key={label}><p className="text-term-muted text-sm">{label}</p><strong>{value}</strong></div>)}</div>
+ {Array.isArray(v.bridge_controls)&&<div><h3>Qué falta para pasar de las operaciones al accionista</h3><ul>{v.bridge_controls.map(c=><li key={c.code} data-control={c.code} className={c.passed?'text-term-muted':'text-term-warn'}>{c.passed?'Saldo disponible':'Pendiente'}: {c.reason}</li>)}</ul><p className="text-sm">Un saldo disponible acredita un dato contable; su tratamiento económico y la metodología todavía requieren validación.</p></div>}
+ {f&&<div data-testid="financing-diagnostic" className="border border-term-border p-3"><h3>¿Cómo se financia el crecimiento supuesto?</h3>{f.requires_financing_plan?<><p className="text-term-warn">La reinversión proyectada supera el NOPAT en los años {f.negative_fcff_years.join(', ')}. Hace falta justificar financiación.</p><p>FCFF negativos acumulados, sin compensarlos con años positivos: {ledgerValue({value:f.gross_negative_fcff,unit:ledger.currency})}. Reinversión/NOPAT del primer año: {ledgerValue({value:f.first_year_reinvestment_over_nopat,unit:'ratio'})}.</p></>:<p>No hay FCFF negativos en esta proyección; eso no acredita liquidez ni capacidad de pago de deuda.</p>}<p className="text-sm">{f.definition} {f.limitation}</p></div>}
+ </div>;
+}

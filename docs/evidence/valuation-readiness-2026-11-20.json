@@ -1,0 +1,642 @@
+{
+  "receipt": {
+    "as_of": "2026-11-20",
+    "snapshots": {
+      "NVDA": "4262f0af41a1ca6a6217fabe12ea5f46d4272eb9b9a583afae12d439e9749ff4",
+      "META": "122c6eba559196da8349813f3fa9cb93eb89c011be6fd2f824a9bf37a5be64fa",
+      "PFE": "fa5de181f9f554526b7589b34ff36eef0fa1ae3664100c499f8128d748af1cdd",
+      "TSM": "fa8eef42dd3a028b7017bd4639a568a977f723c709b0ed16ef98920100cc5e8b",
+      "ASML": "bc5a1d79114ddfd675bfb5d3465f60f19bcac168e2c180706087aabb40af71df"
+    },
+    "sources": [
+      {
+        "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001045810.json",
+        "sha256": "19ef503a5770f5660964b3c3aea6937579d9b359da344afe6a9adf59c63d26ff",
+        "bytes": 4092966,
+        "transport": "live HTTPS",
+        "captured_at": "2026-11-20T16:10:24.209468+00:00"
+      },
+      {
+        "url": "https://nvidianews.nvidia.com/_gallery/download_pdf/6afcc55b3d633299c104d103/",
+        "sha256": "9a18609509e46dd846f7e1f9bc18445807f332314ff28c1d27b329082dab3813",
+        "bytes": 92094,
+        "transport": "live HTTPS",
+        "captured_at": "2026-11-20T16:10:24.639293+00:00"
+      },
+      {
+        "url": "https://data.sec.gov/submissions/CIK0001045810.json",
+        "sha256": "bd9dbcb9c9fb2ed73869cb524b442ebbc838eb9da2ec8166b1deae6d872a14db",
+        "bytes": 160255,
+        "transport": "live HTTPS",
+        "captured_at": "2026-11-20T16:10:24.891067+00:00"
+      },
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm",
+        "sha256": "e728694fe7884515d5716c3e3ab228ab23975c2862482878201e2fdd6eef7792",
+        "bytes": 1517166,
+        "transport": "live HTTPS",
+        "captured_at": "2026-11-20T16:10:25.494068+00:00"
+      },
+      {
+        "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001326801.json",
+        "sha256": "f8e539cea9d363752df2f9bb33078c19ae897ff7f34d49fe4d9a732d032b94f7",
+        "bytes": 2810958,
+        "transport": "live HTTPS",
+        "captured_at": "2026-11-20T16:10:26.049914+00:00"
+      },
+      {
+        "url": "https://data.sec.gov/submissions/CIK0001326801.json",
+        "sha256": "3e1406ff428ce0dd62925f8974adc636243e6b5ff5aaa842f2e7c85793fcf3d9",
+        "bytes": 157592,
+        "transport": "live HTTPS",
+        "captured_at": "2026-11-20T16:10:26.410737+00:00"
+      },
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026066773/meta-20260930.htm",
+        "sha256": "4031e3f2079f28b46df24ce05aeb397245f51d297f10d605181bb52fe32872af",
+        "bytes": 1826169,
+        "transport": "live HTTPS",
+        "captured_at": "2026-11-20T16:10:26.716982+00:00"
+      },
+      {
+        "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000078003.json",
+        "sha256": "8f379293683cf844f7305fbf11e15716090a9cfe2a2af9cc0ef35bb4d77c6bce",
+        "bytes": 5107152,
+        "transport": "live HTTPS",
+        "captured_at": "2026-11-20T16:10:27.179494+00:00"
+      },
+      {
+        "url": "https://data.sec.gov/submissions/CIK0000078003.json",
+        "sha256": "94f78686c0309554038655d39d897a867c4c8a5fb08922fb05afab93a409d686",
+        "bytes": 145811,
+        "transport": "live HTTPS",
+        "captured_at": "2026-11-20T16:10:27.419724+00:00"
+      },
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/78003/000007800326000127/pfe-20260927.htm",
+        "sha256": "59f4c7ed321d5ff74585f186ae8e25522ec2b5c9c07f497c7f1bc594c6156025",
+        "bytes": 2817014,
+        "transport": "live HTTPS",
+        "captured_at": "2026-11-20T16:10:28.170094+00:00"
+      },
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/78003/000007800326000026/pfe-20251231.htm",
+        "sha256": "0d1062e1759f4ee8e68d798d860fa9e880e4a7255640d4c7b3f3cc18ac4999c8",
+        "bytes": 5222443,
+        "transport": "live HTTPS",
+        "captured_at": "2026-11-20T16:10:28.909315+00:00"
+      },
+      {
+        "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001046179.json",
+        "sha256": "d3ebb91e3ad78c9482e238c4db36df60b295a3b49ca137774706f4f5e526044a",
+        "bytes": 911248,
+        "transport": "live HTTPS",
+        "captured_at": "2026-11-20T16:10:29.677109+00:00"
+      },
+      {
+        "url": "https://investor.tsmc.com/english/encrypt/files/encrypt_file/reports/2026-10/3a94d1034b9e6b22446b674f7aaf3d088a12a193/FS.pdf",
+        "sha256": "05cf01194e35c87d45b4c254a6b04ea0a4cf48af192451caebd3b3046c8d9928",
+        "bytes": 67770,
+        "transport": "live HTTPS",
+        "captured_at": "2026-11-20T16:10:29.916829+00:00"
+      },
+      {
+        "url": "https://investor.tsmc.com/english/encrypt/files/encrypt_file/reports/2025-10/5db3e377172cf60a48e4a3a2d7fb46963789ec51/FS.pdf",
+        "sha256": "8f93fe3b99b63bb78535a1b8bc7b24c973a6686cc1d1a8de45b18cfc32b46aeb",
+        "bytes": 87142,
+        "transport": "live HTTPS",
+        "captured_at": "2026-11-20T16:10:31.465869+00:00"
+      },
+      {
+        "url": "https://investor.tsmc.com/english/encrypt/files/encrypt_file/reports/2026-02/cb73d5f4e019a8f6d7a494a0f8f6c6da2dfc4ee2/FS.pdf",
+        "sha256": "c669bb64a531e615be1da826d11071f267581f81e444b58087c4c83ef45e0bcd",
+        "bytes": 126686,
+        "transport": "live HTTPS",
+        "captured_at": "2026-11-20T16:10:33.236403+00:00"
+      },
+      {
+        "url": "https://data.sec.gov/submissions/CIK0001046179.json",
+        "sha256": "f1f0470bbd95da08c1ca7dcf64ffef9bdcd40ed2efde452f31fb3f5886d38ca1",
+        "bytes": 162235,
+        "transport": "live HTTPS",
+        "captured_at": "2026-11-20T16:10:33.463083+00:00"
+      },
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/1046179/000162828026025362/tsm-20251231.htm",
+        "sha256": "2cf19f2d060f0c78d0fd4fb8d25df1785c7c8bebefff4d38f5499b7bdff6bb62",
+        "bytes": 10355935,
+        "transport": "live HTTPS",
+        "captured_at": "2026-11-20T16:10:34.632611+00:00"
+      },
+      {
+        "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000937966.json",
+        "sha256": "28be6fd0f5608350ec396ae5d5097e45da95f4f29ad3fbd19aac328a15cce3d4",
+        "bytes": 1837771,
+        "transport": "live HTTPS",
+        "captured_at": "2026-11-20T16:10:35.910025+00:00"
+      },
+      {
+        "url": "https://www.investor.asml.com/static-files/d310262b-d037-485d-83b5-92c93cc462f0",
+        "sha256": "562ba8423b4cdb74f48c0d033f9c1571c314f525f252cffce245ad532b03e2a9",
+        "bytes": 1369295,
+        "transport": "live HTTPS",
+        "captured_at": "2026-11-20T16:10:37.095064+00:00"
+      },
+      {
+        "url": "https://data.sec.gov/submissions/CIK0000937966.json",
+        "sha256": "2048ecc83b9e53d318b8f2ba07036d19ded2d304d6471b82fd8317b951d9ba0a",
+        "bytes": 97279,
+        "transport": "live HTTPS",
+        "captured_at": "2026-11-20T16:10:37.638356+00:00"
+      },
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/937966/000162828026011378/asml-20251231.htm",
+        "sha256": "1eae06b0ecedddce1ffcc7bb36ca6b05e7de29b4286419d208351ded8cc3d933",
+        "bytes": 24864734,
+        "transport": "live HTTPS",
+        "captured_at": "2026-11-20T16:10:39.208562+00:00"
+      }
+    ],
+    "production_modified": false
+  },
+  "parity_with_7ea5e97": "EV, equity and per-share outputs identical for all five issuers",
+  "companies": {
+    "NVDA": {
+      "snapshot_id": "4262f0af41a1ca6a6217fabe12ea5f46d4272eb9b9a583afae12d439e9749ff4",
+      "balance_end": "2026-10-25",
+      "currency": "USD",
+      "bridge_controls": [
+        {
+          "code": "debt_coverage",
+          "currency": "USD",
+          "metric": "financial_debt",
+          "passed": true,
+          "period_end": "2026-10-25",
+          "quality": "derived",
+          "reason": "Deuda identificada con cobertura total corriente/no corriente.",
+          "sources": [
+            {
+              "column": 0,
+              "dash_convention": "printed amount dash = zero",
+              "kind": "issuer PDF",
+              "label": "Short-term debt",
+              "scale": 1000000.0,
+              "sha256": "9a18609509e46dd846f7e1f9bc18445807f332314ff28c1d27b329082dab3813",
+              "url": "https://nvidianews.nvidia.com/_gallery/download_pdf/6afcc55b3d633299c104d103/"
+            },
+            {
+              "column": 0,
+              "dash_convention": null,
+              "kind": "issuer PDF",
+              "label": "Long-term debt",
+              "scale": 1000000.0,
+              "sha256": "9a18609509e46dd846f7e1f9bc18445807f332314ff28c1d27b329082dab3813",
+              "url": "https://nvidianews.nvidia.com/_gallery/download_pdf/6afcc55b3d633299c104d103/"
+            }
+          ],
+          "value": 32371000000.0
+        },
+        {
+          "code": "investments_disclosure",
+          "currency": "USD",
+          "metric": "investments_current",
+          "passed": true,
+          "period_end": "2026-10-25",
+          "quality": "reported",
+          "reason": "Saldo de inversiones corrientes reportado; su car\u00e1cter excedente sigue siendo pol\u00edtica econ\u00f3mica.",
+          "sources": [
+            {
+              "column": 0,
+              "dash_convention": null,
+              "kind": "issuer PDF",
+              "label": "Marketable debt securities",
+              "scale": 1000000.0,
+              "sha256": "9a18609509e46dd846f7e1f9bc18445807f332314ff28c1d27b329082dab3813",
+              "url": "https://nvidianews.nvidia.com/_gallery/download_pdf/6afcc55b3d633299c104d103/"
+            }
+          ],
+          "value": 24423000000.0
+        },
+        {
+          "code": "minority_claims",
+          "currency": "USD",
+          "metric": "nci",
+          "passed": false,
+          "period_end": "2026-10-25",
+          "quality": "missing",
+          "reason": "Falta acreditar minoritarios y sus derechos sobre el EV; ausencia no significa cero.",
+          "sources": [],
+          "value": null
+        },
+        {
+          "code": "finance_lease_classification",
+          "currency": "USD",
+          "metric": "leases_finance",
+          "passed": false,
+          "period_end": "2026-10-25",
+          "quality": "missing",
+          "reason": "Falta el saldo de leases financieros y su inclusi\u00f3n/exclusi\u00f3n en deuda.",
+          "sources": [],
+          "value": null
+        }
+      ],
+      "financing_diagnostic": {
+        "definition": "Suma nominal de FCFF negativos; necesidad impl\u00edcita antes de financiaci\u00f3n, no saldo de caja proyectado.",
+        "first_deficit_year": 1,
+        "first_year_reinvestment_over_nopat": 1.6666666666666667,
+        "funding_capacity_verified": false,
+        "gross_negative_fcff": 451359111772.00586,
+        "limitation": "No incorpora caja operativa m\u00ednima, vencimientos, intereses de nueva financiaci\u00f3n, dividendos, recompras, emisiones ni capacidad de cr\u00e9dito. No se presume financiable ni insolvente.",
+        "negative_fcff_years": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "requires_financing_plan": true
+      },
+      "enterprise_value": 2369595486945.252,
+      "fair_value_per_listed_unit_usd": null,
+      "blocking_reasons": [
+        "Falta acreditar minoritarios y sus derechos sobre el EV; ausencia no significa cero.",
+        "Falta el saldo de leases financieros y su inclusi\u00f3n/exclusi\u00f3n en deuda."
+      ]
+    },
+    "META": {
+      "snapshot_id": "122c6eba559196da8349813f3fa9cb93eb89c011be6fd2f824a9bf37a5be64fa",
+      "balance_end": "2026-09-30",
+      "currency": "USD",
+      "bridge_controls": [
+        {
+          "code": "debt_coverage",
+          "currency": "USD",
+          "metric": "financial_debt",
+          "passed": false,
+          "period_end": "2026-09-30",
+          "quality": "estimated",
+          "reason": "La deuda disponible es un subtotal o est\u00e1 incompleta; no equivale a deuda total.",
+          "sources": [
+            {
+              "accession": "0001628280-26-066773",
+              "concept": "LongTermDebtCurrent",
+              "description": null,
+              "form": "10-Q",
+              "kind": "SEC inline XBRL",
+              "sha256": "4031e3f2079f28b46df24ce05aeb397245f51d297f10d605181bb52fe32872af",
+              "taxonomy": "us-gaap",
+              "url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026066773/meta-20260930.htm"
+            },
+            {
+              "accession": "0001628280-26-066773",
+              "concept": "LongTermDebtNoncurrent",
+              "description": null,
+              "form": "10-Q",
+              "kind": "SEC inline XBRL",
+              "sha256": "4031e3f2079f28b46df24ce05aeb397245f51d297f10d605181bb52fe32872af",
+              "taxonomy": "us-gaap",
+              "url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026066773/meta-20260930.htm"
+            }
+          ],
+          "value": 83669000000.0
+        },
+        {
+          "code": "investments_disclosure",
+          "currency": "USD",
+          "metric": "investments_current",
+          "passed": true,
+          "period_end": "2026-09-30",
+          "quality": "reported",
+          "reason": "Saldo de inversiones corrientes reportado; su car\u00e1cter excedente sigue siendo pol\u00edtica econ\u00f3mica.",
+          "sources": [
+            {
+              "accession": "0001628280-26-066773",
+              "concept": "MarketableSecuritiesCurrent",
+              "description": null,
+              "form": "10-Q",
+              "kind": "SEC inline XBRL",
+              "sha256": "4031e3f2079f28b46df24ce05aeb397245f51d297f10d605181bb52fe32872af",
+              "taxonomy": "us-gaap",
+              "url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026066773/meta-20260930.htm"
+            }
+          ],
+          "value": 71227000000.0
+        },
+        {
+          "code": "minority_claims",
+          "currency": "USD",
+          "metric": "nci",
+          "passed": false,
+          "period_end": "2026-09-30",
+          "quality": "missing",
+          "reason": "Falta acreditar minoritarios y sus derechos sobre el EV; ausencia no significa cero.",
+          "sources": [],
+          "value": null
+        },
+        {
+          "code": "finance_lease_classification",
+          "currency": "USD",
+          "metric": "leases_finance",
+          "passed": false,
+          "period_end": "2026-09-30",
+          "quality": "missing",
+          "reason": "Falta el saldo de leases financieros y su inclusi\u00f3n/exclusi\u00f3n en deuda.",
+          "sources": [],
+          "value": null
+        }
+      ],
+      "financing_diagnostic": null,
+      "enterprise_value": null,
+      "fair_value_per_listed_unit_usd": null,
+      "blocking_reasons": [
+        "Cantidad por clases conciliada; equivalencia econ\u00f3mica de clases para aplicar un \u00fanico precio todav\u00eda no acreditada",
+        "Alcance de deuda incompleto; no se calcula WACC con un subtotal como deuda total"
+      ]
+    },
+    "PFE": {
+      "snapshot_id": "fa5de181f9f554526b7589b34ff36eef0fa1ae3664100c499f8128d748af1cdd",
+      "balance_end": "2026-09-27",
+      "currency": "USD",
+      "bridge_controls": [
+        {
+          "code": "debt_coverage",
+          "currency": "USD",
+          "metric": "financial_debt",
+          "passed": true,
+          "period_end": "2026-09-27",
+          "quality": "derived",
+          "reason": "Deuda identificada con cobertura total corriente/no corriente.",
+          "sources": [
+            {
+              "accession": "0000078003-26-000127",
+              "concept": "DebtCurrent",
+              "description": null,
+              "form": "10-Q",
+              "kind": "SEC inline XBRL",
+              "sha256": "59f4c7ed321d5ff74585f186ae8e25522ec2b5c9c07f497c7f1bc594c6156025",
+              "taxonomy": "us-gaap",
+              "url": "https://www.sec.gov/Archives/edgar/data/78003/000007800326000127/pfe-20260927.htm"
+            },
+            {
+              "accession": "0000078003-26-000127",
+              "concept": "LongTermDebtNoncurrent",
+              "description": null,
+              "form": "10-Q",
+              "kind": "SEC inline XBRL",
+              "sha256": "59f4c7ed321d5ff74585f186ae8e25522ec2b5c9c07f497c7f1bc594c6156025",
+              "taxonomy": "us-gaap",
+              "url": "https://www.sec.gov/Archives/edgar/data/78003/000007800326000127/pfe-20260927.htm"
+            }
+          ],
+          "value": 62671000000.0
+        },
+        {
+          "code": "investments_disclosure",
+          "currency": "USD",
+          "metric": "investments_current",
+          "passed": true,
+          "period_end": "2026-09-27",
+          "quality": "reported",
+          "reason": "Saldo de inversiones corrientes reportado; su car\u00e1cter excedente sigue siendo pol\u00edtica econ\u00f3mica.",
+          "sources": [
+            {
+              "accession": "0000078003-26-000127",
+              "concept": "us-gaap:OtherShortTermInvestments",
+              "context_id": "c-20",
+              "fact_id": "f-219",
+              "form": "10-Q",
+              "kind": "SEC inline XBRL",
+              "row_label": "Short-term investments",
+              "sha256": "59f4c7ed321d5ff74585f186ae8e25522ec2b5c9c07f497c7f1bc594c6156025",
+              "url": "https://www.sec.gov/Archives/edgar/data/78003/000007800326000127/pfe-20260927.htm"
+            }
+          ],
+          "value": 12448000000.0
+        },
+        {
+          "code": "minority_claims",
+          "currency": "USD",
+          "metric": "nci",
+          "passed": true,
+          "period_end": "2026-09-27",
+          "quality": "reported",
+          "reason": "Saldo contable de minoritarios disponible; no certifica el valor econ\u00f3mico de sus derechos.",
+          "sources": [
+            {
+              "accession": "0000078003-26-000127",
+              "concept": "MinorityInterest",
+              "description": null,
+              "form": "10-Q",
+              "kind": "SEC inline XBRL",
+              "sha256": "59f4c7ed321d5ff74585f186ae8e25522ec2b5c9c07f497c7f1bc594c6156025",
+              "taxonomy": "us-gaap",
+              "url": "https://www.sec.gov/Archives/edgar/data/78003/000007800326000127/pfe-20260927.htm"
+            }
+          ],
+          "value": 299000000.0
+        },
+        {
+          "code": "finance_lease_classification",
+          "currency": "USD",
+          "metric": "leases_finance",
+          "passed": false,
+          "period_end": "2026-09-27",
+          "quality": "missing",
+          "reason": "Falta el saldo de leases financieros y su inclusi\u00f3n/exclusi\u00f3n en deuda.",
+          "sources": [],
+          "value": null
+        }
+      ],
+      "financing_diagnostic": {
+        "definition": "Suma nominal de FCFF negativos; necesidad impl\u00edcita antes de financiaci\u00f3n, no saldo de caja proyectado.",
+        "first_deficit_year": null,
+        "first_year_reinvestment_over_nopat": 0.5655964770454099,
+        "funding_capacity_verified": false,
+        "gross_negative_fcff": 0,
+        "limitation": "No incorpora caja operativa m\u00ednima, vencimientos, intereses de nueva financiaci\u00f3n, dividendos, recompras, emisiones ni capacidad de cr\u00e9dito. No se presume financiable ni insolvente.",
+        "negative_fcff_years": [],
+        "requires_financing_plan": false
+      },
+      "enterprise_value": 320174014054.5254,
+      "fair_value_per_listed_unit_usd": null,
+      "blocking_reasons": [
+        "Falta el saldo de leases financieros y su inclusi\u00f3n/exclusi\u00f3n en deuda."
+      ]
+    },
+    "TSM": {
+      "snapshot_id": "fa8eef42dd3a028b7017bd4639a568a977f723c709b0ed16ef98920100cc5e8b",
+      "balance_end": "2026-09-30",
+      "currency": "TWD",
+      "bridge_controls": [
+        {
+          "code": "debt_coverage",
+          "currency": "TWD",
+          "metric": "financial_debt",
+          "passed": false,
+          "period_end": "2026-09-30",
+          "quality": "estimated",
+          "reason": "La deuda disponible es un subtotal o est\u00e1 incompleta; no equivale a deuda total.",
+          "sources": [
+            {
+              "column": 1,
+              "dash_convention": null,
+              "kind": "issuer PDF",
+              "label": "Current Portion of Bonds Payable and Bank Loans",
+              "scale": 1000000.0,
+              "sha256": "05cf01194e35c87d45b4c254a6b04ea0a4cf48af192451caebd3b3046c8d9928",
+              "url": "https://investor.tsmc.com/english/encrypt/files/encrypt_file/reports/2026-10/3a94d1034b9e6b22446b674f7aaf3d088a12a193/FS.pdf"
+            },
+            {
+              "column": 1,
+              "dash_convention": null,
+              "kind": "issuer PDF",
+              "label": "Bonds Payable",
+              "scale": 1000000.0,
+              "sha256": "05cf01194e35c87d45b4c254a6b04ea0a4cf48af192451caebd3b3046c8d9928",
+              "url": "https://investor.tsmc.com/english/encrypt/files/encrypt_file/reports/2026-10/3a94d1034b9e6b22446b674f7aaf3d088a12a193/FS.pdf"
+            }
+          ],
+          "value": 983513000000.0
+        },
+        {
+          "code": "investments_disclosure",
+          "currency": "TWD",
+          "metric": "investments_current",
+          "passed": true,
+          "period_end": "2026-09-30",
+          "quality": "reported",
+          "reason": "Saldo de inversiones corrientes reportado; su car\u00e1cter excedente sigue siendo pol\u00edtica econ\u00f3mica.",
+          "sources": [
+            {
+              "column": 1,
+              "dash_convention": null,
+              "kind": "issuer PDF",
+              "label": "Investments in Marketable Financial Instruments",
+              "scale": 1000000.0,
+              "sha256": "05cf01194e35c87d45b4c254a6b04ea0a4cf48af192451caebd3b3046c8d9928",
+              "url": "https://investor.tsmc.com/english/encrypt/files/encrypt_file/reports/2026-10/3a94d1034b9e6b22446b674f7aaf3d088a12a193/FS.pdf"
+            }
+          ],
+          "value": 395085000000.0
+        },
+        {
+          "code": "minority_claims",
+          "currency": "TWD",
+          "metric": "nci",
+          "passed": true,
+          "period_end": "2026-09-30",
+          "quality": "reported",
+          "reason": "Saldo contable de minoritarios disponible; no certifica el valor econ\u00f3mico de sus derechos.",
+          "sources": [
+            {
+              "column": 1,
+              "dash_convention": null,
+              "kind": "issuer PDF",
+              "label": "Noncontrolling Interests",
+              "scale": 1000000.0,
+              "sha256": "05cf01194e35c87d45b4c254a6b04ea0a4cf48af192451caebd3b3046c8d9928",
+              "url": "https://investor.tsmc.com/english/encrypt/files/encrypt_file/reports/2026-10/3a94d1034b9e6b22446b674f7aaf3d088a12a193/FS.pdf"
+            }
+          ],
+          "value": 45326000000.0
+        },
+        {
+          "code": "finance_lease_classification",
+          "currency": "TWD",
+          "metric": "leases_finance",
+          "passed": false,
+          "period_end": "2026-09-30",
+          "quality": "missing",
+          "reason": "Falta el saldo de leases financieros y su inclusi\u00f3n/exclusi\u00f3n en deuda.",
+          "sources": [],
+          "value": null
+        }
+      ],
+      "financing_diagnostic": null,
+      "enterprise_value": null,
+      "fair_value_per_listed_unit_usd": null,
+      "blocking_reasons": [
+        "Alcance de deuda incompleto; no se calcula WACC con un subtotal como deuda total",
+        "Cantidad vigente de acciones antigua"
+      ]
+    },
+    "ASML": {
+      "snapshot_id": "bc5a1d79114ddfd675bfb5d3465f60f19bcac168e2c180706087aabb40af71df",
+      "balance_end": "2026-09-27",
+      "currency": "EUR",
+      "bridge_controls": [
+        {
+          "code": "debt_coverage",
+          "currency": "EUR",
+          "metric": "financial_debt",
+          "passed": false,
+          "period_end": "2026-09-27",
+          "quality": "missing",
+          "reason": "La deuda disponible es un subtotal o est\u00e1 incompleta; no equivale a deuda total.",
+          "sources": [
+            {
+              "column": 1,
+              "dash_convention": null,
+              "kind": "issuer PDF",
+              "label": "Long-term debt",
+              "scale": 1000000.0,
+              "sha256": "562ba8423b4cdb74f48c0d033f9c1571c314f525f252cffce245ad532b03e2a9",
+              "url": "https://www.investor.asml.com/static-files/d310262b-d037-485d-83b5-92c93cc462f0"
+            }
+          ],
+          "value": null
+        },
+        {
+          "code": "investments_disclosure",
+          "currency": "EUR",
+          "metric": "investments_current",
+          "passed": true,
+          "period_end": "2026-09-27",
+          "quality": "reported",
+          "reason": "Saldo de inversiones corrientes reportado; su car\u00e1cter excedente sigue siendo pol\u00edtica econ\u00f3mica.",
+          "sources": [
+            {
+              "column": 1,
+              "dash_convention": null,
+              "kind": "issuer PDF",
+              "label": "Short-term investments",
+              "scale": 1000000.0,
+              "sha256": "562ba8423b4cdb74f48c0d033f9c1571c314f525f252cffce245ad532b03e2a9",
+              "url": "https://www.investor.asml.com/static-files/d310262b-d037-485d-83b5-92c93cc462f0"
+            }
+          ],
+          "value": 4704200000.0
+        },
+        {
+          "code": "minority_claims",
+          "currency": "EUR",
+          "metric": "nci",
+          "passed": false,
+          "period_end": "2026-09-27",
+          "quality": "missing",
+          "reason": "Falta acreditar minoritarios y sus derechos sobre el EV; ausencia no significa cero.",
+          "sources": [],
+          "value": null
+        },
+        {
+          "code": "finance_lease_classification",
+          "currency": "EUR",
+          "metric": "leases_finance",
+          "passed": false,
+          "period_end": "2026-09-27",
+          "quality": "missing",
+          "reason": "Falta el saldo de leases financieros y su inclusi\u00f3n/exclusi\u00f3n en deuda.",
+          "sources": [],
+          "value": null
+        }
+      ],
+      "financing_diagnostic": null,
+      "enterprise_value": null,
+      "fair_value_per_listed_unit_usd": null,
+      "blocking_reasons": [
+        "Faltan inputs para DCF: financial_debt, ic",
+        "Alcance de deuda incompleto; no se calcula WACC con un subtotal como deuda total",
+        "Cantidad vigente de acciones antigua"
+      ]
+    }
+  }
+}
