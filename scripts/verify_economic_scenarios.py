@@ -17,7 +17,7 @@ rebuilt=build_scenarios(ledger,frozen['capital_profile']);assert rebuilt==frozen
 policy=default_policy(ledger);stress=deepcopy(frozen['cases']['base']['scenario']);stress['growth'][0]=.5;stress['roiic_override']=.15
 failed=simulate(ledger,frozen['capital_profile'],stress,policy)
 policy['equity_capacity']=1e12;funded=simulate(ledger,frozen['capital_profile'],stress,policy)
-assert not failed['funding_feasible_under_policy'] and failed['first_unfunded_year']==1
+assert not failed['funding_feasible_under_policy'] and failed['first_unfunded_year']==0
 assert funded['funding_feasible_under_policy'] and funded['equity_issued_total']>0
 assert failed['unlevered_ev']==funded['unlevered_ev']
 assert funded['projection'][-1]['dilution']>0

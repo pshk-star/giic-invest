@@ -431,6 +431,71 @@
         ],
         "unit": "USD",
         "value": 361808000000.0
+      },
+      "ebit": {
+        "currency": "USD",
+        "definition": "FY + YTD actual \u2212 YTD previo (misma moneda y ejercicio fiscal)",
+        "input_values": {
+          "annual": {
+            "period_end": "2026-01-25",
+            "period_start": "2025-01-27",
+            "unit": "USD",
+            "value": 130387000000.0
+          },
+          "current": {
+            "period_end": "2026-10-25",
+            "period_start": "2026-01-26",
+            "unit": "USD",
+            "value": 194791000000.0
+          },
+          "previous": {
+            "period_end": "2025-10-26",
+            "period_start": "2025-01-27",
+            "unit": "USD",
+            "value": 86088000000.0
+          }
+        },
+        "inputs": [
+          "annual",
+          "current",
+          "previous"
+        ],
+        "notes": [],
+        "period_end": "2026-10-25",
+        "period_start": "2025-10-27",
+        "quality": "derived",
+        "sources": [
+          {
+            "accession": "0001045810-26-000021",
+            "concept": "OperatingIncomeLoss",
+            "description": null,
+            "form": "10-K",
+            "kind": "SEC inline XBRL",
+            "sha256": "be43a76d54d9f618751e931818f86d4ea039bf289793b904e4cc7c47e62b021b",
+            "taxonomy": "us-gaap",
+            "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm"
+          },
+          {
+            "column": 2,
+            "dash_convention": null,
+            "kind": "issuer PDF",
+            "label": "Operating income",
+            "scale": 1000000.0,
+            "sha256": "9a18609509e46dd846f7e1f9bc18445807f332314ff28c1d27b329082dab3813",
+            "url": "https://nvidianews.nvidia.com/_gallery/download_pdf/6afcc55b3d633299c104d103/"
+          },
+          {
+            "column": 3,
+            "dash_convention": null,
+            "kind": "issuer PDF",
+            "label": "Operating income",
+            "scale": 1000000.0,
+            "sha256": "9a18609509e46dd846f7e1f9bc18445807f332314ff28c1d27b329082dab3813",
+            "url": "https://nvidianews.nvidia.com/_gallery/download_pdf/6afcc55b3d633299c104d103/"
+          }
+        ],
+        "unit": "USD",
+        "value": 239090000000.0
       }
     }
   },

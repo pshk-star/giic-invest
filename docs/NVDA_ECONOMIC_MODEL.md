@@ -17,10 +17,10 @@ No calcula un precio por acción validado ni habilita recomendaciones.
 - Impuesto inicial 18/17/16% anclado en guía FY; terminal 23/21/19% plantea pérdida o
   persistencia de beneficios fiscales/mix. 21% es referencia federal del 10-K, no
   una tasa operativa normalizada observada ni escudo fiscal marginal acreditado.
-- Inversión neta = incremento de ventas / ventas por capital incremental (2,5/3/3,5
+- Inversión neta = incremento de ventas del período siguiente / ventas por capital incremental (2,5/3/3,5
   inicialmente). El proxy observado TTM vs FY aporta contexto, no valida esa ratio:
   NWC, M&A, FX y gastos intangibles todavía requieren reclasificación.
-- ROIIC emerge de ΔNOPAT/inversión. Después del año 5, la intensidad converge hasta
+- ROIIC emerge de ΔNOPAT futuro/inversión actual. El año 10 paga el crecimiento del año 11, consistente con la reinversión terminal. Después del año 5, la intensidad converge hasta
   ROIIC incremental terminal = Ku. No se exige conservar rentas extraordinarias.
 - IEA 2026 contextualiza crecimiento de infraestructura y límites energéticos/HBM;
   SEC identifica concentración/competidores/ASIC. No se convierte electricidad o
@@ -42,8 +42,12 @@ PV de FCFF a Ku + PV de escudos fiscales a Kd. Intereses no se restan del FCFF n
 se duplica el escudo usando también WACC. El saldo nominal de deuda al final se
 supone refinanciado: escudo terminal constante, sin hacerlo crecer con ventas.
 
-La simulación aplica reserva analítica de 60 días de costos operativos, realiza
-valores negociables de deuda y retiene excedentes. No presume vender inversiones
+Ventas/capital representa capital operativo total, incluida la reserva de caja.
+La simulación aplica reserva analítica de 60 días de costos operativos futuros, realiza
+valores negociables de deuda y retiene excedentes. La transferencia a reserva permanece en caja y se reconcilia con la otra reinversión;
+no sale dos veces. Si la otra reinversión es negativa, implica liberar capital y
+requiere justificación económica adicional. El proxy contable excluye caja y solo
+aporta contexto. No presume vender inversiones
 cotizadas de equity ni privadas. Presupuestos nuevos de deuda/equity son cero en
 los casos de referencia. El estrés permite presupuestos hipotéticos explícitos,
 emisiones al cierre y dilución según precio de colocación. Capacidad contratada,

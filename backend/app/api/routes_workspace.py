@@ -19,7 +19,7 @@ from ..db.models import (
     UserRow,
 )
 from .deps import get_current_user
-from ..research.economic_dcf import simulate, default_policy
+from ..research.economic_dcf import simulate, default_policy, CALCULATOR_VERSION
 from ..research.investment_workspace import (
     catalog_entry,
     rank_catalog,
@@ -266,6 +266,8 @@ def economic_stress(ticker:str,data:EconomicStressInput,db:Session=Depends(get_d
     row,payload=load(db,ticker,data.snapshot_id)
     ledger=payload["financial_ledger"];model=ledger.get("economic_model")
     if not model or model.get("status")=="blocked":raise HTTPException(422,"Sin perfil económico congelado")
+    if model.get("calculator_version")!=CALCULATOR_VERSION:
+        raise HTTPException(409,"Snapshot de otra versión del cálculo. Conservar historial y reingerir para simular; no se recalcula silenciosamente")
     from copy import deepcopy
     scenario=deepcopy(model["cases"][data.case]["scenario"])
     for key in ("sales_to_capital","roiic_override"):

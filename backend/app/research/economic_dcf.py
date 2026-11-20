@@ -10,6 +10,7 @@ import hashlib
 import json
 import math
 
+CALCULATOR_VERSION = 'nvda-economic-dcf-v2-forward-total-capital'
 
 SCENARIOS = {
     "conservador": {
@@ -82,6 +83,10 @@ def validate_inputs(ledger,profile,s,policy):
         raise ValueError('Precio para estructura de capital ausente, futuro o antiguo')
     for k in ('revenue','ebit'):
         number(ledger['latest_reported']['metrics'][k]['value'],'YTD '+k,0)
+    ttm=ledger['ttm']['metrics']
+    number(ttm['revenue']['value'],'ventas TTM',0)
+    number(ttm['ebit']['value'],'EBIT TTM',0)
+    number(ttm['revenue']['value']-ttm['ebit']['value'],'costo operativo TTM',0)
     if not isinstance(policy['liquidate_debt_securities'],bool):raise ValueError('Política de liquidez booleana requerida')
     if len(s['growth'])!=10:raise ValueError('Se requieren diez crecimientos explícitos')
     for g in s['growth']:number(g,'crecimiento',-.5,.8)
@@ -123,15 +128,14 @@ def project(ledger,profile,s):
     # The ingestion retains this separate quarter observation, not an annualized YTD.
     prior_q=ledger.get('economic_model_observed_q3_revenue')
     if prior_q is None:raise ValueError('Ingreso Q3 observado requerido para inversión del stub')
-    stub_reinvestment=max(0,4*(qrev-prior_q))/s['sales_to_capital']*fraction
     stub_nopat=qebit*(1-s['tax_first'])*fraction
     rows=[{'year':0,'label':'Q4 FY2027 restante','duration':dt,'time':dt,'revenue':qrev*fraction,
-        'annual_cost_runrate':(qrev-qebit)*4,'growth':None,'margin':qebit/qrev,'tax':s['tax_first'],
-        'nopat':stub_nopat,'reinvestment':stub_reinvestment,'fcff':stub_nopat-stub_reinvestment,
+        'annual_cost_runrate':(qrev-qebit)*365.25/98,'growth':None,'margin':qebit/qrev,'tax':s['tax_first'],
+        'nopat':stub_nopat,'reinvestment':0.,'fcff':stub_nopat,
         'roiic':None,'sales_to_capital':s['sales_to_capital']}]
     base={'fy2027_revenue':rev,'fy2027_ebit':ebit,'fy2027_nopat':prev_nopat,
         'status':'observed_9M_plus_management_guide_not_realized','fiscal_end_derived':end.isoformat(),
-        'remaining_fraction':fraction,'stub_policy':'Guía del trimestre × días restantes/98; reconocimiento/cobros uniformes, saldos de octubre llevados al as_of sin roll-forward verificado. Reinversión del stub por cambio de run-rate trimestral anualizado. Supuestos analíticos, no datos realizados.'}
+        'remaining_fraction':fraction,'observed_q3_revenue':prior_q,'stub_policy':'Guía del trimestre × días restantes/98; reconocimiento/cobros uniformes, saldos de octubre llevados al as_of sin roll-forward verificado. Reinversión del stub para crecimiento FY2028 × fracción restante; la parte anterior al as_of no está conciliada. Supuestos analíticos, no datos realizados.'}
     for year,growth in enumerate(s['growth'],1):
         f=(year-1)/9
         margin=s['margin_first']+(s['margin_terminal']-s['margin_first'])*f
@@ -140,15 +144,32 @@ def project(ledger,profile,s):
         fade=max(0,(year-5)/5)
         sc=s['sales_to_capital']+(terminal_sc-s['sales_to_capital'])*fade
         new_rev=rev*(1+growth);nopat=new_rev*margin*(1-tax)
-        investment=(new_rev-rev)/sc
-        if s.get('roiic_override') is not None:
-            investment=max(0,nopat-prev_nopat)/s['roiic_override']
         rows.append({'year':year,'label':'FY'+str(2027+year),'duration':1,'time':dt+year,
             'revenue':new_rev,'annual_cost_runrate':new_rev*(1-margin),'growth':growth,'margin':margin,'tax':tax,
-            'nopat':nopat,'reinvestment':investment,'fcff':nopat-investment,
-            'roiic':(nopat-prev_nopat)/investment if investment else None,'sales_to_capital':sc})
+            'nopat':nopat,'reinvestment':0.,'fcff':nopat,
+            'roiic':None,'sales_to_capital':sc})
         rev,prev_nopat=new_rev,nopat
     gt=s['terminal_growth'];terminal_nopat=rows[-1]['nopat']*(1+gt)
+    # Cash reinvested at t finances growth at t+1, matching terminal reinvestment.
+    # In particular, year 10 already pays for year 11 growth; no free terminal growth.
+    for i,row in enumerate(rows):
+        if i==0:
+            delta_sales=rows[1]['revenue']-base['fy2027_revenue']
+            delta_nopat=rows[1]['nopat']-base['fy2027_nopat']
+            allocation=fraction
+        else:
+            next_revenue=rows[i+1]['revenue'] if i+1<len(rows) else row['revenue']*(1+gt)
+            next_nopat=rows[i+1]['nopat'] if i+1<len(rows) else terminal_nopat
+            delta_sales=next_revenue-row['revenue'];delta_nopat=next_nopat-row['nopat']
+            allocation=1.
+        investment=delta_sales/row['sales_to_capital']
+        if s.get('roiic_override') is not None:
+            investment=max(0,delta_nopat)/s['roiic_override']
+        investment*=allocation
+        row.update(reinvestment=investment,fcff=row['nopat']-investment,
+            roiic=delta_nopat*allocation/investment if investment else None,
+            next_period_sales_change_financed=delta_sales*allocation,
+            next_period_nopat_change_financed=delta_nopat*allocation)
     terminal_investment=terminal_nopat*gt/ku
     terminal_fcff=terminal_nopat-terminal_investment
     tv=terminal_fcff/(ku-gt);explicit=sum(r['fcff']/(1+ku)**r['time'] for r in rows)
@@ -172,6 +193,11 @@ def simulate(ledger,profile,scenario,policy):
     px=quote.get('price_usd')
     if px is None or px<=0:raise ValueError('Precio observado requerido para pesos de capital, no para calibrar EV')
     initial_cost=capital_cost(profile,debt,shares*px,scenario['tax_first'])
+    # Sales/capital is total incremental operating capital, including required cash.
+    # A transfer to operating cash stays on the cash balance; subtracting it both
+    # in FCFF and again as cash leaving the company would double-count the reserve.
+    ttm=ledger['ttm']['metrics']
+    reserve_open=(ttm['revenue']['value']-ttm['ebit']['value'])*policy['cash_days']/365.25
     debt_used=equity_used=tax_pv=0.;tax_discount=1.;alive=True;first_gap=None
     for i,r in enumerate(rows):
         annual_ebit=max(r['nopat']/(1-r['tax'])/r['duration'],1)
@@ -181,8 +207,11 @@ def simulate(ledger,profile,scenario,policy):
         interest=debt*cost['kd_pre_tax']*r['duration']
         shield=min(interest,max(0,r['nopat']/(1-r['tax'])))*r['tax']
         tax_discount*=(1+cost['kd_pre_tax'])**r['duration'];tax_pv+=shield/tax_discount
-        cash+=r['fcff']-interest+shield
-        reserve=r['annual_cost_runrate']*policy['cash_days']/365.25
+        next_cost=(rows[i+1]['annual_cost_runrate'] if i+1<len(rows)
+            else r['annual_cost_runrate']*(1+scenario['terminal_growth']))
+        reserve=next_cost*policy['cash_days']/365.25
+        reserve_change=reserve-reserve_open
+        cash+=r['fcff']+reserve_change-interest+shield
         need=max(0,reserve-cash)
         draw=min(need,max(0,policy['debt_capacity']-debt_used),
             max(0,policy['debt_to_ebit_limit']*max(r['nopat']/(1-r['tax']),0)/r['duration']-debt))
@@ -200,14 +229,17 @@ def simulate(ledger,profile,scenario,policy):
             interest=interest,tax_shield=shield,debt_issued=draw,equity_issued=issue,new_shares=new_shares,
             shares=shares,dilution=1-ledger['shares']['outstanding']['value']/shares,
             deficit=max(0,-r['fcff']),unfunded=gap,feasible_so_far=alive,payout=payout,
+            operating_cash_change=reserve_change,
+            other_operating_reinvestment=r['reinvestment']-reserve_change,
             kd_pre_tax=cost['kd_pre_tax'],wacc=post['wacc'],levered_beta=post['levered_beta'])
+        reserve_open=reserve
     # Fixed nominal closing debt is assumed refinanced perpetually. No growing-debt tax windfall.
     kd=initial_cost['kd_pre_tax']
     terminal_shield=debt*kd*scenario['tax_terminal']
     tax_pv+=terminal_shield/kd/tax_discount
     diagnostic=value['unlevered_ev']+tax_pv
     fresh=(date.fromisoformat(ledger['as_of'])-date.fromisoformat(profile['as_of'])).days<=31
-    return {'scenario':deepcopy(scenario),'funding_policy':deepcopy(policy),'anchor':base,'capital':initial_cost,
+    return {'calculator_version':CALCULATOR_VERSION,'scenario':deepcopy(scenario),'funding_policy':deepcopy(policy),'anchor':base,'capital':initial_cost,
         'projection':rows,**value,'tax_shield_pv':tax_pv,'enterprise_value_diagnostic':diagnostic,
         'funding_feasible_under_policy':alive,'first_unfunded_year':first_gap,
         'conditional_range_eligible':alive and fresh and not scenario.get('roiic_override'),
@@ -217,6 +249,7 @@ def simulate(ledger,profile,scenario,policy):
         'limitations':['Deuda existente refinanciada, emisiones/draws al cierre de período, sin vencimientos ni liquidez intraperíodo verificados.',
             'Reserva de caja, realización de valores de deuda, spread AA y precio de emisión son condiciones analíticas, no recursos contratados.',
             'Caja puede conservar o distribuir excedente según política; no se recompran acciones ni se modelan dividendos obligatorios.',
+            'Ventas/capital incluye caja operativa requerida. Aumentar la reserva es una transferencia dentro de caja, no otro pago externo. Reinversión restante negativa implica liberar otro capital operativo y requiere justificación; el proxy histórico excluye caja y solo contextualiza.',
             'SBC permanece en margen GAAP y no se suma al FCFF; dilución aquí corresponde solo a financiación nueva. SBC futura y derechos patrimoniales siguen pendientes.',
             'Beta sectorial de enero, ERP mensual y AA OAS no equivalen a riesgo idiosincrático ni rendimiento cotizado de bonos de NVIDIA.',
             'Inversiones estratégicas, M&A, vencimientos y obligaciones fuera del capital operativo no se presumen cubiertos. Distress no cuantificado: escenarios sin financiación quedan excluidos del rango.']}
@@ -255,7 +288,7 @@ def build_scenarios(ledger,profile):
             r=simulate(ledger,p,s,policy);extremes.append(r['enterprise_value_diagnostic'])
         drivers.append({'driver':key,'perturbation':step,'value_minus':extremes[0],'value_plus':extremes[1],
             'absolute_span':abs(extremes[1]-extremes[0]),'base':cases['base']['enterprise_value_diagnostic']})
-    return {'schema_version':'economic-dcf-v1','as_of':ledger['as_of'],'currency':'USD',
+    return {'schema_version':'economic-dcf-v1','calculator_version':CALCULATOR_VERSION,'as_of':ledger['as_of'],'currency':'USD',
         'profile_id':hashlib.sha256(encoded.encode()).hexdigest(),'capital_profile':profile,
         'context_sources':CONTEXT,'classification':'Todos los parámetros de escenarios son hipótesis analíticas, no consenso, probabilidades ni previsiones atribuidas a IEA/NYU. Datos observados y estimaciones de terceros se identifican en sus fuentes.',
         'observed_intensity':{'sales_change_ttm_vs_last_fy':delta_sales,'ttm_net_reinvestment_proxy':observed_reinvestment,
