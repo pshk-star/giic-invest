@@ -19,6 +19,7 @@ from ..db.models import (
     UserRow,
 )
 from .deps import get_current_user
+from ..research.economic_dcf import simulate, default_policy
 from ..research.investment_workspace import (
     catalog_entry,
     rank_catalog,
@@ -234,6 +235,50 @@ def scenario(ticker: str, data: ScenarioInput, db: Session = Depends(get_db)):
         payload["financial_ledger"], data.model_dump()
     )
     result["snapshot_id"] = row.id
+    return result
+
+
+class EconomicStressInput(BaseModel):
+    model_config=ConfigDict(extra="forbid",allow_inf_nan=False)
+    snapshot_id:str=Field(pattern=r"^[a-f0-9]{64}$")
+    case:Literal["conservador","base","optimista"]="base"
+    growth_first:float|None=Field(default=None,ge=-.5,le=.8,strict=True)
+    sales_to_capital:float|None=Field(default=None,ge=.01,le=10,strict=True)
+    roiic_override:float|None=Field(default=None,ge=.01,le=3,strict=True)
+    debt_capacity:float=Field(default=0,ge=0,le=2e12,strict=True)
+    equity_capacity:float=Field(default=0,ge=0,le=2e12,strict=True)
+    issue_price_usd:float|None=Field(default=None,gt=0,le=1e5,strict=True)
+    cash_days:float=Field(default=60,ge=0,le=180,strict=True)
+    payout_fraction:float=Field(default=0,ge=0,le=1,strict=True)
+
+
+@router.get("/companies/{ticker}/economic-scenarios")
+def economic_scenarios(ticker:str,snapshot_id:str,db:Session=Depends(get_db)):
+    row,payload=load(db,ticker,snapshot_id)
+    model=payload["financial_ledger"].get("economic_model")
+    if not model or model.get("status")=="blocked":
+        raise HTTPException(422,"Modelo económico no disponible en este snapshot; no se usa DCF legacy como fallback")
+    return {"snapshot_id":row.id,**model}
+
+
+@router.post("/companies/{ticker}/economic-stress")
+def economic_stress(ticker:str,data:EconomicStressInput,db:Session=Depends(get_db)):
+    row,payload=load(db,ticker,data.snapshot_id)
+    ledger=payload["financial_ledger"];model=ledger.get("economic_model")
+    if not model or model.get("status")=="blocked":raise HTTPException(422,"Sin perfil económico congelado")
+    from copy import deepcopy
+    scenario=deepcopy(model["cases"][data.case]["scenario"])
+    for key in ("sales_to_capital","roiic_override"):
+        if getattr(data,key) is not None:scenario[key]=getattr(data,key)
+    if data.growth_first is not None:scenario["growth"][0]=data.growth_first
+    policy=default_policy(ledger)
+    for key in ("debt_capacity","equity_capacity","cash_days","payout_fraction"):
+        policy[key]=getattr(data,key)
+    if data.issue_price_usd is not None:policy["issue_price_usd"]=data.issue_price_usd
+    try:result=simulate(ledger,model["capital_profile"],scenario,policy)
+    except ValueError as e:raise HTTPException(422,str(e)) from e
+    result.update(snapshot_id=row.id,profile_id=model["profile_id"],stress_only=True)
+    result["conditional_range_eligible"]=False
     return result
 
 

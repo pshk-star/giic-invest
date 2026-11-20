@@ -1,0 +1,74 @@
+{
+  "schema_version": "capital-reference-v1",
+  "as_of": "2026-11-20",
+  "currency": "USD",
+  "risk_free": {
+    "value": 0.0504,
+    "date": "2026-11-19",
+    "kind": "observed",
+    "source": "treasury",
+    "method": "Treasury nominal 10-year par yield; USD nominal discounting. No US default-spread adjustment."
+  },
+  "erp": {
+    "value": 0.0441,
+    "date": "2026-11-01",
+    "kind": "third_party_estimate",
+    "source": "erp",
+    "method": "NYU implied ERP, trailing 12-month adjusted payout. Unadjusted Treasury convention; 18-day timing mismatch disclosed."
+  },
+  "asset_beta": {
+    "value": 1.5,
+    "date": "2026-01-01",
+    "kind": "third_party_estimate",
+    "source": "beta",
+    "method": "US Semiconductor sector, unlevered beta corrected for cash, 66 firms. Sector proxy, not NVDA regression; January estimate is old and exposed to sensitivity."
+  },
+  "credit_spread": {
+    "value": 0.0068000000000000005,
+    "date": "2026-11-19",
+    "kind": "observed_benchmark_proxy",
+    "source": "credit",
+    "method": "AA corporate OAS benchmark added to 10-year Treasury. Not an NVDA bond quote, rating verification or binding loan offer."
+  },
+  "sources": {
+    "treasury": {
+      "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&field_tdr_date_value=2026",
+      "sha256": "b8b1fc870c63e9a409e37ae117f65d06cecb0962cca7785ac590d04f9adddc4a",
+      "captured_at": "2026-11-20T20:35:27.228239+00:00",
+      "transport": "cached original; live transport not asserted"
+    },
+    "beta": {
+      "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/Betas.html",
+      "sha256": "10993bab71504e2449ccdd9e3d67fa4da983bed380b2f4486e5200a7b258616b",
+      "captured_at": "2026-11-20T20:35:28.378927+00:00",
+      "transport": "cached original; live transport not asserted"
+    },
+    "erp": {
+      "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/home.htm",
+      "sha256": "c1cb61e0eebdd16b97a64a199777d5001ff854e793c2e2c373ac9de4fc290d17",
+      "captured_at": "2026-11-20T20:35:29.215549+00:00",
+      "transport": "cached original; live transport not asserted"
+    },
+    "credit": {
+      "url": "https://fred.stlouisfed.org/series/BAMLC0A2CAA",
+      "sha256": "b16be68b2130398f7bc7a0f1c244ad902acdd030bbe93b7a53e76417a4d9dacf",
+      "captured_at": "2026-11-20T20:38:49.277721+00:00",
+      "transport": "cached original; live transport not asserted"
+    },
+    "margins": {
+      "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/margin.html",
+      "sha256": "56c79e830dff33433c1ee66cea14ab2156d465a8de349d734f40235899bf1090",
+      "captured_at": "2026-11-20T20:46:24.212429+00:00",
+      "transport": "cached original; live transport not asserted"
+    }
+  },
+  "methodology_validated": false,
+  "actionable": false,
+  "sector_margin_reference": {
+    "value": 0.3533,
+    "date": "2026-01-01",
+    "kind": "third_party_sector_aggregate",
+    "source": "margins",
+    "method": "US Semiconductor pre-tax unadjusted operating margin, 66 firms. Aggregation includes NVDA and mixed business models; not an independent comparable-company forecast. Terminal 35/40/45% are analytical benchmark/premium assumptions."
+  }
+}

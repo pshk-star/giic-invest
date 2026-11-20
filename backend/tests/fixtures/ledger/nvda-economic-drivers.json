@@ -1,0 +1,591 @@
+{
+  "ticker": "NVDA",
+  "currency": "USD",
+  "as_of": "2026-11-20",
+  "shares": {
+    "ordinary_per_listed_unit": 1,
+    "outstanding": {
+      "currency": null,
+      "definition": "shares_outstanding",
+      "inputs": [],
+      "known_at": "2026-08-26",
+      "metric": "shares_outstanding",
+      "notes": [],
+      "period_end": "2026-08-21",
+      "period_start": null,
+      "precision": null,
+      "priority": 10,
+      "published_at": "2026-08-26",
+      "quality": "reported",
+      "raw_value": 24100000000.0,
+      "source": {
+        "accession": "0001045810-26-000075",
+        "concept": "EntityCommonStockSharesOutstanding",
+        "kind": "SEC inline XBRL",
+        "sha256": "e728694fe7884515d5716c3e3ab228ab23975c2862482878201e2fdd6eef7792",
+        "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm"
+      },
+      "sources": [
+        {
+          "accession": "0001045810-26-000075",
+          "concept": "EntityCommonStockSharesOutstanding",
+          "kind": "SEC inline XBRL",
+          "sha256": "e728694fe7884515d5716c3e3ab228ab23975c2862482878201e2fdd6eef7792",
+          "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm"
+        }
+      ],
+      "unit": "shares",
+      "value": 24100000000.0
+    }
+  },
+  "balance": {
+    "balance_check": {
+      "definition": "Identidad con cifras originales; tolerancia solo de precisi\u00f3n documental/numeraci\u00f3n.",
+      "passed": true,
+      "residual": 0.0,
+      "tolerance": 1500000.0
+    },
+    "debt_scope": "current_plus_noncurrent; inspect lease inclusion in source definitions",
+    "metrics": {
+      "cash": {
+        "currency": "USD",
+        "definition": "cash",
+        "inputs": [],
+        "known_at": "2026-11-20",
+        "metric": "cash",
+        "notes": [],
+        "period_end": "2026-10-25",
+        "period_start": null,
+        "precision": 1000000.0,
+        "published_at": null,
+        "quality": "reported",
+        "raw_value": "29,089",
+        "source": {
+          "column": 0,
+          "dash_convention": null,
+          "kind": "issuer PDF",
+          "label": "Cash and cash equivalents",
+          "scale": 1000000.0,
+          "sha256": "9a18609509e46dd846f7e1f9bc18445807f332314ff28c1d27b329082dab3813",
+          "url": "https://nvidianews.nvidia.com/_gallery/download_pdf/6afcc55b3d633299c104d103/"
+        },
+        "sources": [
+          {
+            "column": 0,
+            "dash_convention": null,
+            "kind": "issuer PDF",
+            "label": "Cash and cash equivalents",
+            "scale": 1000000.0,
+            "sha256": "9a18609509e46dd846f7e1f9bc18445807f332314ff28c1d27b329082dab3813",
+            "url": "https://nvidianews.nvidia.com/_gallery/download_pdf/6afcc55b3d633299c104d103/"
+          }
+        ],
+        "unit": "USD",
+        "value": 29089000000.0
+      },
+      "financial_debt": {
+        "currency": "USD",
+        "definition": "Deuda corriente + deuda no corriente",
+        "input_values": {
+          "current": {
+            "period_end": "2026-10-25",
+            "period_start": null,
+            "unit": "USD",
+            "value": 0.0
+          },
+          "noncurrent": {
+            "period_end": "2026-10-25",
+            "period_start": null,
+            "unit": "USD",
+            "value": 32371000000.0
+          }
+        },
+        "inputs": [
+          "current",
+          "noncurrent"
+        ],
+        "notes": [],
+        "period_end": "2026-10-25",
+        "period_start": null,
+        "quality": "derived",
+        "sources": [
+          {
+            "column": 0,
+            "dash_convention": "printed amount dash = zero",
+            "kind": "issuer PDF",
+            "label": "Short-term debt",
+            "scale": 1000000.0,
+            "sha256": "9a18609509e46dd846f7e1f9bc18445807f332314ff28c1d27b329082dab3813",
+            "url": "https://nvidianews.nvidia.com/_gallery/download_pdf/6afcc55b3d633299c104d103/"
+          },
+          {
+            "column": 0,
+            "dash_convention": null,
+            "kind": "issuer PDF",
+            "label": "Long-term debt",
+            "scale": 1000000.0,
+            "sha256": "9a18609509e46dd846f7e1f9bc18445807f332314ff28c1d27b329082dab3813",
+            "url": "https://nvidianews.nvidia.com/_gallery/download_pdf/6afcc55b3d633299c104d103/"
+          }
+        ],
+        "unit": "USD",
+        "value": 32371000000.0
+      },
+      "investments_debt_current": {
+        "currency": "USD",
+        "definition": "investments_debt_current",
+        "inputs": [],
+        "known_at": "2026-11-20",
+        "metric": "investments_debt_current",
+        "notes": [],
+        "period_end": "2026-10-25",
+        "period_start": null,
+        "precision": 1000000.0,
+        "published_at": null,
+        "quality": "reported",
+        "raw_value": "24,423",
+        "source": {
+          "column": 0,
+          "dash_convention": null,
+          "kind": "issuer PDF",
+          "label": "Marketable debt securities",
+          "scale": 1000000.0,
+          "sha256": "9a18609509e46dd846f7e1f9bc18445807f332314ff28c1d27b329082dab3813",
+          "url": "https://nvidianews.nvidia.com/_gallery/download_pdf/6afcc55b3d633299c104d103/"
+        },
+        "sources": [
+          {
+            "column": 0,
+            "dash_convention": null,
+            "kind": "issuer PDF",
+            "label": "Marketable debt securities",
+            "scale": 1000000.0,
+            "sha256": "9a18609509e46dd846f7e1f9bc18445807f332314ff28c1d27b329082dab3813",
+            "url": "https://nvidianews.nvidia.com/_gallery/download_pdf/6afcc55b3d633299c104d103/"
+          }
+        ],
+        "unit": "USD",
+        "value": 24423000000.0
+      }
+    },
+    "period_end": "2026-10-25"
+  },
+  "ttm": {
+    "metrics": {
+      "reinvestment": {
+        "currency": "USD",
+        "definition": "CAPEX \u2212 D&A + \u0394NWC proxy",
+        "input_values": {
+          "capex": {
+            "period_end": "2026-10-25",
+            "period_start": "2025-10-27",
+            "unit": "USD",
+            "value": 10140000000.0
+          },
+          "delta": {
+            "period_end": "2026-10-25",
+            "period_start": "2025-10-27",
+            "unit": "USD",
+            "value": 39094000000.0
+          },
+          "dna": {
+            "period_end": "2026-10-25",
+            "period_start": "2025-10-27",
+            "unit": "USD",
+            "value": 4190000000.0
+          }
+        },
+        "inputs": [
+          "capex",
+          "dna",
+          "delta"
+        ],
+        "notes": [],
+        "period_end": "2026-10-25",
+        "period_start": "2025-10-27",
+        "quality": "estimated",
+        "sources": [
+          {
+            "accession": "0001045810-26-000021",
+            "concept": "PaymentsToAcquireProductiveAssets",
+            "description": null,
+            "form": "10-K",
+            "kind": "SEC inline XBRL",
+            "sha256": "be43a76d54d9f618751e931818f86d4ea039bf289793b904e4cc7c47e62b021b",
+            "taxonomy": "us-gaap",
+            "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm"
+          },
+          {
+            "column": 2,
+            "dash_convention": null,
+            "kind": "issuer PDF",
+            "label": "Purchases related to property and equipment and\\s+intangible assets",
+            "scale": 1000000.0,
+            "sha256": "9a18609509e46dd846f7e1f9bc18445807f332314ff28c1d27b329082dab3813",
+            "url": "https://nvidianews.nvidia.com/_gallery/download_pdf/6afcc55b3d633299c104d103/"
+          },
+          {
+            "column": 3,
+            "dash_convention": null,
+            "kind": "issuer PDF",
+            "label": "Purchases related to property and equipment and\\s+intangible assets",
+            "scale": 1000000.0,
+            "sha256": "9a18609509e46dd846f7e1f9bc18445807f332314ff28c1d27b329082dab3813",
+            "url": "https://nvidianews.nvidia.com/_gallery/download_pdf/6afcc55b3d633299c104d103/"
+          },
+          {
+            "accession": "0001045810-26-000021",
+            "concept": "DepreciationDepletionAndAmortization",
+            "description": null,
+            "form": "10-K",
+            "kind": "SEC inline XBRL",
+            "sha256": "be43a76d54d9f618751e931818f86d4ea039bf289793b904e4cc7c47e62b021b",
+            "taxonomy": "us-gaap",
+            "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm"
+          },
+          {
+            "column": 2,
+            "dash_convention": null,
+            "kind": "issuer PDF",
+            "label": "Depreciation and amortization",
+            "scale": 1000000.0,
+            "sha256": "9a18609509e46dd846f7e1f9bc18445807f332314ff28c1d27b329082dab3813",
+            "url": "https://nvidianews.nvidia.com/_gallery/download_pdf/6afcc55b3d633299c104d103/"
+          },
+          {
+            "column": 3,
+            "dash_convention": null,
+            "kind": "issuer PDF",
+            "label": "Depreciation and amortization",
+            "scale": 1000000.0,
+            "sha256": "9a18609509e46dd846f7e1f9bc18445807f332314ff28c1d27b329082dab3813",
+            "url": "https://nvidianews.nvidia.com/_gallery/download_pdf/6afcc55b3d633299c104d103/"
+          },
+          {
+            "column": 0,
+            "dash_convention": null,
+            "kind": "issuer PDF",
+            "label": "Total current assets",
+            "scale": 1000000.0,
+            "sha256": "9a18609509e46dd846f7e1f9bc18445807f332314ff28c1d27b329082dab3813",
+            "url": "https://nvidianews.nvidia.com/_gallery/download_pdf/6afcc55b3d633299c104d103/"
+          },
+          {
+            "column": 0,
+            "dash_convention": null,
+            "kind": "issuer PDF",
+            "label": "Cash and cash equivalents",
+            "scale": 1000000.0,
+            "sha256": "9a18609509e46dd846f7e1f9bc18445807f332314ff28c1d27b329082dab3813",
+            "url": "https://nvidianews.nvidia.com/_gallery/download_pdf/6afcc55b3d633299c104d103/"
+          },
+          {
+            "components": [
+              {
+                "label": "Marketable debt securities",
+                "value": 24423000000.0
+              },
+              {
+                "label": "Marketable equity securities",
+                "value": 44219000000.0
+              }
+            ],
+            "kind": "issuer PDF",
+            "label": "Marketable debt securities + Marketable equity securities (distinct balance rows)",
+            "sha256": "9a18609509e46dd846f7e1f9bc18445807f332314ff28c1d27b329082dab3813",
+            "url": "https://nvidianews.nvidia.com/_gallery/download_pdf/6afcc55b3d633299c104d103/"
+          },
+          {
+            "column": 0,
+            "dash_convention": null,
+            "kind": "issuer PDF",
+            "label": "Total current liabilities",
+            "scale": 1000000.0,
+            "sha256": "9a18609509e46dd846f7e1f9bc18445807f332314ff28c1d27b329082dab3813",
+            "url": "https://nvidianews.nvidia.com/_gallery/download_pdf/6afcc55b3d633299c104d103/"
+          },
+          {
+            "column": 0,
+            "dash_convention": "printed amount dash = zero",
+            "kind": "issuer PDF",
+            "label": "Short-term debt",
+            "scale": 1000000.0,
+            "sha256": "9a18609509e46dd846f7e1f9bc18445807f332314ff28c1d27b329082dab3813",
+            "url": "https://nvidianews.nvidia.com/_gallery/download_pdf/6afcc55b3d633299c104d103/"
+          },
+          {
+            "accession": "0001045810-25-000230",
+            "concept": "AssetsCurrent",
+            "description": "Sum of the carrying amounts as of the balance sheet date of all assets that are expected to be realized in cash, sold, or consumed within one year (or the normal operating cycle, if longer). Assets are probable future economic benefits obtained or controlled by an entity as a result of past transactions or events.",
+            "form": "10-Q",
+            "kind": "SEC XBRL",
+            "sha256": "19ef503a5770f5660964b3c3aea6937579d9b359da344afe6a9adf59c63d26ff",
+            "taxonomy": "us-gaap",
+            "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581025000230/"
+          },
+          {
+            "accession": "0001045810-25-000230",
+            "concept": "CashAndCashEquivalentsAtCarryingValue",
+            "description": "Amount of currency on hand as well as demand deposits with banks or financial institutions. Includes other kinds of accounts that have the general characteristics of demand deposits. Also includes short-term, highly liquid investments that are both readily convertible to known amounts of cash and so near their maturity that they present insignificant risk of changes in value because of changes in interest rates. Excludes cash and cash equivalents within disposal group and discontinued operation.",
+            "form": "10-Q",
+            "kind": "SEC XBRL",
+            "sha256": "19ef503a5770f5660964b3c3aea6937579d9b359da344afe6a9adf59c63d26ff",
+            "taxonomy": "us-gaap",
+            "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581025000230/"
+          },
+          {
+            "accession": "0001045810-25-000230",
+            "concept": "MarketableSecuritiesCurrent",
+            "description": "Amount of investment in marketable security, classified as current.",
+            "form": "10-Q",
+            "kind": "SEC XBRL",
+            "sha256": "19ef503a5770f5660964b3c3aea6937579d9b359da344afe6a9adf59c63d26ff",
+            "taxonomy": "us-gaap",
+            "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581025000230/"
+          },
+          {
+            "accession": "0001045810-25-000230",
+            "concept": "LiabilitiesCurrent",
+            "description": "Total obligations incurred as part of normal operations that are expected to be paid during the following twelve months or within one business cycle, if longer.",
+            "form": "10-Q",
+            "kind": "SEC XBRL",
+            "sha256": "19ef503a5770f5660964b3c3aea6937579d9b359da344afe6a9adf59c63d26ff",
+            "taxonomy": "us-gaap",
+            "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581025000230/"
+          },
+          {
+            "accession": "0001045810-25-000230",
+            "concept": "DebtCurrent",
+            "description": "Amount of short-term debt and current maturity of long-term debt and capital lease obligations due within one year or the normal operating cycle, if longer.",
+            "form": "10-Q",
+            "kind": "SEC XBRL",
+            "sha256": "19ef503a5770f5660964b3c3aea6937579d9b359da344afe6a9adf59c63d26ff",
+            "taxonomy": "us-gaap",
+            "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581025000230/"
+          }
+        ],
+        "unit": "USD",
+        "value": 45044000000.0
+      },
+      "revenue": {
+        "currency": "USD",
+        "definition": "FY + YTD actual \u2212 YTD previo (misma moneda y ejercicio fiscal)",
+        "input_values": {
+          "annual": {
+            "period_end": "2026-01-25",
+            "period_start": "2025-01-27",
+            "unit": "USD",
+            "value": 215938000000.0
+          },
+          "current": {
+            "period_end": "2026-10-25",
+            "period_start": "2026-01-26",
+            "unit": "USD",
+            "value": 293681000000.0
+          },
+          "previous": {
+            "period_end": "2025-10-26",
+            "period_start": "2025-01-27",
+            "unit": "USD",
+            "value": 147811000000.0
+          }
+        },
+        "inputs": [
+          "annual",
+          "current",
+          "previous"
+        ],
+        "notes": [],
+        "period_end": "2026-10-25",
+        "period_start": "2025-10-27",
+        "quality": "derived",
+        "sources": [
+          {
+            "accession": "0001045810-26-000021",
+            "concept": "Revenues",
+            "description": null,
+            "form": "10-K",
+            "kind": "SEC inline XBRL",
+            "sha256": "be43a76d54d9f618751e931818f86d4ea039bf289793b904e4cc7c47e62b021b",
+            "taxonomy": "us-gaap",
+            "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm"
+          },
+          {
+            "column": 2,
+            "dash_convention": null,
+            "kind": "issuer PDF",
+            "label": "Revenue",
+            "scale": 1000000.0,
+            "sha256": "9a18609509e46dd846f7e1f9bc18445807f332314ff28c1d27b329082dab3813",
+            "url": "https://nvidianews.nvidia.com/_gallery/download_pdf/6afcc55b3d633299c104d103/"
+          },
+          {
+            "column": 3,
+            "dash_convention": null,
+            "kind": "issuer PDF",
+            "label": "Revenue",
+            "scale": 1000000.0,
+            "sha256": "9a18609509e46dd846f7e1f9bc18445807f332314ff28c1d27b329082dab3813",
+            "url": "https://nvidianews.nvidia.com/_gallery/download_pdf/6afcc55b3d633299c104d103/"
+          }
+        ],
+        "unit": "USD",
+        "value": 361808000000.0
+      }
+    }
+  },
+  "latest_reported": {
+    "metrics": {
+      "ebit": {
+        "currency": "USD",
+        "definition": "ebit",
+        "inputs": [],
+        "known_at": "2026-11-20",
+        "metric": "ebit",
+        "notes": [],
+        "period_end": "2026-10-25",
+        "period_start": "2026-01-26",
+        "precision": 1000000.0,
+        "published_at": null,
+        "quality": "reported",
+        "raw_value": "194,791",
+        "source": {
+          "column": 2,
+          "dash_convention": null,
+          "kind": "issuer PDF",
+          "label": "Operating income",
+          "scale": 1000000.0,
+          "sha256": "9a18609509e46dd846f7e1f9bc18445807f332314ff28c1d27b329082dab3813",
+          "url": "https://nvidianews.nvidia.com/_gallery/download_pdf/6afcc55b3d633299c104d103/"
+        },
+        "sources": [
+          {
+            "column": 2,
+            "dash_convention": null,
+            "kind": "issuer PDF",
+            "label": "Operating income",
+            "scale": 1000000.0,
+            "sha256": "9a18609509e46dd846f7e1f9bc18445807f332314ff28c1d27b329082dab3813",
+            "url": "https://nvidianews.nvidia.com/_gallery/download_pdf/6afcc55b3d633299c104d103/"
+          }
+        ],
+        "unit": "USD",
+        "value": 194791000000.0
+      },
+      "revenue": {
+        "currency": "USD",
+        "definition": "revenue",
+        "inputs": [],
+        "known_at": "2026-11-20",
+        "metric": "revenue",
+        "notes": [],
+        "period_end": "2026-10-25",
+        "period_start": "2026-01-26",
+        "precision": 1000000.0,
+        "published_at": null,
+        "quality": "reported",
+        "raw_value": "293,681",
+        "source": {
+          "column": 2,
+          "dash_convention": null,
+          "kind": "issuer PDF",
+          "label": "Revenue",
+          "scale": 1000000.0,
+          "sha256": "9a18609509e46dd846f7e1f9bc18445807f332314ff28c1d27b329082dab3813",
+          "url": "https://nvidianews.nvidia.com/_gallery/download_pdf/6afcc55b3d633299c104d103/"
+        },
+        "sources": [
+          {
+            "column": 2,
+            "dash_convention": null,
+            "kind": "issuer PDF",
+            "label": "Revenue",
+            "scale": 1000000.0,
+            "sha256": "9a18609509e46dd846f7e1f9bc18445807f332314ff28c1d27b329082dab3813",
+            "url": "https://nvidianews.nvidia.com/_gallery/download_pdf/6afcc55b3d633299c104d103/"
+          }
+        ],
+        "unit": "USD",
+        "value": 293681000000.0
+      }
+    }
+  },
+  "economic_case": {
+    "management_guidance": {
+      "excerpt": "Outlook NVIDIA's outlook for the fourth quarter of fiscal 2027, which includes an additional week, is as follows: Revenue is expected to be $130.0 billion, plus or minus 3%. NVIDIA is not assuming any Data Center compute revenue from China in its outlook. GAAP and non-GAAP gross margins are expected to be between 71.0% and 72.0%. GAAP and non-GAAP operating expenses are expected to be approximately $11.0 billion and $10.7 billion, respectively. For the full year fiscal 2027, NVIDIA expects GAAP and non-GAAP tax rates to be between 16.0% and 18.0%, excluding any discrete items and material changes to NVIDIA's tax environment.",
+      "fiscal_year_tax_high": 0.18,
+      "fiscal_year_tax_low": 0.16,
+      "gaap_quarter_opex": 11000000000.0,
+      "gross_margin_high": 0.72,
+      "gross_margin_low": 0.71,
+      "known_at": "2026-11-20",
+      "policy": "Intervalos aritm\u00e9ticos de la gu\u00eda GAAP trimestral, no probabilidades ni escenarios DCF. La gu\u00eda fiscal es del ejercicio completo y excluye discretos; no se aplica autom\u00e1ticamente al impuesto operativo futuro. No se anualiza ni se extrapola diez a\u00f1os.",
+      "quarter_ebit_arithmetic_high": 85408000000.0,
+      "quarter_ebit_arithmetic_low": 78531000000.0,
+      "quarter_revenue_center": 130000000000.0,
+      "quarter_revenue_high": 133900000000.0,
+      "quarter_revenue_low": 126100000000.0,
+      "source": {
+        "sha256": "9a18609509e46dd846f7e1f9bc18445807f332314ff28c1d27b329082dab3813",
+        "url": "https://nvidianews.nvidia.com/_gallery/download_pdf/6afcc55b3d633299c104d103/"
+      },
+      "status": "management_guidance_not_realized"
+    }
+  },
+  "valuation": {
+    "wacc": {
+      "quote": {
+        "as_of": "2026-11-18",
+        "live_verified": false,
+        "price_usd": 150.9600067138672,
+        "source": "https://github.com/pshk-star/giic-invest/actions/runs/44578245033"
+      }
+    }
+  },
+  "annual_history": [
+    {
+      "metrics": {
+        "revenue": {
+          "currency": "USD",
+          "definition": "revenue",
+          "inputs": [],
+          "known_at": "2026-02-25",
+          "metric": "revenue",
+          "notes": [],
+          "period_end": "2026-01-25",
+          "period_start": "2025-01-27",
+          "precision": 1000000.0,
+          "priority": 0,
+          "published_at": "2026-02-25",
+          "quality": "reported",
+          "raw_value": 215938000000.0,
+          "source": {
+            "accession": "0001045810-26-000021",
+            "concept": "Revenues",
+            "description": null,
+            "form": "10-K",
+            "kind": "SEC inline XBRL",
+            "sha256": "be43a76d54d9f618751e931818f86d4ea039bf289793b904e4cc7c47e62b021b",
+            "taxonomy": "us-gaap",
+            "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm"
+          },
+          "sources": [
+            {
+              "accession": "0001045810-26-000021",
+              "concept": "Revenues",
+              "description": null,
+              "form": "10-K",
+              "kind": "SEC inline XBRL",
+              "sha256": "be43a76d54d9f618751e931818f86d4ea039bf289793b904e4cc7c47e62b021b",
+              "taxonomy": "us-gaap",
+              "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm"
+            }
+          ],
+          "unit": "USD",
+          "value": 215938000000.0
+        }
+      }
+    }
+  ],
+  "economic_model_observed_q3_revenue": 115844000000.0
+}

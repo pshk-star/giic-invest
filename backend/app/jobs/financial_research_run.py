@@ -21,6 +21,8 @@ from app.research.financial_ledger import build_financial_ledger
 from app.research.filing_sources import filing_observations
 from app.research.economic_case import economic_case, disclosure_evidence, guidance_evidence
 from app.research.statement_sources import pdf_pages
+from app.research.statement_sources import pick
+from app.research.economic_dcf import build_scenarios
 
 ISSUERS = {
     "NVDA": (
@@ -233,6 +235,18 @@ def ingest(source_dir, *, refresh=False, quote_path=None, with_filings=True):
             ticker, obs, ccy, as_of=as_of, quote=quote, adr_ratio=adr
         )
         ledger["economic_case"] = economic_case(ledger, disclosures, guidance)
+        if ticker == "NVDA":
+            quarter=pick(obs,"reported_quarter_revenue",end=ledger["balance"]["period_end"])
+            profile_path=Path(__file__).resolve().parents[3]/"docs/evidence/economic-inputs/nvda-capital-2026-11-20.json"
+            profile=json.loads(profile_path.read_text())
+            try:
+                if quarter is None:
+                    raise ValueError("NVDA economic model requires original quarter revenue; no fallback")
+                ledger["economic_model_observed_q3_revenue"]=quarter["value"]
+                ledger["economic_model"]=build_scenarios(ledger,profile)
+            except ValueError as exc:
+                ledger["economic_model"]={"schema_version":"economic-dcf-v1","status":"blocked",
+                    "blocking_reason":str(exc),"validated_fair_value":None,"actionable":False}
         payloads[ticker] = {
             "issuer": {
                 "name": facts.get("entityName", ticker),

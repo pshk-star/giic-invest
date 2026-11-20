@@ -723,6 +723,10 @@ def pdf_observations(path, profile, url, known_at, *, fiscal_history=None):
                         {"kind":"issuer PDF","url":url,"sha256":sha,"label":"Other + Losses from derivatives, net; cashflow reconciliation"},
                         known_at=known_at,precision=2e6))
         share_section = income.split("Weighted average shares used in per share")[-1]
+        ytd_days=(end-date.fromisoformat(current_start)).days+1
+        if ytd_days==273 and "Three Months Ended" in income:
+            emit(income,"reported_quarter_revenue",r"Revenue",0,
+                (end-timedelta(days=90)).isoformat(),end.isoformat(),"USD")
         for metric, label in [
             ("shares_basic", r"Basic"),
             ("shares_diluted", r"Diluted"),
