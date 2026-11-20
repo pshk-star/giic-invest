@@ -25,6 +25,8 @@ US = {
     "nci": ["MinorityInterest"],
     "cash": ["CashAndCashEquivalentsAtCarryingValue"],
     "investments_current": ["ShortTermInvestments", "MarketableSecuritiesCurrent"],
+    "investments_equity_current": ["EquitySecuritiesFvNiCurrent"],
+    "investments_nonmarketable": ["EquitySecuritiesWithoutReadilyDeterminableFairValueAmount"],
     "debt_current": ["DebtCurrent"],
     "lt_debt_current": ["LongTermDebtCurrent"],
     "debt_noncurrent": ["LongTermDebtNoncurrent"],
@@ -100,6 +102,7 @@ FLOW_FIELDS = (
     set(FLOW_KEYS)
     | set(EXTRA_KEYS)
     | {"debt_issued", "debt_repaid", "interest_paid", "cfi", "cff", "fx_cash"}
+    | {"cf_deferred_tax", "cf_derivatives", "cf_equity_gains", "cf_other", "cf_other_adjustments", "cf_receivables", "cf_inventory", "cf_other_assets", "cf_payables", "cf_accrued", "cf_other_liabilities"}
 )
 
 
@@ -600,7 +603,9 @@ def pdf_observations(path, profile, url, known_at, *, fiscal_history=None):
             "equity_total": r"Shareholders.? equity",
             "equity_parent": r"Shareholders.? equity",
             "cash": r"Cash and cash equivalents",
-            "investments_current": r"Marketable debt securities",
+            "investments_debt_current": r"Marketable debt securities",
+            "investments_equity_current": r"Marketable equity securities",
+            "investments_nonmarketable": r"Non-marketable securities",
             "debt_current": r"Short-term debt",
             "debt_noncurrent": r"Long-term debt",
             "operating_leases_noncurrent": r"Long-term operating lease liabilities",
@@ -624,6 +629,20 @@ def pdf_observations(path, profile, url, known_at, *, fiscal_history=None):
                 "USD",
                 dash_zero=True,
             )
+        # These are distinct face-balance rows, not overlapping XBRL subtotals.
+        # Never label the debt-security row as total current investments.
+        for closing in (end.isoformat(), prior.isoformat()):
+            components = [pick(out, k, end=closing, instant=True) for k in
+                          ("investments_debt_current", "investments_equity_current")]
+            if all(x is not None for x in components):
+                out.append(observation(
+                    "investments_current", sum(x["value"] for x in components),
+                    None, closing, "USD",
+                    {"kind": "issuer PDF", "url": url, "sha256": sha,
+                     "label": "Marketable debt securities + Marketable equity securities (distinct balance rows)",
+                     "components": [{"value": x["value"], "label": x["source"]["label"]} for x in components]},
+                    known_at=known_at, precision=2e6,
+                    definition="Valores negociables de deuda + renta variable; no incluye inversiones no cotizadas"))
         income = section(
             r"CONDENSED CONSOLIDATED STATEMENTS OF INCOME",
             r"CONDENSED CONSOLIDATED BALANCE SHEETS",
@@ -656,7 +675,17 @@ def pdf_observations(path, profile, url, known_at, *, fiscal_history=None):
                     "ocf": r"Net cash provided by operating activities",
                     "capex": r"Purchases related to property and equipment and\s+intangible assets",
                     "dna": r"Depreciation and amortization",
-                    "sbc": r"Stock-based compensation",
+                    "sbc": r"Stock-based compensation expense",
+                    "cf_deferred_tax": r"Deferred income taxes",
+                    "cf_derivatives": r"Losses from derivatives, net",
+                    "cf_equity_gains": r"Gains from equity securities, net",
+                    "cf_other": r"Other",
+                    "cf_receivables": r"Accounts receivable",
+                    "cf_inventory": r"Inventories",
+                    "cf_other_assets": r"Prepaid expenses and other assets",
+                    "cf_payables": r"Accounts payable",
+                    "cf_accrued": r"Accrued and other current liabilities",
+                    "cf_other_liabilities": r"Other long-term liabilities",
                     "debt_issued": r"Proceeds related to issuance of debt, net of costs",
                     "debt_repaid": r"Repayment of debt",
                 },
@@ -686,6 +715,13 @@ def pdf_observations(path, profile, url, known_at, *, fiscal_history=None):
                         expense=metric in {"capex", "tax", "debt_repaid"},
                         dash_zero=True,
                     )
+        for start, closing in [(current_start, end.isoformat()), (previous_start, previous_end.isoformat() if previous_end else None)]:
+            if start and closing:
+                parts = [pick(out,k,start=start,end=closing) for k in ("cf_other","cf_derivatives")]
+                if all(x is not None for x in parts):
+                    out.append(observation("cf_other_adjustments",sum(x["value"] for x in parts),start,closing,"USD",
+                        {"kind":"issuer PDF","url":url,"sha256":sha,"label":"Other + Losses from derivatives, net; cashflow reconciliation"},
+                        known_at=known_at,precision=2e6))
         share_section = income.split("Weighted average shares used in per share")[-1]
         for metric, label in [
             ("shares_basic", r"Basic"),

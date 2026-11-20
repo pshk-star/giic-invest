@@ -2,6 +2,7 @@ export interface LedgerSource {kind?:string;url?:string;sha256?:string;concept?:
 export interface LedgerMetric {value:number|null;unit?:string;currency?:string;definition:string;period_start?:string|null;period_end?:string|null;quality:string;inputs:string[];input_values?:Record<string,{value:number|null;unit?:string;period_start?:string|null;period_end?:string|null}>;sources:LedgerSource[];notes:string[]}
 export interface LedgerPeriod {start:string;end:string;method:string;metrics:Record<string,LedgerMetric>;opening_balance_date?:string}
 export interface FinancialLedger {
+ economic_case?:unknown;
  schema_version:'financial-ledger-v1';ticker:string;as_of:string;currency:string;
  balance:{period_end:string;metrics:Record<string,LedgerMetric>;balance_check:Record<string,unknown>;debt_scope:string};
  ttm:LedgerPeriod|null;latest_reported:LedgerPeriod|null;annual_history:LedgerPeriod[];

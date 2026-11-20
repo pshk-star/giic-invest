@@ -19,6 +19,8 @@ from app.db.models import FinancialResearchSourceRow, FinancialResearchSnapshotR
 from app.research.statement_sources import sec_observations, pdf_observations
 from app.research.financial_ledger import build_financial_ledger
 from app.research.filing_sources import filing_observations
+from app.research.economic_case import economic_case, disclosure_evidence, guidance_evidence
+from app.research.statement_sources import pdf_pages
 
 ISSUERS = {
     "NVDA": (
@@ -148,12 +150,17 @@ def ingest(source_dir, *, refresh=False, quote_path=None, with_filings=True):
         )
         facts = json.loads(facts_path.read_bytes())
         obs = sec_observations(facts, ccy, date.fromisoformat(as_of))
+        guidance = None
         for o in obs:
             o["source"]["sha256"] = sha
         for name, profile, url in pdfs:
             path, _ = capture(name, url, "application/pdf")
             obs.extend(pdf_observations(path, profile, url, as_of, fiscal_history=obs))
+            if profile == "nvidia":
+                guidance = guidance_evidence("\n".join(pdf_pages(path)), url,
+                    hashlib.sha256(path.read_bytes()).hexdigest(), as_of)
         discovery_sha = None
+        disclosures = []
         submissions = {}
         if with_filings:
             submissions_path, discovery_sha = capture(
@@ -172,7 +179,7 @@ def ingest(source_dir, *, refresh=False, quote_path=None, with_filings=True):
                 raise ValueError(f"No dated official filing available for {ticker}")
             selected = [eligible[0]]
             # A complete annual operating statement is required for the FY+YTD−YTD bridge.
-            if ticker == "PFE":
+            if ticker in ("PFE", "NVDA"):
                 annual = next(
                     (i for i in eligible if recent["form"][i] == "10-K"), None
                 )
@@ -205,6 +212,11 @@ def ingest(source_dir, *, refresh=False, quote_path=None, with_filings=True):
                         f"Missing official balance in requested filing: {ticker} {accession}"
                     )
                 obs.extend(parsed_filing)
+                disclosures.extend(disclosure_evidence(
+                    filing_path.read_bytes(), filing_url,
+                    max(o["period_end"] for o in parsed_filing if o["metric"] == "assets"),
+                    recent["filingDate"][index],
+                ))
         q = quotes.get(ticker, {})
         quote = (
             {
@@ -220,6 +232,7 @@ def ingest(source_dir, *, refresh=False, quote_path=None, with_filings=True):
         ledger = build_financial_ledger(
             ticker, obs, ccy, as_of=as_of, quote=quote, adr_ratio=adr
         )
+        ledger["economic_case"] = economic_case(ledger, disclosures, guidance)
         payloads[ticker] = {
             "issuer": {
                 "name": facts.get("entityName", ticker),

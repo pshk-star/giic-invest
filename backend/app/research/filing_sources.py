@@ -198,6 +198,25 @@ def filing_observations(
             cover[end].append((dimensions, value, source))
         if dimensions:
             continue
+        # XBRL changes in assets are positive increases, hence cash outflows.
+        # Gain/income concepts also reverse sign in the CFO reconciliation.
+        cf_signs = {
+            "DeferredIncomeTaxExpenseBenefit": ("cf_deferred_tax", 1),
+            "GainLossOnInvestments": ("cf_equity_gains", -1),
+            "OtherNoncashIncomeExpense": ("cf_other_adjustments", -1),
+            "IncreaseDecreaseInAccountsReceivable": ("cf_receivables", -1),
+            "IncreaseDecreaseInInventories": ("cf_inventory", -1),
+            "IncreaseDecreaseInPrepaidDeferredExpenseAndOtherAssets": ("cf_other_assets", -1),
+            "IncreaseDecreaseInAccountsPayable": ("cf_payables", 1),
+            "IncreaseDecreaseInAccruedLiabilitiesAndOtherOperatingLiabilities": ("cf_accrued", 1),
+            "IncreaseDecreaseInOtherNoncurrentLiabilities": ("cf_other_liabilities", 1),
+        }
+        if start and unit_name == ccy and tax == "us-gaap" and concept in cf_signs:
+            metric, cash_sign = cf_signs[concept]
+            if concept != "GainLossOnInvestments" or "equity securities" in f.get("row_label", "").lower():
+                face.append(observation(metric, value * cash_sign, start, end, ccy,
+                    {**source, "cashflow_sign": cash_sign}, published=filed,
+                    precision=precision(f), definition="Efecto de caja firmado de " + name))
         r = {
             "val": value,
             "end": end,

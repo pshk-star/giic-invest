@@ -1,0 +1,246 @@
+{
+  "recorded_at_utc": "2026-11-20T20:23:58.758093+00:00",
+  "base": "758cc2455c5299a42fcaafc606210e793beb1bdf",
+  "official_https_checks": [
+    {
+      "file": "NVDA-submissions.json",
+      "url": "https://data.sec.gov/submissions/CIK0001045810.json",
+      "live_https": true,
+      "same_as_archived": true,
+      "sha256": "bd9dbcb9c9fb2ed73869cb524b442ebbc838eb9da2ec8166b1deae6d872a14db"
+    },
+    {
+      "file": "NVDA-news.pdf",
+      "url": "https://nvidianews.nvidia.com/_gallery/download_pdf/6afcc55b3d633299c104d103/",
+      "live_https": true,
+      "same_as_archived": true,
+      "sha256": "9a18609509e46dd846f7e1f9bc18445807f332314ff28c1d27b329082dab3813"
+    },
+    {
+      "file": "NVDA-annual-filing.html",
+      "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+      "live_https": true,
+      "same_as_archived": true,
+      "sha256": "be43a76d54d9f618751e931818f86d4ea039bf289793b904e4cc7c47e62b021b"
+    }
+  ],
+  "sources": {
+    "NVDA.json": "19ef503a5770f5660964b3c3aea6937579d9b359da344afe6a9adf59c63d26ff",
+    "NVDA-news.pdf": "9a18609509e46dd846f7e1f9bc18445807f332314ff28c1d27b329082dab3813",
+    "NVDA-submissions.json": "bd9dbcb9c9fb2ed73869cb524b442ebbc838eb9da2ec8166b1deae6d872a14db",
+    "NVDA-filing.html": "e728694fe7884515d5716c3e3ab228ab23975c2862482878201e2fdd6eef7792",
+    "NVDA-annual-filing.html": "be43a76d54d9f618751e931818f86d4ea039bf289793b904e4cc7c47e62b021b"
+  },
+  "balances": [
+    {
+      "label": "Deuda financiera contable",
+      "value": 32371000000.0,
+      "period_end": "2026-10-25",
+      "policy": "Deducible una vez. Valor de mercado, vencimientos y leases requieren conciliación; no confundir nominal con valor contable."
+    },
+    {
+      "label": "Caja y equivalentes observados",
+      "value": 29089000000.0,
+      "period_end": "2026-10-25",
+      "policy": "Caja operativa mínima no determinada: caja excedente = caja observada − reserva operativa validada. No se suma toda la caja como ajuste aprobado."
+    },
+    {
+      "label": "Inversiones corrientes totales",
+      "value": 68642000000.0,
+      "period_end": "2026-10-25",
+      "policy": "Saldo contable observado. Clasificar deuda/renta variable, impuestos latentes, restricciones y participaciones estratégicas antes de sumar al EV."
+    },
+    {
+      "label": "Valores negociables de deuda",
+      "value": 24423000000.0,
+      "period_end": "2026-10-25",
+      "policy": "Componente de inversiones corrientes; no sumarlo de nuevo al total."
+    },
+    {
+      "label": "Valores negociables de renta variable",
+      "value": 44219000000.0,
+      "period_end": "2026-10-25",
+      "policy": "Componente del total corriente; potencial ganancia fiscal y carácter estratégico pendientes."
+    },
+    {
+      "label": "Inversiones no cotizadas",
+      "value": 65528000000.0,
+      "period_end": "2026-10-25",
+      "policy": "Separadas del total corriente. Valor contable no equivale a valor realizable ni acredita carácter no operativo."
+    },
+    {
+      "label": "Participaciones no controladoras",
+      "value": null,
+      "period_end": "2026-10-25",
+      "policy": "Ausencia de línea no acredita cero; también verificar participaciones rescatables y derechos de terceros."
+    },
+    {
+      "label": "Leases financieros",
+      "value": null,
+      "period_end": "2026-10-25",
+      "policy": "Costos no significativos en una nota anterior no acreditan pasivo cero ni inclusión en deuda actual."
+    },
+    {
+      "label": "Leases operativos no corrientes",
+      "value": 5777000000.0,
+      "period_end": "2026-10-25",
+      "policy": "Con gasto de lease dentro de EBIT, no restar este pasivo otra vez sin reformular EBIT, reinversión y descuento de forma coherente."
+    }
+  ],
+  "cashflow_reconciliations": [
+    {
+      "period_type": "latest_reported",
+      "start": "2026-01-26",
+      "end": "2026-10-25",
+      "cfo_reconstructed": 122675000000.0,
+      "cfo_residual": 0.0,
+      "identity_residuals": {
+        "nopat_identity": 0.0,
+        "fcff_identity": 0.0,
+        "reinvestment_identity": 0.0
+      },
+      "operating_balance_cash_effect": -46757000000.0,
+      "balance_proxy_minus_cashflow_investment": -8740000000.0
+    },
+    {
+      "period_type": "ttm",
+      "start": "2025-10-27",
+      "end": "2026-10-25",
+      "cfo_reconstructed": 158863000000.0,
+      "cfo_residual": 0.0,
+      "identity_residuals": {
+        "nopat_identity": 0.0,
+        "fcff_identity": 0.0,
+        "reinvestment_identity": 0.0
+      },
+      "operating_balance_cash_effect": -51082000000.0,
+      "balance_proxy_minus_cashflow_investment": -11988000000.0
+    }
+  ],
+  "cross_issuer_regression": {
+    "NVDA": {
+      "changes": {
+        "balance.ic": {
+          "before": 245525000000.0,
+          "after": 201306000000.0
+        },
+        "balance.investments_current": {
+          "before": 24423000000.0,
+          "after": 68642000000.0
+        },
+        "balance.nwc_proxy": {
+          "before": 114121000000.0,
+          "after": 69902000000.0
+        },
+        "ttm.average_ic": {
+          "before": 156140500000.0,
+          "after": 134031000000.0
+        },
+        "ttm.delta_nwc": {
+          "before": 83313000000.0,
+          "after": 39094000000.0
+        },
+        "ttm.fcff": {
+          "before": 110481433231.79175,
+          "after": 154700433231.79175
+        },
+        "ttm.reinvestment": {
+          "before": 89263000000.0,
+          "after": 45044000000.0
+        },
+        "ttm.roic": {
+          "before": 1.2792608787072652,
+          "after": 1.4902853312427107
+        },
+        "ttm.sbc": {
+          "before": null,
+          "after": 7675000000.0
+        },
+        "latest_reported.average_ic": {
+          "before": 180808000000.0,
+          "after": 152255500000.0
+        },
+        "latest_reported.delta_nwc": {
+          "before": 69350000000.0,
+          "after": 38017000000.0
+        },
+        "latest_reported.fcff": {
+          "before": 87151276254.72379,
+          "after": 118484276254.72379
+        },
+        "latest_reported.reinvestment": {
+          "before": 74828000000.0,
+          "after": 43495000000.0
+        },
+        "latest_reported.roic": {
+          "before": 0.8958634366550362,
+          "after": 1.0638648604137373
+        },
+        "latest_reported.sbc": {
+          "before": null,
+          "after": 6042000000.0
+        }
+      },
+      "diagnostic_ev_before": 2369595486945.252,
+      "diagnostic_ev_after": 2369595486945.252,
+      "final_fv": null
+    },
+    "TSM": {
+      "changes": {},
+      "diagnostic_ev_before": null,
+      "diagnostic_ev_after": null,
+      "final_fv": null
+    },
+    "META": {
+      "changes": {},
+      "diagnostic_ev_before": null,
+      "diagnostic_ev_after": null,
+      "final_fv": null
+    },
+    "PFE": {
+      "changes": {},
+      "diagnostic_ev_before": 320174014054.5254,
+      "diagnostic_ev_after": 320174014054.5254,
+      "final_fv": null
+    },
+    "ASML": {
+      "changes": {},
+      "diagnostic_ev_before": null,
+      "diagnostic_ev_after": null,
+      "final_fv": null
+    }
+  },
+  "source_to_api_browser": {
+    "snapshot_id": "103434a99dd032f4c886caebe8ae2c146ed840c0629e1818fba3f1172c8cc828",
+    "cfo_ttm": 158863000000,
+    "source_hashes_verified_via_real_api": [
+      "e728694fe7884515d5716c3e3ab228ab23975c2862482878201e2fdd6eef7792",
+      "be43a76d54d9f618751e931818f86d4ea039bf289793b904e4cc7c47e62b021b",
+      "9a18609509e46dd846f7e1f9bc18445807f332314ff28c1d27b329082dab3813"
+    ],
+    "valuation_final": null,
+    "actionable": false
+  },
+  "economic_blockers": [
+    "Caja operativa mínima y disponibilidad/restricciones no cuantificadas; caja excedente desconocida.",
+    "Inversiones cotizadas/no cotizadas: valor económico neto de impuestos y carácter no operativo/estratégico pendientes.",
+    "Minoritarios/derechos de terceros y leases financieros al cierre no acreditados por ausencia de línea.",
+    "Impuesto operativo normalizado, clasificación de NWC, SBC y dilución futura no validados.",
+    "Rf/ERP/beta/costo marginal de deuda, estructura objetivo, crecimiento y ROIIC no sustentados prospectivamente.",
+    "FCFF proyectado negativo: falta plan anual de financiación y prueba de capacidad; la liquidez declarada para operar no demuestra financiar este escenario.",
+    "Acciones vigentes anteriores al último balance: actualizar cantidad puntual y conciliar recompras, emisiones y potencial dilución; el promedio diluido de EPS no la sustituye."
+  ],
+  "professional_fair_value": null,
+  "actionable": false,
+  "tests": {
+    "backend_passed": 584,
+    "backend_skipped": 15,
+    "frontend_passed": 358,
+    "typescript_vite_build": "passed",
+    "real_browser_visits": 11,
+    "real_browser_companies": 5,
+    "real_browser_js_errors": 0
+  },
+  "production_tested": false,
+  "push_merge_deploy": false
+}

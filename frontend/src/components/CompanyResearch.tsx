@@ -1,3 +1,4 @@
+import {EconomicEvidence} from './EconomicEvidence';
 import {amount} from '../workspace/types';
 import {FinancialStatements} from './FinancialStatements';
 import {FinancialHistoryChart} from './FinancialHistoryChart';
@@ -45,7 +46,7 @@ export function CompanyResearch({ticker,fund,onQuality,onRefresh,researchOnly=fa
    <FinancialFiche fund={fund}/>
   </section>}
   {isFinancialLedger(ledger,ticker)&&<><FinancialHistoryChart ledger={ledger}/><FinancialStatements ledger={ledger} snapshotId={snapshotId}/></>}
-  {isFinancialLedger(ledger,ticker)&&<div id={researchOnly&&!isFinancialQuality(quality,ticker)?"financials":undefined}><FinancialLedgerView key={ticker} ledger={ledger}/></div>}
+  {isFinancialLedger(ledger,ticker)&&<div id={researchOnly&&!isFinancialQuality(quality,ticker)?"financials":undefined}><FinancialLedgerView key={ticker} ledger={ledger}/>{researchOnly&&valuationPreview&&<EconomicEvidence ledger={ledger}/>}</div>}
   <section id="valuation">{isFinancialLedger(ledger,ticker)&&(valuationPreview?<div className="border border-term-border rounded-xl p-4"><h3>Valoración: evidencia antes de decidir</h3><p>EV indicativo: {amount(ledger.valuation.enterprise_value,ledger.currency)}. Valor por acción: {amount(ledger.valuation.fair_value_per_listed_unit_usd)}.</p><p className="text-term-warn">No existe recomendación habilitada; revisa los impedimentos y supuestos.</p><Link className="text-term-accent" to={"/valuation/"+ticker}>Explorar puente, escenarios y sensibilidad →</Link></div>:<ValuationWorkbench key={ticker} ledger={ledger} scenarioLoader={scenarioLoader}/>)}{researchOnly?<p>Este entorno contiene investigación almacenada, sin publicación gobernante. No hay recomendación accionable.</p>:<FairValue ticker={ticker} managed valuation={valuation} loadError={error}/>}</section>
   {researchOnly&&<section id="risks"><p>Los faltantes y proxies señalados impiden declarar estas valoraciones profesionales. La prueba local no certifica Supabase ni producción.</p></section>}
  </>;
