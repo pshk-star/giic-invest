@@ -25,7 +25,7 @@ def local_only():
         raise ValueError('Research queue is development SQLite only; no production authorization')
 
 def capital_profile():
-    path=Path(os.getenv('GIIC_CAPITAL_PROFILE',str(ROOT/'docs/evidence/economic-inputs/multi-industry-capital-2026-11-23.json')))
+    path=Path(os.getenv('GIIC_CAPITAL_PROFILE',str(ROOT/'docs/evidence/economic-inputs/currency-capital-2026-11-23.json')))
     try:return json.loads(path.read_text())
     except (OSError,ValueError):return {'currency':None,'industries':{},'sources':{}}
 
@@ -87,12 +87,27 @@ def previous_payload(db,ticker):
     if hashlib.sha256(row.payload_json.encode()).hexdigest()!=row.id:raise ValueError('Stored snapshot integrity failure')
     return json.loads(row.payload_json)
 
+def reconcile_stored(previous,profile,as_of):
+    from copy import deepcopy
+    from app.research.capital_structure import build_structure
+    if previous is None:raise ValueError('No existing research to reconcile')
+    payload=deepcopy(previous);documents=[]
+    with SessionLocal() as db:
+        for receipt in payload.get('source_receipts',[]):
+            if not receipt.get('url','').lower().endswith(('.htm','.html')):continue
+            source=db.get(FinancialResearchSourceRow,receipt['sha256'])
+            if source is None:raise ValueError('Original filing missing: '+receipt['sha256'])
+            if hashlib.sha256(source.content).hexdigest()!=receipt['sha256']:raise ValueError('Original filing hash mismatch')
+            documents.append({'url':receipt['url'],'content':source.content})
+    payload['research_as_of']=as_of;payload['capital_structure']=build_structure(payload,documents)
+    return payload,assess(payload,profile,as_of),{}
+
 def process_batch(bid,limit=None,client_factory=None):
     local_only();processed=0
     with SessionLocal() as db:
         batch=db.get(ResearchBatchRow,bid)
         if not batch:raise KeyError(bid)
-        tickers=json.loads(batch.requested_json)['tickers'];as_of=batch.as_of;force=bool(batch.force)
+        kind=json.loads(batch.requested_json)['kind'];tickers=json.loads(batch.requested_json)['tickers'];as_of=batch.as_of;force=bool(batch.force)
     profile=capital_profile()
     for ticker in tickers:
         if limit is not None and processed>=limit:break
@@ -115,7 +130,9 @@ def process_batch(bid,limit=None,client_factory=None):
         try:
             if previous_error:raise previous_error
             http=(client_factory() if client_factory else OfficialHTTP(os.getenv('GIIC_RESEARCH_CACHE_DIR',str(ROOT.parent/'giic-universe-cache')),force=force))
-            payload,assessment,docs=investigate(ticker,http,profile,as_of,previous)
+            if kind=='research_reconciliation':
+                payload,assessment,docs=reconcile_stored(previous,profile,as_of)
+            else:payload,assessment,docs=investigate(ticker,http,profile,as_of,previous)
             encoded=encode(payload);sid=hashlib.sha256(encoded.encode()).hexdigest()
             card=summary(ticker,sid,payload,assessment)
             with SessionLocal.begin() as db:
@@ -193,10 +210,17 @@ def kick_worker():
 
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--tickers',nargs='*');p.add_argument('--universe',action='store_true')
-    p.add_argument('--resume');p.add_argument('--force',action='store_true');p.add_argument('--limit',type=int);p.add_argument('--queue-only',action='store_true');p.add_argument('--import-stored',action='store_true');p.add_argument('--reassess-stored',action='store_true')
+    p.add_argument('--resume');p.add_argument('--force',action='store_true');p.add_argument('--limit',type=int);p.add_argument('--queue-only',action='store_true');p.add_argument('--import-stored',action='store_true');p.add_argument('--reassess-stored',action='store_true');p.add_argument('--reconcile-stored',action='store_true')
     a=p.parse_args();local_only();init_db()
     from app.jobs.financial_research_run import immutable_tables
     immutable_tables()
+    if a.reconcile_stored:
+        with SessionLocal() as db:
+            selected=list(db.scalars(select(ResearchUniverseEntryRow.ticker).where(ResearchUniverseEntryRow.status=='completed').order_by(ResearchUniverseEntryRow.ticker)))
+        chosen=a.tickers or selected
+        if any(t not in selected for t in chosen):raise ValueError('Reconciliation only accepts existing completed research; cannot expand universe')
+        bid=enqueue(chosen,kind='research_reconciliation')
+        print(json.dumps(process_batch(bid,a.limit),ensure_ascii=False,indent=2));return
     if a.import_stored or a.reassess_stored:print(json.dumps(batch_status(import_stored(a.reassess_stored)),default=str));return
     tickers=json.loads(Path(__file__).with_name('valuation_universe.json').read_text())['tickers'] if a.universe else a.tickers
     bid=a.resume or enqueue(tickers or [],force=a.force,kind='research_universe' if a.universe else 'research_partial')

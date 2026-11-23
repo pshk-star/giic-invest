@@ -7,9 +7,11 @@ from datetime import datetime,timezone
 from statistics import median
 import hashlib,json,re
 from .method_registry import select_method,industry_for_sic
+from .currency_capital import select_currency,native_fx,market_equity_native
+from .capital_structure import bridge_analysis, diluted_shares
 from .valuation_math import capital_cost,discount_fcff,forward_reinvestment,residual_income,equity_bridge
 
-VERSION='universe-financial-v1'
+VERSION='universe-financial-v2-capital-bridge'
 
 def compact(assessment):
     keys=['schema_version','engine_version','as_of','ticker','status','currency','methodology','identity','price','quote_usable','quality','capital_dates',
@@ -51,7 +53,7 @@ def percentile(values,p):
 
 
 def assess(payload,capital,as_of,identity=None):
-    l=payload['financial_ledger'];issuer=payload.get('issuer',{});method=select_method(issuer,l)
+    l=payload['financial_ledger'];capital=select_currency(capital or {},l['currency']);issuer=payload.get('issuer',{});method=select_method(issuer,l)
     b=l['balance']['metrics'];m=(l.get('ttm') or {}).get('metrics',{});history=l['annual_history']
     identity=identity or payload.get('listing_identity') or {'ordinary_per_listed_unit':l['shares']['ordinary_per_listed_unit'],
         'verified':l['shares'].get('ratio_evidence',{}).get('value') is not None,'reason':'Metadatos anteriores; verificar evidencia de unidad cotizada'}
@@ -70,7 +72,7 @@ def assess(payload,capital,as_of,identity=None):
     if not quote_ok:risks.append('Precio/fecha ausente, futuro o de más de 7 días; MOS y comparación con mercado bloqueados')
     industry=industry_for_sic(issuer.get('sic'));reference=(capital or {}).get('industries',{}).get(industry)
     cp=None
-    if l['currency']!=(capital or {}).get('currency'):
+    if capital.get('unavailable') or l['currency']!=(capital or {}).get('currency'):
         blocks.append('Sin perfil de descuento fechado para moneda '+l['currency']+'; no se aplica Rf USD a flujos nativos')
     elif reference is None:blocks.append('Sin referencia sectorial de riesgo/intensidad para SIC oficial; no se usa beta semiconductor por defecto')
     else:
@@ -78,14 +80,15 @@ def assess(payload,capital,as_of,identity=None):
         if not 0<=age(as_of,capital['erp']['date'])<=45:blocks.append('ERP no vigente')
         cp={'risk_free':capital['risk_free'],'erp':capital['erp'],
             'asset_beta':{'value':reference['asset_beta'],'date':reference['date'],'kind':reference['kind']},
-            'credit_spread':capital['debt_spread_policy'],'sources':capital['sources'],'industry':industry}
+            'credit_spread':capital['debt_spread_policy'],'sources':capital['sources'],'industry':industry,
+            'currency':l['currency'],'terminal_growth_policy':capital.get('terminal_growth_policy',[.02,.025,.03]),'limitations':capital.get('limitations',[])}
         risks.append('Beta y ventas/capital: referencia sectorial '+industry+' de '+reference['date']+', no parámetros verificados del emisor')
     out={'schema_version':'valuation-assessment-v1','engine_version':VERSION,'as_of':as_of,'ticker':l['ticker'],
         'currency':l['currency'],'methodology':method,'identity':identity,'price':quote,'quote_usable':quote_ok,
         'quality':{'balance_date':l['balance']['period_end'],'balance_age_days':days,'price_age_days':price_age,
             'annual_periods':len(history),'ttm_start':(l.get('ttm') or {}).get('start'),'ttm_end':(l.get('ttm') or {}).get('end'),
             'source_count':len({s.get('sha256') or s.get('url') for s in sources}),'balance_identity_verified':l['balance']['balance_check']['passed']},
-        'capital_reference':cp,'diagnostic_range':None,'conditional_range':None,'per_share_range':None,
+        'native_fx_to_usd':native_fx(payload,as_of),'capital_reference':cp,'capital_structure':payload.get('capital_structure'),'diagnostic_range':None,'conditional_range':None,'per_share_range':None,
         'margin_of_safety_conditional':None,'cases':{},'sensitivity':[],
         'bridge':{'known_items':{k:b.get(k) for k in ['financial_debt','cash','investments_current','investments_nonmarketable','nci','leases_finance']},
             'equity_range':None,'per_listed_unit_usd':None,
@@ -101,12 +104,15 @@ def assess(payload,capital,as_of,identity=None):
     elif method['official_sic']==7841:blocks.append('Contenido audiovisual: inversión/amortización y licencias requieren reconciliación específica; CAPEX físico no basta para FCFF')
     elif method['recovery_required']:blocks.append('Recuperación/pérdidas: se requiere previsión de recuperación y financiación; no se fuerza NOPAT positivo')
     elif not blocks:_operating(out,l,cp,reference)
+    if payload.get('capital_structure'):
+        out['bridge_analysis']=bridge_analysis(payload,payload['capital_structure'],out['cases'])
     _admit_equity_bridge(out,payload)
     out['status']='conditional_per_share' if out['per_share_range'] else ('conditional_enterprise_value' if out['conditional_range'] else ('diagnostic_only' if out['diagnostic_range'] else 'blocked'))
     out['blocking_reasons']=list(dict.fromkeys(blocks+out['bridge']['pending']))
     if out['per_share_range'] is None:out['risks'].append('Sin puente patrimonial admisible no hay FV por acción ni MOS, aunque exista un rango EV')
     fingerprint={'ledger':l,'capital':capital,'identity':identity,'as_of':as_of,'engine_version':VERSION,
-        'equity_adjustments':payload.get('equity_adjustments'),'source_receipts':payload.get('source_receipts')}
+        'equity_adjustments':payload.get('equity_adjustments'),'source_receipts':payload.get('source_receipts'),
+        'capital_structure':payload.get('capital_structure'),'dilution_inventory':payload.get('dilution_inventory'),'fx_observation':payload.get('fx_observation')}
     out['input_fingerprint']=hashlib.sha256(json.dumps(fingerprint,sort_keys=True,separators=(',',':'),allow_nan=False).encode()).hexdigest()
     return out
 
@@ -127,22 +133,34 @@ def _admit_equity_bridge(out,payload):
         if item.get('classification')!='documented_economic_adjustment':return
         fields[key]=item.get('value')
     shares=ledger['shares']['outstanding'];ratio=out['identity'].get('ordinary_per_listed_unit')
-    if not out['identity'].get('verified') or not shares.get('period_end') or shares['period_end']<end or not 0<=age(out['as_of'],shares['period_end'])<=185:return
-    fx=1. if ledger['currency']=='USD' else None
-    if fx is None:
-        observation=adjustments.get('fx_to_usd') or {}
-        if not observation.get('date') or not 0<=age(out['as_of'],observation['date'])<=7 or observation.get('source_sha256') not in hashes:return
-        fx=observation.get('value')
+    if not out['identity'].get('verified') or shares.get('period_end')!=end or not 0<=age(out['as_of'],shares['period_end'])<=185:return
+    # A later cover count is useful context, but not a silent substitute for a
+    # closing capitalization without the associated cash/equity roll-forward.
+    fx=native_fx(payload,out['as_of'])
+    if fx is None:return
+    inventory=payload.get('dilution_inventory') or {}
+    if inventory.get('scope')!='complete_outstanding_awards' or inventory.get('unit')!='ordinary_shares':return
+    if inventory.get('period_end')!=shares['period_end'] or inventory.get('source_sha256') not in hashes or not inventory.get('source_url'):return
+    if inventory.get('settlement_currency')!=ledger['currency']:return
+    if not inventory.get('settlement_date') or not 0<=age(out['as_of'],inventory['settlement_date'])<=7:return
+    try:
+        denominator=diluted_shares(shares.get('value'),inventory.get('rsus'),inventory.get('options'),inventory.get('settlement_price'))
+    except (ValueError,TypeError,KeyError):return
     lows=[];equities=[]
     try:
         for ev in (value_range['low'],value_range['high']):
-            result=equity_bridge(ev,**fields,ordinary_shares=shares.get('value'),ordinary_per_unit=ratio,fx_to_usd=fx)
+            result=equity_bridge(ev,**fields,ordinary_shares=denominator['diluted_point_shares'],ordinary_per_unit=ratio,fx_to_usd=fx)
             if result['missing']:return
             lows.append(result['per_listed_unit_usd']);equities.append(result['equity_value'])
     except ValueError:return
     out['bridge'].update(equity_range={'low':min(equities),'high':max(equities),'currency':ledger['currency']},
-        per_listed_unit_usd={'low':min(lows),'high':max(lows)},pending=[])
+        per_listed_unit_usd={'low':min(lows),'high':max(lows)},dilution=denominator,pending=[])
     out['per_share_range']={'low':min(lows),'high':max(lows),'currency':'USD','status':'conditional_not_validated'}
+    if out.get('bridge_analysis'):
+        analysis=out['bridge_analysis'];analysis.update(admissible=True,pending=[],per_share_range=out['per_share_range'],dilution=denominator)
+        for name,step in analysis['steps'].items():
+            result=equity_bridge(step['enterprise_value'],**fields,ordinary_shares=denominator['diluted_point_shares'],ordinary_per_unit=ratio,fx_to_usd=fx)
+            step.update(equity_value=result['equity_value'],fair_value_per_share=result['per_listed_unit_usd'],status='conditional_not_validated')
     if out['quote_usable'] and min(lows)>0:out['margin_of_safety_conditional']=1-out['price']['price_usd']/min(lows)
 
 
@@ -173,15 +191,20 @@ def _operating(out,l,cp,ref):
     if not l['balance']['debt_scope'].startswith(('total_reported','current_plus_noncurrent')):
         debt=None
         out['risks'].append('Deuda identificada es un subtotal: no se trata como deuda total en WACC/financiación')
-    if debt is not None and shares is not None and out['quote_usable'] and out['identity'].get('verified'):
-        cost=capital_cost(cp,debt,quote['price_usd']*shares/out['identity']['ordinary_per_listed_unit'],tax)
+    if debt is not None and shares is not None and out['quote_usable'] and out['identity'].get('verified') and out.get('native_fx_to_usd',1. if l['currency']=='USD' else None) is not None:
+        fx=out.get('native_fx_to_usd',1.)
+        equity=market_equity_native(quote['price_usd'],shares,out['identity']['ordinary_per_listed_unit'],fx)
+        cost=capital_cost(cp,debt,equity,tax)
     else:cost={**cost,'wacc':None,'method':cost['method']+'; sin estructura cotizada verificada, WACC no disponible'}
     out['capital_cost']=cost
     cost['method']='CAPM sectorial; FCFF a Ku para EV operativo sin escudos de financiación. WACC solo diagnóstico; no se duplican beneficios fiscales. Deuda contable y spread analítico no son precios de mercado verificados.'
     out['scenario_policy']={'kind':'historical_diagnostic_not_forecast','growth_samples':growth,'margin_samples':margins,'tax_samples':taxes,
         'sales_to_capital':sc,'intensity_source':source,'intensity_samples':intensities,
         'definition':'Cuartiles históricos son sensibilidades, no probabilidades. g explícito limitado a −25%/15% y converge a 2%/2.5%/3% nominal USD. Una contracción no se eleva a cero; liberar capital/recuperarse requiere evidencia y bloquea el rango admisible. Margen histórico normalizado, no guía del emisor. Capital incremental incluye reserva operativa; proxy histórico excluye caja.'}
-    for name,q,gt in [('conservador',.25,.02),('base',.5,.025),('optimista',.75,.03)]:
+    terminal_growths=cp.get('terminal_growth_policy',[.02,.025,.03])
+    out['scenario_policy']['currency']=l['currency'];out['scenario_policy']['terminal_growth_values']=terminal_growths
+    out['scenario_policy']['definition']=out['scenario_policy']['definition'].replace('2%/2.5%/3% nominal USD','crecimiento terminal nominal en '+l['currency']+' según perfil mostrado')
+    for name,q,gt in zip(('conservador','base','optimista'),(.25,.5,.75),terminal_growths):
         raw_growth=percentile(growth,q);g1=max(-.25,min(.15,raw_growth));margin=percentile(margins,q)
         if margin<=0:blocks.append('Un escenario histórico tiene margen no positivo; se requiere recuperación, no se omite el caso');continue
         if ku<=gt:blocks.append('Costo de capital no supera crecimiento terminal');continue
@@ -195,7 +218,9 @@ def _operating(out,l,cp,ref):
         v=discount_fcff(rows,ku,gt,rows[-1]['nopat']*(1+gt),ku)
         cash=value(l['balance']['metrics'],'cash');reserve=None if cash is None else revenue*(1-margin)*60/365.25
         capital_release=any(r['reinvestment']<0 for r in rows)
-        feasible=cash is not None and debt is not None and not capital_release;opening=cash;first=None
+        opening_reserve=reserve
+        initial_gap=max(0,reserve-cash) if cash is not None and reserve is not None else None
+        feasible=cash is not None and debt is not None and not capital_release and initial_gap<=.01;opening=cash;first=0 if initial_gap is not None and initial_gap>.01 else None
         for r in rows:
             if cash is None: r.update(cash=None,unfunded=None)
             else:
@@ -210,7 +235,7 @@ def _operating(out,l,cp,ref):
                     other_operating_reinvestment=r['reinvestment']-delta,interest=interest,unfunded=gap)
                 reserve=required
         out['cases'][name]={'growth_initial':g1,'growth_observed_quantile':raw_growth,'growth_terminal':gt,'margin':margin,'tax':tax,
-            'capital_release_requires_evidence':capital_release,
+            'capital_release_requires_evidence':capital_release,'opening_operating_cash_reserve':opening_reserve,'opening_funding_gap':initial_gap,
             'projection':rows,**v,'enterprise_value_diagnostic':v['unlevered_ev'],
             'funding_feasible_under_policy':feasible,'first_unfunded_year':first,
             'policy':'Sin nueva financiación; deuda contable refinanciada a spread analítico, escudo/caja operativa aproximados. Saldos al último balance; sin movimientos posteriores acreditados.',

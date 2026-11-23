@@ -32,7 +32,7 @@ def main():
     if args.export_database:
         # Fixed table/column whitelist. No user data is read or serialized.
         connection = sqlite3.connect(args.export_database.resolve().as_uri() + '?mode=ro', uri=True)
-        capital = json.loads((ROOT / 'docs/evidence/economic-inputs/multi-industry-capital-2026-11-23.json').read_text())
+        capital = json.loads((ROOT / 'docs/evidence/economic-inputs/currency-capital-2026-11-23.json').read_text())
         records = []
         for ticker, sid, payload, expected in connection.execute('''
             SELECT e.ticker,e.snapshot_id,s.payload_json,e.assessment_json

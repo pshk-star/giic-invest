@@ -91,7 +91,7 @@ def test_common_operating_model_preserves_financial_stress(growth,intensity):
             assert row['reinvestment']*row['sales_to_capital']==pytest.approx(row['next_period_sales_change_financed'])
     if growth>0:
         assert out['cases']['base']['projection'][0]['fcff']<0
-        assert out['cases']['base']['first_unfunded_year']==1
+        assert out['cases']['base']['first_unfunded_year']==0
     else:
         assert out['cases']['base']['capital_release_requires_evidence']
 
@@ -121,20 +121,31 @@ def test_conditional_share_range_requires_every_evidenced_economic_adjustment():
     sha='a'*64;end='2026-09-30'
     a={'conditional_range':{'kind':'enterprise_value','low':1000,'high':2000},'as_of':'2026-11-23',
         'identity':{'verified':True,'ordinary_per_listed_unit':5},'bridge':{'pending':['missing']},
-        'per_share_range':None,'quote_usable':True,'price':{'price_usd':1},'fair_value_validated':None,'actionable':False}
+        'per_share_range':None,'quote_usable':True,'price':{'price_usd':1},'fair_value_validated':None,'actionable':False,
+        'bridge_analysis':{'steps':{'base':{'enterprise_value':1000}}}}
     values={'excess_cash':100,'investments_net_tax':50,'debt':200,'incremental_leases':10,'minorities':20,'other_claims':0}
     adjustments={k:{'value':v,'currency':'TWD','period_end':end,'source_url':'https://issuer.example/original',
         'source_sha256':sha,'classification':'documented_economic_adjustment'} for k,v in values.items()}
     adjustments['fx_to_usd']={'value':.03,'date':'2026-11-20','source_sha256':sha}
     p={'financial_ledger':{'currency':'TWD','balance':{'period_end':end},'shares':{'outstanding':{'value':100,'period_end':end}}},
-        'equity_adjustments':adjustments,'source_receipts':[{'sha256':sha}]}
+        'equity_adjustments':adjustments,'source_receipts':[{'sha256':sha}],
+        'fx_observation':{'base_currency':'TWD','quote_currency':'USD','value':.03,'date':'2026-11-20',
+            'source_url':'https://issuer.example/fx','source_sha256':sha},
+        'dilution_inventory':{'scope':'complete_outstanding_awards','unit':'ordinary_shares','period_end':end,
+            'source_url':'https://issuer.example/original','source_sha256':sha,'rsus':0,'options':[],
+            'settlement_price':100,'settlement_currency':'TWD','settlement_date':'2026-11-20'}}
     result=deepcopy(a);_admit_equity_bridge(result,p)
     assert result['per_share_range']['low']==pytest.approx(1.38)
+    assert result['bridge_analysis']['admissible'] and result['bridge_analysis']['steps']['base']['fair_value_per_share']==pytest.approx(1.38)
     assert result['margin_of_safety_conditional']==pytest.approx(1-1/1.38)
     assert result['fair_value_validated'] is None and not result['actionable']
+    no_awards=deepcopy(p);del no_awards['dilution_inventory']
+    result=deepcopy(a);_admit_equity_bridge(result,no_awards);assert result['per_share_range'] is None
     for key in values:
         missing=deepcopy(p);del missing['equity_adjustments'][key]
         blocked=deepcopy(a);_admit_equity_bridge(blocked,missing)
         assert blocked['per_share_range'] is None
     stale=deepcopy(p);stale['financial_ledger']['shares']['outstanding']['period_end']='2026-06-30'
     result=deepcopy(a);_admit_equity_bridge(result,stale);assert result['per_share_range'] is None
+    later=deepcopy(p);later['financial_ledger']['shares']['outstanding']['period_end']='2026-10-15'
+    result=deepcopy(a);_admit_equity_bridge(result,later);assert result['per_share_range'] is None

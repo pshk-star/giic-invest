@@ -11,6 +11,7 @@ from .financial_ledger import build_financial_ledger
 from .listing_identity import listing_identity
 from .method_registry import select_method
 from .universe_valuation import assess
+from .capital_structure import build_structure
 
 
 def reporting_currency(facts,cutoff,return_evidence=False):
@@ -126,6 +127,8 @@ def investigate(ticker,http,capital,as_of,previous=None):
     payload={'issuer':issuer,'listing_identity':listing,'quote':quote,'quote_error':quote_error,
         'financial_ledger':ledger,'source_receipts':list({(r['url'],r['sha256']):{k:r.get(k) for k in ('url','sha256','captured_at')} for r in old_receipts+http.receipts}.values()),'environment':'local research only; not governed publication',
         'ingestion_origin':origin,'provider_symbol':identity_row['ticker'],'reporting_currency_evidence':{**currency_evidence,'source_sha256':fact_source['sha256']}}
+    payload['research_as_of']=as_of
+    payload['capital_structure']=build_structure(payload,list(docs.values()))
     assessment=assess(payload,capital,as_of,listing)
     if quote_error:assessment['risks'].append('Proveedor de precios: '+quote_error)
     for meta in http.receipts:

@@ -1,0 +1,1687 @@
+{
+  "version": "multi-industry-capital-v1",
+  "as_of": "2026-11-23",
+  "currency": "USD",
+  "risk_free": {
+    "value": 0.0492,
+    "date": "2026-11-20",
+    "kind": "observed_Treasury_10Y_par"
+  },
+  "erp": {
+    "value": 0.0441,
+    "date": "2026-11-01",
+    "kind": "NYU_adjusted_payout_implied_estimate"
+  },
+  "industries": {
+    "Advertising": {
+      "asset_beta": 1.01,
+      "equity_beta": 1.21,
+      "sales_to_capital": 3.85,
+      "date": "2026-01-01",
+      "date_precision": "month",
+      "kind": "third_party_sector_proxy"
+    },
+    "Aerospace/Defense": {
+      "asset_beta": 0.87,
+      "equity_beta": 0.95,
+      "sales_to_capital": 2.74,
+      "date": "2026-01-01",
+      "date_precision": "month",
+      "kind": "third_party_sector_proxy"
+    },
+    "Air Transport": {
+      "asset_beta": 0.76,
+      "equity_beta": 1.19,
+      "sales_to_capital": 1.8,
+      "date": "2026-01-01",
+      "date_precision": "month",
+      "kind": "third_party_sector_proxy"
+    },
+    "Apparel": {
+      "asset_beta": 0.79,
+      "equity_beta": 0.94,
+      "sales_to_capital": 1.77,
+      "date": "2026-01-01",
+      "date_precision": "month",
+      "kind": "third_party_sector_proxy"
+    },
+    "Auto & Truck": {
+      "asset_beta": 1.31,
+      "equity_beta": 1.46,
+      "sales_to_capital": 1.08,
+      "date": "2026-01-01",
+      "date_precision": "month",
+      "kind": "third_party_sector_proxy"
+    },
+    "Auto Parts": {
+      "asset_beta": 1.13,
+      "equity_beta": 1.34,
+      "sales_to_capital": 2.39,
+      "date": "2026-01-01",
+      "date_precision": "month",
+      "kind": "third_party_sector_proxy"
+    },
+    "Bank (Money Center)": {
+      "asset_beta": 0.44,
+      "equity_beta": 0.76,
+      "sales_to_capital": 0.19,
+      "date": "2026-01-01",
+      "date_precision": "month",
+      "kind": "third_party_sector_proxy"
+    },
+    "Banks (Regional)": {
+      "asset_beta": 0.37,
+      "equity_beta": 0.4,
+      "sales_to_capital": 0.33,
+      "date": "2026-01-01",
+      "date_precision": "month",
+      "kind": "third_party_sector_proxy"
+    },
+    "Beverage (Alcoholic)": {
+      "asset_beta": 0.63,
+      "equity_beta": 0.81,
+      "sales_to_capital": 0.79,
+      "date": "2026-01-01",
+      "date_precision": "month",
+      "kind": "third_party_sector_proxy"
+    },
+    "Beverage (Soft)": {
+      "asset_beta": 0.58,
+      "equity_beta": 0.64,
+      "sales_to_capital": 1.54,
+      "date": "2026-01-01",
+      "date_precision": "month",
+      "kind": "third_party_sector_proxy"
+    },
+    "Broadcasting": {
+      "asset_beta": 0.32,
+      "equity_beta": 0.47,
+      "sales_to_capital": 1.28,
+      "date": "2026-01-01",
+      "date_precision": "month",
+      "kind": "third_party_sector_proxy"
+    },
+    "Brokerage & Investment Banking": {
+      "asset_beta": 0.68,
+      "equity_beta": 1.17,
+      "sales_to_capital": 0.27,
+      "date": "2026-01-01",
+      "date_precision": "month",
+      "kind": "third_party_sector_proxy"
+    },
+    "Building Materials": {
+      "asset_beta": 0.96,
+      "equity_beta": 1.11,
+      "sales_to_capital": 2.06,
+      "date": "2026-01-01",
+      "date_precision": "month",
+      "kind": "third_party_sector_proxy"
+    },
+    "Business & Consumer Services": {
+      "asset_beta": 0.81,
+      "equity_beta": 0.89,
+      "sales_to_capital": 2.8,
+      "date": "2026-01-01",
+      "date_precision": "month",
+      "kind": "third_party_sector_proxy"
+    },
+    "Cable TV": {
+      "asset_beta": 0.36,
+      "equity_beta": 0.74,
+      "sales_to_capital": 0.74,
+      "date": "2026-01-01",
+      "date_precision": "month",
+      "kind": "third_party_sector_proxy"
+    },
+    "Chemical (Basic)": {
+      "asset_beta": 0.64,
+      "equity_beta": 1.01,
+      "sales_to_capital": 1.49,
+      "date": "2026-01-01",
+      "date_precision": "month",
+      "kind": "third_party_sector_proxy"
+    },
+    "Chemical (Diversified)": {
+      "asset_beta": 0.41,
+      "equity_beta": 0.85,
+      "sales_to_capital": 1.27,
+      "date": "2026-01-01",
+      "date_precision": "month",
+      "kind": "third_party_sector_proxy"
+    },
+    "Chemical (Specialty)": {
+      "asset_beta": 0.82,
+      "equity_beta": 0.97,
+      "sales_to_capital": 1.11,
+      "date": "2026-01-01",
+      "date_precision": "month",
+      "kind": "third_party_sector_proxy"
+    },
+    "Coal & Related Energy": {
+      "asset_beta": 1.18,
+      "equity_beta": 1.07,
+      "sales_to_capital": 1.29,
+      "date": "2026-01-01",
+      "date_precision": "month",
+      "kind": "third_party_sector_proxy"
+    },
+    "Computer Services": {
+      "asset_beta": 0.96,
+      "equity_beta": 1.09,
+      "sales_to_capital": 5.19,
+      "date": "2026-01-01",
+      "date_precision": "month",
+      "kind": "third_party_sector_proxy"
+    },
+    "Computers/Peripherals": {
+      "asset_beta": 1.32,
+      "equity_beta": 1.35,
+      "sales_to_capital": 3.62,
+      "date": "2026-01-01",
+      "date_precision": "month",
+      "kind": "third_party_sector_proxy"
+    },
+    "Construction Supplies": {
+      "asset_beta": 1.05,
+      "equity_beta": 1.15,
+      "sales_to_capital": 1.45,
+      "date": "2026-01-01",
+      "date_precision": "month",
+      "kind": "third_party_sector_proxy"
+    },
+    "Diversified": {
+      "asset_beta": 0.84,
+      "equity_beta": 0.88,
+      "sales_to_capital": 0.68,
+      "date": "2026-01-01",
+      "date_precision": "month",
+      "kind": "third_party_sector_proxy"
+    },
+    "Drugs (Biotechnology)": {
+      "asset_beta": 1.08,
+      "equity_beta": 1.14,
+      "sales_to_capital": 0.82,
+      "date": "2026-01-01",
+      "date_precision": "month",
+      "kind": "third_party_sector_proxy"
+    },
+    "Drugs (Pharmaceutical)": {
+      "asset_beta": 0.92,
+      "equity_beta": 0.98,
+      "sales_to_capital": 1.11,
+      "date": "2026-01-01",
+      "date_precision": "month",
+      "kind": "third_party_sector_proxy"
+    },
+    "Education": {
+      "asset_beta": 0.72,
+      "equity_beta": 0.78,
+      "sales_to_capital": 1.63,
+      "date": "2026-01-01",
+      "date_precision": "month",
+      "kind": "third_party_sector_proxy"
+    },
+    "Electrical Equipment": {
+      "asset_beta": 1.19,
+      "equity_beta": 1.25,
+      "sales_to_capital": 2.03,
+      "date": "2026-01-01",
+      "date_precision": "month",
+      "kind": "third_party_sector_proxy"
+    },
+    "Electronics (Consumer & Office)": {
+      "asset_beta": 0.93,
+      "equity_beta": 0.87,
+      "sales_to_capital": 5.57,
+      "date": "2026-01-01",
+      "date_precision": "month",
+      "kind": "third_party_sector_proxy"
+    },
+    "Electronics (General)": {
+      "asset_beta": 0.94,
+      "equity_beta": 0.97,
+      "sales_to_capital": 2.38,
+      "date": "2026-01-01",
+      "date_precision": "month",
+      "kind": "third_party_sector_proxy"
+    },
+    "Engineering/Construction": {
+      "asset_beta": 1.14,
+      "equity_beta": 1.21,
+      "sales_to_capital": 4.36,
+      "date": "2026-01-01",
+      "date_precision": "month",
+      "kind": "third_party_sector_proxy"
+    },
+    "Entertainment": {
+      "asset_beta": 0.76,
+      "equity_beta": 0.83,
+      "sales_to_capital": 1.39,
+      "date": "2026-01-01",
+      "date_precision": "month",
+      "kind": "third_party_sector_proxy"
+    },
+    "Environmental & Waste Services": {
+      "asset_beta": 0.82,
+      "equity_beta": 0.95,
+      "sales_to_capital": 2.3,
+      "date": "2026-01-01",
+      "date_precision": "month",
+      "kind": "third_party_sector_proxy"
+    },
+    "Farming/Agriculture": {
+      "asset_beta": 0.85,
+      "equity_beta": 1.13,
+      "sales_to_capital": 1.48,
+      "date": "2026-01-01",
+      "date_precision": "month",
+      "kind": "third_party_sector_proxy"
+    },
+    "Financial Svcs. (Non-bank & Insur ance)": {
+      "asset_beta": 0.33,
+      "equity_beta": 0.97,
+      "sales_to_capital": null,
+      "date": "2026-01-01",
+      "date_precision": "month",
+      "kind": "third_party_sector_proxy"
+    },
+    "Food Processing": {
+      "asset_beta": 0.47,
+      "equity_beta": 0.61,
+      "sales_to_capital": 1.71,
+      "date": "2026-01-01",
+      "date_precision": "month",
+      "kind": "third_party_sector_proxy"
+    },
+    "Food Wholesalers": {
+      "asset_beta": 0.65,
+      "equity_beta": 0.87,
+      "sales_to_capital": 7.71,
+      "date": "2026-01-01",
+      "date_precision": "month",
+      "kind": "third_party_sector_proxy"
+    },
+    "Furn/Home Furnishings": {
+      "asset_beta": 0.65,
+      "equity_beta": 0.82,
+      "sales_to_capital": 1.96,
+      "date": "2026-01-01",
+      "date_precision": "month",
+      "kind": "third_party_sector_proxy"
+    },
+    "Green & Renewable Energy": {
+      "asset_beta": 0.47,
+      "equity_beta": 0.86,
+      "sales_to_capital": 0.2,
+      "date": "2026-01-01",
+      "date_precision": "month",
+      "kind": "third_party_sector_proxy"
+    },
+    "Healthcare Products": {
+      "asset_beta": 0.86,
+      "equity_beta": 0.91,
+      "sales_to_capital": 1.48,
+      "date": "2026-01-01",
+      "date_precision": "month",
+      "kind": "third_party_sector_proxy"
+    },
+    "Healthcare Support Services": {
+      "asset_beta": 0.74,
+      "equity_beta": 0.87,
+      "sales_to_capital": 11.75,
+      "date": "2026-01-01",
+      "date_precision": "month",
+      "kind": "third_party_sector_proxy"
+    },
+    "Heathcare Information and Techno logy": {
+      "asset_beta": 1.02,
+      "equity_beta": 1.11,
+      "sales_to_capital": null,
+      "date": "2026-01-01",
+      "date_precision": "month",
+      "kind": "third_party_sector_proxy"
+    },
+    "Homebuilding": {
+      "asset_beta": 0.85,
+      "equity_beta": 0.91,
+      "sales_to_capital": 1.42,
+      "date": "2026-01-01",
+      "date_precision": "month",
+      "kind": "third_party_sector_proxy"
+    },
+    "Hospitals/Healthcare Facilities": {
+      "asset_beta": 0.56,
+      "equity_beta": 0.8,
+      "sales_to_capital": 1.95,
+      "date": "2026-01-01",
+      "date_precision": "month",
+      "kind": "third_party_sector_proxy"
+    },
+    "Hotel/Gaming": {
+      "asset_beta": 0.88,
+      "equity_beta": 1.08,
+      "sales_to_capital": 1.04,
+      "date": "2026-01-01",
+      "date_precision": "month",
+      "kind": "third_party_sector_proxy"
+    },
+    "Household Products": {
+      "asset_beta": 0.74,
+      "equity_beta": 0.82,
+      "sales_to_capital": 2.21,
+      "date": "2026-01-01",
+      "date_precision": "month",
+      "kind": "third_party_sector_proxy"
+    },
+    "Information Services": {
+      "asset_beta": 0.76,
+      "equity_beta": 0.92,
+      "sales_to_capital": 2.51,
+      "date": "2026-01-01",
+      "date_precision": "month",
+      "kind": "third_party_sector_proxy"
+    },
+    "Insurance (General)": {
+      "asset_beta": 0.58,
+      "equity_beta": 0.67,
+      "sales_to_capital": 2.41,
+      "date": "2026-01-01",
+      "date_precision": "month",
+      "kind": "third_party_sector_proxy"
+    },
+    "Insurance (Life)": {
+      "asset_beta": 0.53,
+      "equity_beta": 0.64,
+      "sales_to_capital": 1.19,
+      "date": "2026-01-01",
+      "date_precision": "month",
+      "kind": "third_party_sector_proxy"
+    },
+    "Insurance (Prop/Cas.)": {
+      "asset_beta": 0.46,
+      "equity_beta": 0.48,
+      "sales_to_capital": 1.48,
+      "date": "2026-01-01",
+      "date_precision": "month",
+      "kind": "third_party_sector_proxy"
+    },
+    "Investments & Asset Management": {
+      "asset_beta": 0.59,
+      "equity_beta": 0.66,
+      "sales_to_capital": 0.59,
+      "date": "2026-01-01",
+      "date_precision": "month",
+      "kind": "third_party_sector_proxy"
+    },
+    "Machinery": {
+      "asset_beta": 0.89,
+      "equity_beta": 0.96,
+      "sales_to_capital": 1.95,
+      "date": "2026-01-01",
+      "date_precision": "month",
+      "kind": "third_party_sector_proxy"
+    },
+    "Metals & Mining": {
+      "asset_beta": 1.01,
+      "equity_beta": 1.04,
+      "sales_to_capital": 1.18,
+      "date": "2026-01-01",
+      "date_precision": "month",
+      "kind": "third_party_sector_proxy"
+    },
+    "Office Equipment & Services": {
+      "asset_beta": 1.04,
+      "equity_beta": 1.33,
+      "sales_to_capital": 2.21,
+      "date": "2026-01-01",
+      "date_precision": "month",
+      "kind": "third_party_sector_proxy"
+    },
+    "Oil/Gas (Integrated)": {
+      "asset_beta": 0.28,
+      "equity_beta": 0.3,
+      "sales_to_capital": 1.02,
+      "date": "2026-01-01",
+      "date_precision": "month",
+      "kind": "third_party_sector_proxy"
+    },
+    "Oil/Gas (Production and Exploratio n)": {
+      "asset_beta": 0.58,
+      "equity_beta": 0.72,
+      "sales_to_capital": null,
+      "date": "2026-01-01",
+      "date_precision": "month",
+      "kind": "third_party_sector_proxy"
+    },
+    "Oil/Gas Distribution": {
+      "asset_beta": 0.47,
+      "equity_beta": 0.67,
+      "sales_to_capital": 0.52,
+      "date": "2026-01-01",
+      "date_precision": "month",
+      "kind": "third_party_sector_proxy"
+    },
+    "Oilfield Svcs/Equip.": {
+      "asset_beta": 0.79,
+      "equity_beta": 0.95,
+      "sales_to_capital": 2.79,
+      "date": "2026-01-01",
+      "date_precision": "month",
+      "kind": "third_party_sector_proxy"
+    },
+    "Packaging & Container": {
+      "asset_beta": 0.75,
+      "equity_beta": 1.02,
+      "sales_to_capital": 1.84,
+      "date": "2026-01-01",
+      "date_precision": "month",
+      "kind": "third_party_sector_proxy"
+    },
+    "Paper/Forest Products": {
+      "asset_beta": 0.77,
+      "equity_beta": 0.96,
+      "sales_to_capital": 1.73,
+      "date": "2026-01-01",
+      "date_precision": "month",
+      "kind": "third_party_sector_proxy"
+    },
+    "Power": {
+      "asset_beta": 0.31,
+      "equity_beta": 0.48,
+      "sales_to_capital": 0.37,
+      "date": "2026-01-01",
+      "date_precision": "month",
+      "kind": "third_party_sector_proxy"
+    },
+    "Precious Metals": {
+      "asset_beta": 0.83,
+      "equity_beta": 0.84,
+      "sales_to_capital": 0.68,
+      "date": "2026-01-01",
+      "date_precision": "month",
+      "kind": "third_party_sector_proxy"
+    },
+    "Publishing & Newspapers": {
+      "asset_beta": 0.51,
+      "equity_beta": 0.56,
+      "sales_to_capital": 2.16,
+      "date": "2026-01-01",
+      "date_precision": "month",
+      "kind": "third_party_sector_proxy"
+    },
+    "R.E.I.T.": {
+      "asset_beta": 0.4,
+      "equity_beta": 0.64,
+      "sales_to_capital": 0.15,
+      "date": "2026-01-01",
+      "date_precision": "month",
+      "kind": "third_party_sector_proxy"
+    },
+    "Real Estate (Development)": {
+      "asset_beta": 0.56,
+      "equity_beta": 0.84,
+      "sales_to_capital": 0.35,
+      "date": "2026-01-01",
+      "date_precision": "month",
+      "kind": "third_party_sector_proxy"
+    },
+    "Real Estate (General/Diversified)": {
+      "asset_beta": 0.63,
+      "equity_beta": 0.81,
+      "sales_to_capital": 0.25,
+      "date": "2026-01-01",
+      "date_precision": "month",
+      "kind": "third_party_sector_proxy"
+    },
+    "Real Estate (Operations & Service s)": {
+      "asset_beta": 0.86,
+      "equity_beta": 0.97,
+      "sales_to_capital": null,
+      "date": "2026-01-01",
+      "date_precision": "month",
+      "kind": "third_party_sector_proxy"
+    },
+    "Recreation": {
+      "asset_beta": 0.74,
+      "equity_beta": 1.02,
+      "sales_to_capital": 1.24,
+      "date": "2026-01-01",
+      "date_precision": "month",
+      "kind": "third_party_sector_proxy"
+    },
+    "Reinsurance": {
+      "asset_beta": 0.58,
+      "equity_beta": 0.58,
+      "sales_to_capital": 2.01,
+      "date": "2026-01-01",
+      "date_precision": "month",
+      "kind": "third_party_sector_proxy"
+    },
+    "Restaurant/Dining": {
+      "asset_beta": 0.78,
+      "equity_beta": 0.92,
+      "sales_to_capital": 1.51,
+      "date": "2026-01-01",
+      "date_precision": "month",
+      "kind": "third_party_sector_proxy"
+    },
+    "Retail (Automotive)": {
+      "asset_beta": 0.71,
+      "equity_beta": 0.94,
+      "sales_to_capital": 2.34,
+      "date": "2026-01-01",
+      "date_precision": "month",
+      "kind": "third_party_sector_proxy"
+    },
+    "Retail (Building Supply)": {
+      "asset_beta": 1.32,
+      "equity_beta": 1.54,
+      "sales_to_capital": 3.41,
+      "date": "2026-01-01",
+      "date_precision": "month",
+      "kind": "third_party_sector_proxy"
+    },
+    "Retail (Distributors)": {
+      "asset_beta": 0.8,
+      "equity_beta": 0.95,
+      "sales_to_capital": 1.83,
+      "date": "2026-01-01",
+      "date_precision": "month",
+      "kind": "third_party_sector_proxy"
+    },
+    "Retail (General)": {
+      "asset_beta": 0.78,
+      "equity_beta": 0.81,
+      "sales_to_capital": 3.51,
+      "date": "2026-01-01",
+      "date_precision": "month",
+      "kind": "third_party_sector_proxy"
+    },
+    "Retail (Grocery and Food)": {
+      "asset_beta": 0.85,
+      "equity_beta": 1.12,
+      "sales_to_capital": 4.65,
+      "date": "2026-01-01",
+      "date_precision": "month",
+      "kind": "third_party_sector_proxy"
+    },
+    "Retail (REITs)": {
+      "asset_beta": 0.44,
+      "equity_beta": 0.62,
+      "sales_to_capital": 0.14,
+      "date": "2026-01-01",
+      "date_precision": "month",
+      "kind": "third_party_sector_proxy"
+    },
+    "Retail (Special Lines)": {
+      "asset_beta": 1.0,
+      "equity_beta": 1.09,
+      "sales_to_capital": 2.99,
+      "date": "2026-01-01",
+      "date_precision": "month",
+      "kind": "third_party_sector_proxy"
+    },
+    "Rubber& Tires": {
+      "asset_beta": 0.15,
+      "equity_beta": 0.53,
+      "sales_to_capital": 1.39,
+      "date": "2026-01-01",
+      "date_precision": "month",
+      "kind": "third_party_sector_proxy"
+    },
+    "Semiconductor": {
+      "asset_beta": 1.5,
+      "equity_beta": 1.52,
+      "sales_to_capital": 1.21,
+      "date": "2026-01-01",
+      "date_precision": "month",
+      "kind": "third_party_sector_proxy"
+    },
+    "Semiconductor Equip": {
+      "asset_beta": 1.39,
+      "equity_beta": 1.4,
+      "sales_to_capital": 1.85,
+      "date": "2026-01-01",
+      "date_precision": "month",
+      "kind": "third_party_sector_proxy"
+    },
+    "Shipbuilding & Marine": {
+      "asset_beta": 0.66,
+      "equity_beta": 0.75,
+      "sales_to_capital": 0.94,
+      "date": "2026-01-01",
+      "date_precision": "month",
+      "kind": "third_party_sector_proxy"
+    },
+    "Shoe": {
+      "asset_beta": 1.0,
+      "equity_beta": 1.02,
+      "sales_to_capital": 2.62,
+      "date": "2026-01-01",
+      "date_precision": "month",
+      "kind": "third_party_sector_proxy"
+    },
+    "Software (Entertainment)": {
+      "asset_beta": 1.02,
+      "equity_beta": 1.03,
+      "sales_to_capital": 1.34,
+      "date": "2026-01-01",
+      "date_precision": "month",
+      "kind": "third_party_sector_proxy"
+    },
+    "Software (Internet)": {
+      "asset_beta": 1.59,
+      "equity_beta": 1.69,
+      "sales_to_capital": 1.35,
+      "date": "2026-01-01",
+      "date_precision": "month",
+      "kind": "third_party_sector_proxy"
+    },
+    "Software (System & Application)": {
+      "asset_beta": 1.25,
+      "equity_beta": 1.28,
+      "sales_to_capital": 1.54,
+      "date": "2026-01-01",
+      "date_precision": "month",
+      "kind": "third_party_sector_proxy"
+    },
+    "Steel": {
+      "asset_beta": 0.94,
+      "equity_beta": 1.06,
+      "sales_to_capital": 1.8,
+      "date": "2026-01-01",
+      "date_precision": "month",
+      "kind": "third_party_sector_proxy"
+    },
+    "Telecom (Wireless)": {
+      "asset_beta": 0.39,
+      "equity_beta": 0.54,
+      "sales_to_capital": 0.55,
+      "date": "2026-01-01",
+      "date_precision": "month",
+      "kind": "third_party_sector_proxy"
+    },
+    "Telecom. Equipment": {
+      "asset_beta": 0.89,
+      "equity_beta": 0.92,
+      "sales_to_capital": 2.57,
+      "date": "2026-01-01",
+      "date_precision": "month",
+      "kind": "third_party_sector_proxy"
+    },
+    "Telecom. Services": {
+      "asset_beta": 0.38,
+      "equity_beta": 0.63,
+      "sales_to_capital": 0.6,
+      "date": "2026-01-01",
+      "date_precision": "month",
+      "kind": "third_party_sector_proxy"
+    },
+    "Tobacco": {
+      "asset_beta": 0.69,
+      "equity_beta": 0.79,
+      "sales_to_capital": 1.82,
+      "date": "2026-01-01",
+      "date_precision": "month",
+      "kind": "third_party_sector_proxy"
+    },
+    "Transportation": {
+      "asset_beta": 0.71,
+      "equity_beta": 0.86,
+      "sales_to_capital": 1.98,
+      "date": "2026-01-01",
+      "date_precision": "month",
+      "kind": "third_party_sector_proxy"
+    },
+    "Transportation (Railroads)": {
+      "asset_beta": 0.81,
+      "equity_beta": 0.98,
+      "sales_to_capital": 0.46,
+      "date": "2026-01-01",
+      "date_precision": "month",
+      "kind": "third_party_sector_proxy"
+    },
+    "Trucking": {
+      "asset_beta": 0.87,
+      "equity_beta": 1.01,
+      "sales_to_capital": 1.47,
+      "date": "2026-01-01",
+      "date_precision": "month",
+      "kind": "third_party_sector_proxy"
+    },
+    "Utility (General)": {
+      "asset_beta": 0.15,
+      "equity_beta": 0.24,
+      "sales_to_capital": 0.3,
+      "date": "2026-01-01",
+      "date_precision": "month",
+      "kind": "third_party_sector_proxy"
+    },
+    "Utility (Water)": {
+      "asset_beta": 0.28,
+      "equity_beta": 0.41,
+      "sales_to_capital": 0.24,
+      "date": "2026-01-01",
+      "date_precision": "month",
+      "kind": "third_party_sector_proxy"
+    },
+    "Total Market": {
+      "asset_beta": 0.76,
+      "equity_beta": 0.91,
+      "sales_to_capital": 0.82,
+      "date": "2026-01-01",
+      "date_precision": "month",
+      "kind": "third_party_sector_proxy"
+    },
+    "Total Market (without financial s)": {
+      "asset_beta": 0.9,
+      "equity_beta": 0.99,
+      "sales_to_capital": null,
+      "date": "2026-01-01",
+      "date_precision": "month",
+      "kind": "third_party_sector_proxy"
+    }
+  },
+  "sources": {
+    "rates": {
+      "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&field_tdr_date_value=2026",
+      "sha256": "09eaf2a1967af2e3da92c074d62bcde83391c0fc3de5e15ee93701c25dfb1ace",
+      "captured_at": "2026-11-23T15:32:11.868275+00:00",
+      "checked_at": 1795447931.8682935,
+      "etag": null,
+      "last_modified": null,
+      "transport": "fresh cache"
+    },
+    "betas": {
+      "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/Betas.html",
+      "sha256": "10993bab71504e2449ccdd9e3d67fa4da983bed380b2f4486e5200a7b258616b",
+      "captured_at": "2026-11-23T15:32:13.944251+00:00",
+      "checked_at": 1795447933.9442701,
+      "etag": null,
+      "last_modified": null,
+      "transport": "fresh cache"
+    },
+    "capital": {
+      "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/cfbasics.html",
+      "sha256": "5f48d13f67413b6f41463d8a9cc02ad66bcf2ffc29a5ee4d7c2fe8133d1f39f9",
+      "captured_at": "2026-11-23T15:32:15.026200+00:00",
+      "checked_at": 1795447935.026218,
+      "etag": null,
+      "last_modified": null,
+      "transport": "fresh cache"
+    },
+    "erp": {
+      "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/home.htm",
+      "sha256": "c1cb61e0eebdd16b97a64a199777d5001ff854e793c2e2c373ac9de4fc290d17",
+      "captured_at": "2026-11-23T15:32:15.493615+00:00",
+      "checked_at": 1795447935.4936345,
+      "etag": null,
+      "last_modified": null,
+      "transport": "fresh cache"
+    }
+  },
+  "debt_spread_policy": {
+    "value": 0.01,
+    "kind": "analytical_stress_assumption",
+    "definition": "100bp sobre Treasury como hipótesis de sensibilidad; no cotización crediticia del emisor"
+  },
+  "limitations": [
+    "Beta y ventas/capital sectoriales, no regresión ni retorno incremental verificado del emisor.",
+    "Perfil USD; no se reutiliza para EUR/TWD sin fuentes y FX compatibles.",
+    "No valida deuda, financiación ni ajustes patrimoniales."
+  ],
+  "currency_profiles": {
+    "EUR": {
+      "version": "multi-industry-capital-v1",
+      "as_of": "2026-11-23",
+      "currency": "EUR",
+      "risk_free": {
+        "value": 0.0341788979558672,
+        "date": "2026-11-20",
+        "kind": "ECB_AAA_10Y_spot_effective_annual",
+        "continuous_percent_observed": 3.3607776552,
+        "source": "eur_rates",
+        "method": "ECB continuous nominal spot converted with exp(rate/100)-1; AAA area proxy, not issuer credit"
+      },
+      "erp": {
+        "value": 0.0441,
+        "date": "2026-11-01",
+        "kind": "NYU_adjusted_payout_implied_estimate"
+      },
+      "industries": {
+        "Advertising": {
+          "asset_beta": 1.01,
+          "equity_beta": 1.21,
+          "sales_to_capital": 3.85,
+          "date": "2026-01-01",
+          "date_precision": "month",
+          "kind": "third_party_sector_proxy"
+        },
+        "Aerospace/Defense": {
+          "asset_beta": 0.87,
+          "equity_beta": 0.95,
+          "sales_to_capital": 2.74,
+          "date": "2026-01-01",
+          "date_precision": "month",
+          "kind": "third_party_sector_proxy"
+        },
+        "Air Transport": {
+          "asset_beta": 0.76,
+          "equity_beta": 1.19,
+          "sales_to_capital": 1.8,
+          "date": "2026-01-01",
+          "date_precision": "month",
+          "kind": "third_party_sector_proxy"
+        },
+        "Apparel": {
+          "asset_beta": 0.79,
+          "equity_beta": 0.94,
+          "sales_to_capital": 1.77,
+          "date": "2026-01-01",
+          "date_precision": "month",
+          "kind": "third_party_sector_proxy"
+        },
+        "Auto & Truck": {
+          "asset_beta": 1.31,
+          "equity_beta": 1.46,
+          "sales_to_capital": 1.08,
+          "date": "2026-01-01",
+          "date_precision": "month",
+          "kind": "third_party_sector_proxy"
+        },
+        "Auto Parts": {
+          "asset_beta": 1.13,
+          "equity_beta": 1.34,
+          "sales_to_capital": 2.39,
+          "date": "2026-01-01",
+          "date_precision": "month",
+          "kind": "third_party_sector_proxy"
+        },
+        "Bank (Money Center)": {
+          "asset_beta": 0.44,
+          "equity_beta": 0.76,
+          "sales_to_capital": 0.19,
+          "date": "2026-01-01",
+          "date_precision": "month",
+          "kind": "third_party_sector_proxy"
+        },
+        "Banks (Regional)": {
+          "asset_beta": 0.37,
+          "equity_beta": 0.4,
+          "sales_to_capital": 0.33,
+          "date": "2026-01-01",
+          "date_precision": "month",
+          "kind": "third_party_sector_proxy"
+        },
+        "Beverage (Alcoholic)": {
+          "asset_beta": 0.63,
+          "equity_beta": 0.81,
+          "sales_to_capital": 0.79,
+          "date": "2026-01-01",
+          "date_precision": "month",
+          "kind": "third_party_sector_proxy"
+        },
+        "Beverage (Soft)": {
+          "asset_beta": 0.58,
+          "equity_beta": 0.64,
+          "sales_to_capital": 1.54,
+          "date": "2026-01-01",
+          "date_precision": "month",
+          "kind": "third_party_sector_proxy"
+        },
+        "Broadcasting": {
+          "asset_beta": 0.32,
+          "equity_beta": 0.47,
+          "sales_to_capital": 1.28,
+          "date": "2026-01-01",
+          "date_precision": "month",
+          "kind": "third_party_sector_proxy"
+        },
+        "Brokerage & Investment Banking": {
+          "asset_beta": 0.68,
+          "equity_beta": 1.17,
+          "sales_to_capital": 0.27,
+          "date": "2026-01-01",
+          "date_precision": "month",
+          "kind": "third_party_sector_proxy"
+        },
+        "Building Materials": {
+          "asset_beta": 0.96,
+          "equity_beta": 1.11,
+          "sales_to_capital": 2.06,
+          "date": "2026-01-01",
+          "date_precision": "month",
+          "kind": "third_party_sector_proxy"
+        },
+        "Business & Consumer Services": {
+          "asset_beta": 0.81,
+          "equity_beta": 0.89,
+          "sales_to_capital": 2.8,
+          "date": "2026-01-01",
+          "date_precision": "month",
+          "kind": "third_party_sector_proxy"
+        },
+        "Cable TV": {
+          "asset_beta": 0.36,
+          "equity_beta": 0.74,
+          "sales_to_capital": 0.74,
+          "date": "2026-01-01",
+          "date_precision": "month",
+          "kind": "third_party_sector_proxy"
+        },
+        "Chemical (Basic)": {
+          "asset_beta": 0.64,
+          "equity_beta": 1.01,
+          "sales_to_capital": 1.49,
+          "date": "2026-01-01",
+          "date_precision": "month",
+          "kind": "third_party_sector_proxy"
+        },
+        "Chemical (Diversified)": {
+          "asset_beta": 0.41,
+          "equity_beta": 0.85,
+          "sales_to_capital": 1.27,
+          "date": "2026-01-01",
+          "date_precision": "month",
+          "kind": "third_party_sector_proxy"
+        },
+        "Chemical (Specialty)": {
+          "asset_beta": 0.82,
+          "equity_beta": 0.97,
+          "sales_to_capital": 1.11,
+          "date": "2026-01-01",
+          "date_precision": "month",
+          "kind": "third_party_sector_proxy"
+        },
+        "Coal & Related Energy": {
+          "asset_beta": 1.18,
+          "equity_beta": 1.07,
+          "sales_to_capital": 1.29,
+          "date": "2026-01-01",
+          "date_precision": "month",
+          "kind": "third_party_sector_proxy"
+        },
+        "Computer Services": {
+          "asset_beta": 0.96,
+          "equity_beta": 1.09,
+          "sales_to_capital": 5.19,
+          "date": "2026-01-01",
+          "date_precision": "month",
+          "kind": "third_party_sector_proxy"
+        },
+        "Computers/Peripherals": {
+          "asset_beta": 1.32,
+          "equity_beta": 1.35,
+          "sales_to_capital": 3.62,
+          "date": "2026-01-01",
+          "date_precision": "month",
+          "kind": "third_party_sector_proxy"
+        },
+        "Construction Supplies": {
+          "asset_beta": 1.05,
+          "equity_beta": 1.15,
+          "sales_to_capital": 1.45,
+          "date": "2026-01-01",
+          "date_precision": "month",
+          "kind": "third_party_sector_proxy"
+        },
+        "Diversified": {
+          "asset_beta": 0.84,
+          "equity_beta": 0.88,
+          "sales_to_capital": 0.68,
+          "date": "2026-01-01",
+          "date_precision": "month",
+          "kind": "third_party_sector_proxy"
+        },
+        "Drugs (Biotechnology)": {
+          "asset_beta": 1.08,
+          "equity_beta": 1.14,
+          "sales_to_capital": 0.82,
+          "date": "2026-01-01",
+          "date_precision": "month",
+          "kind": "third_party_sector_proxy"
+        },
+        "Drugs (Pharmaceutical)": {
+          "asset_beta": 0.92,
+          "equity_beta": 0.98,
+          "sales_to_capital": 1.11,
+          "date": "2026-01-01",
+          "date_precision": "month",
+          "kind": "third_party_sector_proxy"
+        },
+        "Education": {
+          "asset_beta": 0.72,
+          "equity_beta": 0.78,
+          "sales_to_capital": 1.63,
+          "date": "2026-01-01",
+          "date_precision": "month",
+          "kind": "third_party_sector_proxy"
+        },
+        "Electrical Equipment": {
+          "asset_beta": 1.19,
+          "equity_beta": 1.25,
+          "sales_to_capital": 2.03,
+          "date": "2026-01-01",
+          "date_precision": "month",
+          "kind": "third_party_sector_proxy"
+        },
+        "Electronics (Consumer & Office)": {
+          "asset_beta": 0.93,
+          "equity_beta": 0.87,
+          "sales_to_capital": 5.57,
+          "date": "2026-01-01",
+          "date_precision": "month",
+          "kind": "third_party_sector_proxy"
+        },
+        "Electronics (General)": {
+          "asset_beta": 0.94,
+          "equity_beta": 0.97,
+          "sales_to_capital": 2.38,
+          "date": "2026-01-01",
+          "date_precision": "month",
+          "kind": "third_party_sector_proxy"
+        },
+        "Engineering/Construction": {
+          "asset_beta": 1.14,
+          "equity_beta": 1.21,
+          "sales_to_capital": 4.36,
+          "date": "2026-01-01",
+          "date_precision": "month",
+          "kind": "third_party_sector_proxy"
+        },
+        "Entertainment": {
+          "asset_beta": 0.76,
+          "equity_beta": 0.83,
+          "sales_to_capital": 1.39,
+          "date": "2026-01-01",
+          "date_precision": "month",
+          "kind": "third_party_sector_proxy"
+        },
+        "Environmental & Waste Services": {
+          "asset_beta": 0.82,
+          "equity_beta": 0.95,
+          "sales_to_capital": 2.3,
+          "date": "2026-01-01",
+          "date_precision": "month",
+          "kind": "third_party_sector_proxy"
+        },
+        "Farming/Agriculture": {
+          "asset_beta": 0.85,
+          "equity_beta": 1.13,
+          "sales_to_capital": 1.48,
+          "date": "2026-01-01",
+          "date_precision": "month",
+          "kind": "third_party_sector_proxy"
+        },
+        "Financial Svcs. (Non-bank & Insur ance)": {
+          "asset_beta": 0.33,
+          "equity_beta": 0.97,
+          "sales_to_capital": null,
+          "date": "2026-01-01",
+          "date_precision": "month",
+          "kind": "third_party_sector_proxy"
+        },
+        "Food Processing": {
+          "asset_beta": 0.47,
+          "equity_beta": 0.61,
+          "sales_to_capital": 1.71,
+          "date": "2026-01-01",
+          "date_precision": "month",
+          "kind": "third_party_sector_proxy"
+        },
+        "Food Wholesalers": {
+          "asset_beta": 0.65,
+          "equity_beta": 0.87,
+          "sales_to_capital": 7.71,
+          "date": "2026-01-01",
+          "date_precision": "month",
+          "kind": "third_party_sector_proxy"
+        },
+        "Furn/Home Furnishings": {
+          "asset_beta": 0.65,
+          "equity_beta": 0.82,
+          "sales_to_capital": 1.96,
+          "date": "2026-01-01",
+          "date_precision": "month",
+          "kind": "third_party_sector_proxy"
+        },
+        "Green & Renewable Energy": {
+          "asset_beta": 0.47,
+          "equity_beta": 0.86,
+          "sales_to_capital": 0.2,
+          "date": "2026-01-01",
+          "date_precision": "month",
+          "kind": "third_party_sector_proxy"
+        },
+        "Healthcare Products": {
+          "asset_beta": 0.86,
+          "equity_beta": 0.91,
+          "sales_to_capital": 1.48,
+          "date": "2026-01-01",
+          "date_precision": "month",
+          "kind": "third_party_sector_proxy"
+        },
+        "Healthcare Support Services": {
+          "asset_beta": 0.74,
+          "equity_beta": 0.87,
+          "sales_to_capital": 11.75,
+          "date": "2026-01-01",
+          "date_precision": "month",
+          "kind": "third_party_sector_proxy"
+        },
+        "Heathcare Information and Techno logy": {
+          "asset_beta": 1.02,
+          "equity_beta": 1.11,
+          "sales_to_capital": null,
+          "date": "2026-01-01",
+          "date_precision": "month",
+          "kind": "third_party_sector_proxy"
+        },
+        "Homebuilding": {
+          "asset_beta": 0.85,
+          "equity_beta": 0.91,
+          "sales_to_capital": 1.42,
+          "date": "2026-01-01",
+          "date_precision": "month",
+          "kind": "third_party_sector_proxy"
+        },
+        "Hospitals/Healthcare Facilities": {
+          "asset_beta": 0.56,
+          "equity_beta": 0.8,
+          "sales_to_capital": 1.95,
+          "date": "2026-01-01",
+          "date_precision": "month",
+          "kind": "third_party_sector_proxy"
+        },
+        "Hotel/Gaming": {
+          "asset_beta": 0.88,
+          "equity_beta": 1.08,
+          "sales_to_capital": 1.04,
+          "date": "2026-01-01",
+          "date_precision": "month",
+          "kind": "third_party_sector_proxy"
+        },
+        "Household Products": {
+          "asset_beta": 0.74,
+          "equity_beta": 0.82,
+          "sales_to_capital": 2.21,
+          "date": "2026-01-01",
+          "date_precision": "month",
+          "kind": "third_party_sector_proxy"
+        },
+        "Information Services": {
+          "asset_beta": 0.76,
+          "equity_beta": 0.92,
+          "sales_to_capital": 2.51,
+          "date": "2026-01-01",
+          "date_precision": "month",
+          "kind": "third_party_sector_proxy"
+        },
+        "Insurance (General)": {
+          "asset_beta": 0.58,
+          "equity_beta": 0.67,
+          "sales_to_capital": 2.41,
+          "date": "2026-01-01",
+          "date_precision": "month",
+          "kind": "third_party_sector_proxy"
+        },
+        "Insurance (Life)": {
+          "asset_beta": 0.53,
+          "equity_beta": 0.64,
+          "sales_to_capital": 1.19,
+          "date": "2026-01-01",
+          "date_precision": "month",
+          "kind": "third_party_sector_proxy"
+        },
+        "Insurance (Prop/Cas.)": {
+          "asset_beta": 0.46,
+          "equity_beta": 0.48,
+          "sales_to_capital": 1.48,
+          "date": "2026-01-01",
+          "date_precision": "month",
+          "kind": "third_party_sector_proxy"
+        },
+        "Investments & Asset Management": {
+          "asset_beta": 0.59,
+          "equity_beta": 0.66,
+          "sales_to_capital": 0.59,
+          "date": "2026-01-01",
+          "date_precision": "month",
+          "kind": "third_party_sector_proxy"
+        },
+        "Machinery": {
+          "asset_beta": 0.89,
+          "equity_beta": 0.96,
+          "sales_to_capital": 1.95,
+          "date": "2026-01-01",
+          "date_precision": "month",
+          "kind": "third_party_sector_proxy"
+        },
+        "Metals & Mining": {
+          "asset_beta": 1.01,
+          "equity_beta": 1.04,
+          "sales_to_capital": 1.18,
+          "date": "2026-01-01",
+          "date_precision": "month",
+          "kind": "third_party_sector_proxy"
+        },
+        "Office Equipment & Services": {
+          "asset_beta": 1.04,
+          "equity_beta": 1.33,
+          "sales_to_capital": 2.21,
+          "date": "2026-01-01",
+          "date_precision": "month",
+          "kind": "third_party_sector_proxy"
+        },
+        "Oil/Gas (Integrated)": {
+          "asset_beta": 0.28,
+          "equity_beta": 0.3,
+          "sales_to_capital": 1.02,
+          "date": "2026-01-01",
+          "date_precision": "month",
+          "kind": "third_party_sector_proxy"
+        },
+        "Oil/Gas (Production and Exploratio n)": {
+          "asset_beta": 0.58,
+          "equity_beta": 0.72,
+          "sales_to_capital": null,
+          "date": "2026-01-01",
+          "date_precision": "month",
+          "kind": "third_party_sector_proxy"
+        },
+        "Oil/Gas Distribution": {
+          "asset_beta": 0.47,
+          "equity_beta": 0.67,
+          "sales_to_capital": 0.52,
+          "date": "2026-01-01",
+          "date_precision": "month",
+          "kind": "third_party_sector_proxy"
+        },
+        "Oilfield Svcs/Equip.": {
+          "asset_beta": 0.79,
+          "equity_beta": 0.95,
+          "sales_to_capital": 2.79,
+          "date": "2026-01-01",
+          "date_precision": "month",
+          "kind": "third_party_sector_proxy"
+        },
+        "Packaging & Container": {
+          "asset_beta": 0.75,
+          "equity_beta": 1.02,
+          "sales_to_capital": 1.84,
+          "date": "2026-01-01",
+          "date_precision": "month",
+          "kind": "third_party_sector_proxy"
+        },
+        "Paper/Forest Products": {
+          "asset_beta": 0.77,
+          "equity_beta": 0.96,
+          "sales_to_capital": 1.73,
+          "date": "2026-01-01",
+          "date_precision": "month",
+          "kind": "third_party_sector_proxy"
+        },
+        "Power": {
+          "asset_beta": 0.31,
+          "equity_beta": 0.48,
+          "sales_to_capital": 0.37,
+          "date": "2026-01-01",
+          "date_precision": "month",
+          "kind": "third_party_sector_proxy"
+        },
+        "Precious Metals": {
+          "asset_beta": 0.83,
+          "equity_beta": 0.84,
+          "sales_to_capital": 0.68,
+          "date": "2026-01-01",
+          "date_precision": "month",
+          "kind": "third_party_sector_proxy"
+        },
+        "Publishing & Newspapers": {
+          "asset_beta": 0.51,
+          "equity_beta": 0.56,
+          "sales_to_capital": 2.16,
+          "date": "2026-01-01",
+          "date_precision": "month",
+          "kind": "third_party_sector_proxy"
+        },
+        "R.E.I.T.": {
+          "asset_beta": 0.4,
+          "equity_beta": 0.64,
+          "sales_to_capital": 0.15,
+          "date": "2026-01-01",
+          "date_precision": "month",
+          "kind": "third_party_sector_proxy"
+        },
+        "Real Estate (Development)": {
+          "asset_beta": 0.56,
+          "equity_beta": 0.84,
+          "sales_to_capital": 0.35,
+          "date": "2026-01-01",
+          "date_precision": "month",
+          "kind": "third_party_sector_proxy"
+        },
+        "Real Estate (General/Diversified)": {
+          "asset_beta": 0.63,
+          "equity_beta": 0.81,
+          "sales_to_capital": 0.25,
+          "date": "2026-01-01",
+          "date_precision": "month",
+          "kind": "third_party_sector_proxy"
+        },
+        "Real Estate (Operations & Service s)": {
+          "asset_beta": 0.86,
+          "equity_beta": 0.97,
+          "sales_to_capital": null,
+          "date": "2026-01-01",
+          "date_precision": "month",
+          "kind": "third_party_sector_proxy"
+        },
+        "Recreation": {
+          "asset_beta": 0.74,
+          "equity_beta": 1.02,
+          "sales_to_capital": 1.24,
+          "date": "2026-01-01",
+          "date_precision": "month",
+          "kind": "third_party_sector_proxy"
+        },
+        "Reinsurance": {
+          "asset_beta": 0.58,
+          "equity_beta": 0.58,
+          "sales_to_capital": 2.01,
+          "date": "2026-01-01",
+          "date_precision": "month",
+          "kind": "third_party_sector_proxy"
+        },
+        "Restaurant/Dining": {
+          "asset_beta": 0.78,
+          "equity_beta": 0.92,
+          "sales_to_capital": 1.51,
+          "date": "2026-01-01",
+          "date_precision": "month",
+          "kind": "third_party_sector_proxy"
+        },
+        "Retail (Automotive)": {
+          "asset_beta": 0.71,
+          "equity_beta": 0.94,
+          "sales_to_capital": 2.34,
+          "date": "2026-01-01",
+          "date_precision": "month",
+          "kind": "third_party_sector_proxy"
+        },
+        "Retail (Building Supply)": {
+          "asset_beta": 1.32,
+          "equity_beta": 1.54,
+          "sales_to_capital": 3.41,
+          "date": "2026-01-01",
+          "date_precision": "month",
+          "kind": "third_party_sector_proxy"
+        },
+        "Retail (Distributors)": {
+          "asset_beta": 0.8,
+          "equity_beta": 0.95,
+          "sales_to_capital": 1.83,
+          "date": "2026-01-01",
+          "date_precision": "month",
+          "kind": "third_party_sector_proxy"
+        },
+        "Retail (General)": {
+          "asset_beta": 0.78,
+          "equity_beta": 0.81,
+          "sales_to_capital": 3.51,
+          "date": "2026-01-01",
+          "date_precision": "month",
+          "kind": "third_party_sector_proxy"
+        },
+        "Retail (Grocery and Food)": {
+          "asset_beta": 0.85,
+          "equity_beta": 1.12,
+          "sales_to_capital": 4.65,
+          "date": "2026-01-01",
+          "date_precision": "month",
+          "kind": "third_party_sector_proxy"
+        },
+        "Retail (REITs)": {
+          "asset_beta": 0.44,
+          "equity_beta": 0.62,
+          "sales_to_capital": 0.14,
+          "date": "2026-01-01",
+          "date_precision": "month",
+          "kind": "third_party_sector_proxy"
+        },
+        "Retail (Special Lines)": {
+          "asset_beta": 1.0,
+          "equity_beta": 1.09,
+          "sales_to_capital": 2.99,
+          "date": "2026-01-01",
+          "date_precision": "month",
+          "kind": "third_party_sector_proxy"
+        },
+        "Rubber& Tires": {
+          "asset_beta": 0.15,
+          "equity_beta": 0.53,
+          "sales_to_capital": 1.39,
+          "date": "2026-01-01",
+          "date_precision": "month",
+          "kind": "third_party_sector_proxy"
+        },
+        "Semiconductor": {
+          "asset_beta": 1.5,
+          "equity_beta": 1.52,
+          "sales_to_capital": 1.21,
+          "date": "2026-01-01",
+          "date_precision": "month",
+          "kind": "third_party_sector_proxy"
+        },
+        "Semiconductor Equip": {
+          "asset_beta": 1.39,
+          "equity_beta": 1.4,
+          "sales_to_capital": 1.85,
+          "date": "2026-01-01",
+          "date_precision": "month",
+          "kind": "third_party_sector_proxy"
+        },
+        "Shipbuilding & Marine": {
+          "asset_beta": 0.66,
+          "equity_beta": 0.75,
+          "sales_to_capital": 0.94,
+          "date": "2026-01-01",
+          "date_precision": "month",
+          "kind": "third_party_sector_proxy"
+        },
+        "Shoe": {
+          "asset_beta": 1.0,
+          "equity_beta": 1.02,
+          "sales_to_capital": 2.62,
+          "date": "2026-01-01",
+          "date_precision": "month",
+          "kind": "third_party_sector_proxy"
+        },
+        "Software (Entertainment)": {
+          "asset_beta": 1.02,
+          "equity_beta": 1.03,
+          "sales_to_capital": 1.34,
+          "date": "2026-01-01",
+          "date_precision": "month",
+          "kind": "third_party_sector_proxy"
+        },
+        "Software (Internet)": {
+          "asset_beta": 1.59,
+          "equity_beta": 1.69,
+          "sales_to_capital": 1.35,
+          "date": "2026-01-01",
+          "date_precision": "month",
+          "kind": "third_party_sector_proxy"
+        },
+        "Software (System & Application)": {
+          "asset_beta": 1.25,
+          "equity_beta": 1.28,
+          "sales_to_capital": 1.54,
+          "date": "2026-01-01",
+          "date_precision": "month",
+          "kind": "third_party_sector_proxy"
+        },
+        "Steel": {
+          "asset_beta": 0.94,
+          "equity_beta": 1.06,
+          "sales_to_capital": 1.8,
+          "date": "2026-01-01",
+          "date_precision": "month",
+          "kind": "third_party_sector_proxy"
+        },
+        "Telecom (Wireless)": {
+          "asset_beta": 0.39,
+          "equity_beta": 0.54,
+          "sales_to_capital": 0.55,
+          "date": "2026-01-01",
+          "date_precision": "month",
+          "kind": "third_party_sector_proxy"
+        },
+        "Telecom. Equipment": {
+          "asset_beta": 0.89,
+          "equity_beta": 0.92,
+          "sales_to_capital": 2.57,
+          "date": "2026-01-01",
+          "date_precision": "month",
+          "kind": "third_party_sector_proxy"
+        },
+        "Telecom. Services": {
+          "asset_beta": 0.38,
+          "equity_beta": 0.63,
+          "sales_to_capital": 0.6,
+          "date": "2026-01-01",
+          "date_precision": "month",
+          "kind": "third_party_sector_proxy"
+        },
+        "Tobacco": {
+          "asset_beta": 0.69,
+          "equity_beta": 0.79,
+          "sales_to_capital": 1.82,
+          "date": "2026-01-01",
+          "date_precision": "month",
+          "kind": "third_party_sector_proxy"
+        },
+        "Transportation": {
+          "asset_beta": 0.71,
+          "equity_beta": 0.86,
+          "sales_to_capital": 1.98,
+          "date": "2026-01-01",
+          "date_precision": "month",
+          "kind": "third_party_sector_proxy"
+        },
+        "Transportation (Railroads)": {
+          "asset_beta": 0.81,
+          "equity_beta": 0.98,
+          "sales_to_capital": 0.46,
+          "date": "2026-01-01",
+          "date_precision": "month",
+          "kind": "third_party_sector_proxy"
+        },
+        "Trucking": {
+          "asset_beta": 0.87,
+          "equity_beta": 1.01,
+          "sales_to_capital": 1.47,
+          "date": "2026-01-01",
+          "date_precision": "month",
+          "kind": "third_party_sector_proxy"
+        },
+        "Utility (General)": {
+          "asset_beta": 0.15,
+          "equity_beta": 0.24,
+          "sales_to_capital": 0.3,
+          "date": "2026-01-01",
+          "date_precision": "month",
+          "kind": "third_party_sector_proxy"
+        },
+        "Utility (Water)": {
+          "asset_beta": 0.28,
+          "equity_beta": 0.41,
+          "sales_to_capital": 0.24,
+          "date": "2026-01-01",
+          "date_precision": "month",
+          "kind": "third_party_sector_proxy"
+        },
+        "Total Market": {
+          "asset_beta": 0.76,
+          "equity_beta": 0.91,
+          "sales_to_capital": 0.82,
+          "date": "2026-01-01",
+          "date_precision": "month",
+          "kind": "third_party_sector_proxy"
+        },
+        "Total Market (without financial s)": {
+          "asset_beta": 0.9,
+          "equity_beta": 0.99,
+          "sales_to_capital": null,
+          "date": "2026-01-01",
+          "date_precision": "month",
+          "kind": "third_party_sector_proxy"
+        }
+      },
+      "sources": {
+        "rates": {
+          "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&field_tdr_date_value=2026",
+          "sha256": "09eaf2a1967af2e3da92c074d62bcde83391c0fc3de5e15ee93701c25dfb1ace",
+          "captured_at": "2026-11-23T15:32:11.868275+00:00",
+          "checked_at": 1795447931.8682935,
+          "etag": null,
+          "last_modified": null,
+          "transport": "fresh cache"
+        },
+        "betas": {
+          "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/Betas.html",
+          "sha256": "10993bab71504e2449ccdd9e3d67fa4da983bed380b2f4486e5200a7b258616b",
+          "captured_at": "2026-11-23T15:32:13.944251+00:00",
+          "checked_at": 1795447933.9442701,
+          "etag": null,
+          "last_modified": null,
+          "transport": "fresh cache"
+        },
+        "capital": {
+          "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/cfbasics.html",
+          "sha256": "5f48d13f67413b6f41463d8a9cc02ad66bcf2ffc29a5ee4d7c2fe8133d1f39f9",
+          "captured_at": "2026-11-23T15:32:15.026200+00:00",
+          "checked_at": 1795447935.026218,
+          "etag": null,
+          "last_modified": null,
+          "transport": "fresh cache"
+        },
+        "erp": {
+          "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/home.htm",
+          "sha256": "c1cb61e0eebdd16b97a64a199777d5001ff854e793c2e2c373ac9de4fc290d17",
+          "captured_at": "2026-11-23T15:32:15.493615+00:00",
+          "checked_at": 1795447935.4936345,
+          "etag": null,
+          "last_modified": null,
+          "transport": "fresh cache"
+        },
+        "eur_rates": {
+          "url": "https://data-api.ecb.europa.eu/service/data/YC/B.U2.EUR.4F.G_N_A.SV_C_YM.SR_10Y?startPeriod=2026-11-01&endPeriod=2026-11-23&format=csvdata",
+          "sha256": "591811284a41b2780a57df708ff082c28ab41f57ff6051cf0d023d6e9ffaff76",
+          "captured_at": "2026-11-23T18:12:35.461080+00:00",
+          "checked_at": 1795457555.4611006,
+          "etag": null,
+          "last_modified": "Mon, 23 Nov 2026 11:00:00 GMT",
+          "transport": "fresh cache"
+        }
+      },
+      "debt_spread_policy": {
+        "value": 0.01,
+        "kind": "analytical_stress_assumption",
+        "definition": "100bp sobre Treasury como hipótesis de sensibilidad; no cotización crediticia del emisor"
+      },
+      "limitations": [
+        "Native nominal EUR curve; global ERP and US industry beta/intensity retained as explicitly identified cross-market proxies, not ASML estimates.",
+        "Terminal growth 1.5/2/2.5% is analytical sensitivity, not an inflation forecast. No FX conversion of USD Rf."
+      ],
+      "terminal_growth_policy": [
+        0.015,
+        0.02,
+        0.025
+      ]
+    }
+  },
+  "missing_currency_profiles": {
+    "TWD": "No verified dated local discount curve captured; not replaced with USD/EUR"
+  }
+}
