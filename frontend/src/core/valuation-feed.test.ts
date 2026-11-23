@@ -1,4 +1,4 @@
-import { describe, it, expect, vi } from "vitest";
+import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { latestValuations, readGoverningFeed, valuationInput, type ValuationRun } from "./valuation-feed";
 import { governingValuation, passesValueGate } from "./valuation-policy";
 import universe from '../../../backend/app/jobs/valuation_universe.json';
@@ -10,6 +10,8 @@ const cv = (ticker: string): any => ({ticker,status:'en_revision',audit_inputs:{
  margen_seguridad_pct:-23.8,confianza:'baja',metodologia_validada:false}]});
 const rows = () => universe.tickers.map(ticker=>({ticker,run_id:'A',payload:cv(ticker)}));
 describe('P0-A governing publication coverage and freshness',()=>{
+ beforeEach(()=>{ vi.spyOn(Date,'now').mockReturnValue(now); });
+ afterEach(()=>{ vi.restoreAllMocks(); });
  it('admits precisely 38 dated valuations with one governing source',()=>{
   const d=latestValuations(rows(),run,now);
   expect(Object.keys(d.resultados)).toHaveLength(38);

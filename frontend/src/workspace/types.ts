@@ -1,3 +1,4 @@
+import type {Assessment} from '../components/UniverseResearch';
 import type { FinancialLedger } from '../core/financial-ledger';
 export interface ResearchQuote {
     price_usd: number | null;
@@ -5,6 +6,8 @@ export interface ResearchQuote {
     source: string;
 }
 export interface CatalogCompany {
+    assessment?:Assessment;
+    research_state?:string;
     ticker: string;
     snapshot_id: string;
     issuer: {
@@ -39,6 +42,7 @@ export interface CatalogCompany {
     actionable: false;
 }
 export interface Catalog {
+    total?:number;universe_size?:number;documented_companies?:number;has_more?:boolean;offset?:number;limit?:number;
     companies: CatalogCompany[];
     policy: {
         definition: string;
@@ -47,6 +51,7 @@ export interface Catalog {
     };
 }
 export interface ResearchResponse {
+    valuation_assessment?:Assessment|null;research_state?:string;
     snapshot_id: string;
     research: {
         financial_ledger: FinancialLedger;

@@ -7,7 +7,7 @@ export interface FinancialLedger {
  schema_version:'financial-ledger-v1';ticker:string;as_of:string;currency:string;
  balance:{period_end:string;metrics:Record<string,LedgerMetric>;balance_check:Record<string,unknown>;debt_scope:string};
  ttm:LedgerPeriod|null;latest_reported:LedgerPeriod|null;annual_history:LedgerPeriod[];
- shares:{outstanding:LedgerMetric;weighted_diluted:LedgerMetric;weighted_basic:LedgerMetric;ordinary_per_listed_unit:number;definition:string};
+ shares:{outstanding:LedgerMetric;weighted_diluted:LedgerMetric;weighted_basic:LedgerMetric;ordinary_per_listed_unit:number|null;definition:string};
  valuation:{bridge_controls?:{code:string;metric:string;passed:boolean;reason:string;value:number|null;currency:string|null;period_end:string;quality:string;sources:LedgerSource[]}[];financing_diagnostic?:{requires_financing_plan:boolean;first_deficit_year:number|null;negative_fcff_years:number[];gross_negative_fcff:number;first_year_reinvestment_over_nopat:number|null;definition:string;funding_capacity_verified:false;limitation:string}|null;status:string;explicit_pv?:number;terminal_pv?:number;terminal_weight?:number;growth_initial?:number;terminal?:Record<string,unknown>;blocking_reasons:string[];wacc:Record<string,unknown>;assumptions:Record<string,unknown>;projection:Record<string,number>[];bridge?:Record<string,unknown>;enterprise_value?:number;equity_value?:number|null;fair_value_per_listed_unit_usd?:number|null};
  labels:Record<string,string>;limitations:string[];actionable:false;methodology_validated:false;
 }
@@ -19,7 +19,7 @@ export function isFinancialLedger(value:unknown,ticker:string):value is Financia
   &&!!v.balance?.metrics&&typeof v.balance.period_end==='string'&&Object.values(v.balance.metrics).every(validMetric)
   &&Array.isArray(v.annual_history)&&v.annual_history.every(validPeriod)&&validPeriod(v.ttm)&&validPeriod(v.latest_reported)
   &&!!v.shares&&[v.shares.outstanding,v.shares.weighted_diluted,v.shares.weighted_basic].every(validMetric)
-  &&typeof v.shares.ordinary_per_listed_unit==='number'&&v.shares.ordinary_per_listed_unit>0&&Number.isFinite(v.shares.ordinary_per_listed_unit)
+  &&(v.shares.ordinary_per_listed_unit===null||typeof v.shares.ordinary_per_listed_unit==='number'&&v.shares.ordinary_per_listed_unit>0&&Number.isFinite(v.shares.ordinary_per_listed_unit))
   &&!!v.valuation?.wacc&&!!v.valuation.assumptions&&Array.isArray(v.valuation.projection)&&Array.isArray(v.valuation.blocking_reasons)
   &&!!v.labels&&Array.isArray(v.limitations)&&v.actionable===false&&v.methodology_validated===false;
 }

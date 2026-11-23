@@ -25,7 +25,8 @@ def local_only():
         raise ValueError('Research queue is development SQLite only; no production authorization')
 
 def capital_profile():
-    try:return json.loads((ROOT/'docs/evidence/economic-inputs/multi-industry-capital-2026-11-23.json').read_text())
+    path=Path(os.getenv('GIIC_CAPITAL_PROFILE',str(ROOT/'docs/evidence/economic-inputs/multi-industry-capital-2026-11-23.json')))
+    try:return json.loads(path.read_text())
     except (OSError,ValueError):return {'currency':None,'industries':{},'sources':{}}
 
 def encode(value):return json.dumps(value,sort_keys=True,separators=(',',':'),allow_nan=False)

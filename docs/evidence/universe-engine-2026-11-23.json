@@ -1,0 +1,1542 @@
+{
+  "as_of": "2026-11-23",
+  "scope": "Real local source ingestion, SQLite, authenticated API and browser. Not production. No governing full-universe publication.",
+  "companies_with_sources": 43,
+  "explicit_failures": 1,
+  "methods": {
+    "fcff": 32,
+    "residual_income": 2,
+    "ffo_nav": 3,
+    "normalized_fcff": 6
+  },
+  "tests": {
+    "backend_passed": 627,
+    "backend_skipped": 15,
+    "frontend_passed": 358,
+    "build": "passed",
+    "new_financial_queue_tests": 29
+  },
+  "original_38_batch": {
+    "id": "4e558ac9-f937-45cb-9c22-4dbdad2ee506",
+    "completed": 37,
+    "failed": 1,
+    "failure": "TSM dual currency ambiguity; resolved by generic specific-concept currency selection in subsequent explicit retry. Original batch remains completed_with_errors."
+  },
+  "warm_MSFT": {
+    "network_requests": 0,
+    "cache_hits": 6,
+    "reused_snapshot": true
+  },
+  "offline_replay": {
+    "recomputed_exactly": 43,
+    "scenarios": 57,
+    "methods": {
+      "fcff": 32,
+      "residual_income": 2,
+      "ffo_nav": 3,
+      "normalized_fcff": 6
+    },
+    "bundle_sha256": "c012dc609900287a83d60af21ae27b73d78fd3ec095ee46d0978e215264a02f7",
+    "network_used": false,
+    "original_documents_reaudited": false,
+    "production_tested": false,
+    "actionable": false
+  },
+  "records": [
+    {
+      "ticker": "AAPL",
+      "research_state": "completed",
+      "snapshot_id": "42bcc59303915bdc31d2345c51dd9542c2496d81dd68b74fc371da1a8553e1b1",
+      "framework": "fcff",
+      "status": "diagnostic_only",
+      "currency": "USD",
+      "ordinary_per_listed_unit": 1.0,
+      "balance_date": "2026-09-26",
+      "price": {
+        "as_of": "2026-11-23",
+        "currency": "USD",
+        "kind": "dated_market_quote_not_official_financial_statement",
+        "live_verified": false,
+        "price_usd": 350.915,
+        "sha256": "8376fbc367aa99f84ae01dbde2a2d192fefcd0511489a2ef1785ad2a9c06d5e7",
+        "source": "https://query1.finance.yahoo.com/v8/finance/chart/AAPL?range=1mo&interval=1d",
+        "timestamp": 1795449094
+      },
+      "diagnostic_range": {
+        "currency": "USD",
+        "high": 2578653963775.9385,
+        "kind": "enterprise_value",
+        "low": 1357327233157.9788
+      },
+      "conditional_range": null,
+      "per_share_range": null,
+      "case_count": 3,
+      "blockers": [
+        "Financiación no evaluable: falta deuda financiera total; rango solo diagnóstico",
+        "Caja excedente/restricciones y reserva operativa no acreditadas",
+        "Valor/tributación y carácter no operativo de inversiones",
+        "Deuda de mercado, inclusión de leases, minoritarios y otros derechos",
+        "Acciones puntuales/dilución futura y equivalencia de clases/ADR"
+      ],
+      "actionable": false
+    },
+    {
+      "ticker": "ABBV",
+      "research_state": "completed",
+      "snapshot_id": "4a4da3d253be12026eda98fa1d27f74e9a004a13da4870137e67b81e28f12e95",
+      "framework": "fcff",
+      "status": "blocked",
+      "currency": "USD",
+      "ordinary_per_listed_unit": 1.0,
+      "balance_date": "2026-09-30",
+      "price": {
+        "as_of": "2026-11-23",
+        "currency": "USD",
+        "kind": "dated_market_quote_not_official_financial_statement",
+        "live_verified": false,
+        "price_usd": 289.045,
+        "sha256": "049b5a8bffb1e668d3cad3b25c3f21e388fd3b74a9946d1dfd45867ac9f5f74b",
+        "source": "https://query1.finance.yahoo.com/v8/finance/chart/ABBV?range=1mo&interval=1d",
+        "timestamp": 1795449113
+      },
+      "diagnostic_range": null,
+      "conditional_range": null,
+      "per_share_range": null,
+      "case_count": 0,
+      "blockers": [
+        "Identidad del balance no verificada",
+        "Caja excedente/restricciones y reserva operativa no acreditadas",
+        "Valor/tributación y carácter no operativo de inversiones",
+        "Deuda de mercado, inclusión de leases, minoritarios y otros derechos",
+        "Acciones puntuales/dilución futura y equivalencia de clases/ADR"
+      ],
+      "actionable": false
+    },
+    {
+      "ticker": "ADBE",
+      "research_state": "completed",
+      "snapshot_id": "bddfbe7fa3ad75612e6253e2dca1aaba7db6547c2602708567ad4a4b9e112fd2",
+      "framework": "fcff",
+      "status": "diagnostic_only",
+      "currency": "USD",
+      "ordinary_per_listed_unit": 1.0,
+      "balance_date": "2026-08-28",
+      "price": {
+        "as_of": "2026-11-23",
+        "currency": "USD",
+        "kind": "dated_market_quote_not_official_financial_statement",
+        "live_verified": false,
+        "price_usd": 222.035,
+        "sha256": "77253421c7a0b5504f0b0e6a4c7e655abb826edf41c1a9ac85611225d4cd0725",
+        "source": "https://query1.finance.yahoo.com/v8/finance/chart/ADBE?range=1mo&interval=1d",
+        "timestamp": 1795449008
+      },
+      "diagnostic_range": {
+        "currency": "USD",
+        "high": 120826175279.5278,
+        "kind": "enterprise_value",
+        "low": 88877038295.03026
+      },
+      "conditional_range": null,
+      "per_share_range": null,
+      "case_count": 3,
+      "blockers": [
+        "Financiación no evaluable: falta deuda financiera total; rango solo diagnóstico",
+        "Caja excedente/restricciones y reserva operativa no acreditadas",
+        "Valor/tributación y carácter no operativo de inversiones",
+        "Deuda de mercado, inclusión de leases, minoritarios y otros derechos",
+        "Acciones puntuales/dilución futura y equivalencia de clases/ADR"
+      ],
+      "actionable": false
+    },
+    {
+      "ticker": "ALL",
+      "research_state": "completed",
+      "snapshot_id": "6a80e30d0eb0c56d8e54a842a0a6e0e2abe41bef2d5cb8476540401609342d95",
+      "framework": "residual_income",
+      "status": "diagnostic_only",
+      "currency": "USD",
+      "ordinary_per_listed_unit": null,
+      "balance_date": "2026-09-30",
+      "price": {
+        "as_of": "2026-11-23",
+        "currency": "USD",
+        "kind": "dated_market_quote_not_official_financial_statement",
+        "live_verified": false,
+        "price_usd": 264.95,
+        "sha256": "9a1975e74933539d6b9f8b1b85bc51589145acb70fc5419ca7369a4ab940d7ed",
+        "source": "https://query1.finance.yahoo.com/v8/finance/chart/ALL?range=1mo&interval=1d",
+        "timestamp": 1795448545
+      },
+      "diagnostic_range": {
+        "currency": "USD",
+        "high": 89939505691.38567,
+        "kind": "common_equity",
+        "low": 80614917393.755
+      },
+      "conditional_range": null,
+      "per_share_range": null,
+      "case_count": 3,
+      "blockers": [
+        "Capital regulatorio, solvencia, payout distribuible y common equity medio no acreditados: equity solo diagnóstico, sin rango admisible",
+        "Caja excedente/restricciones y reserva operativa no acreditadas",
+        "Valor/tributación y carácter no operativo de inversiones",
+        "Deuda de mercado, inclusión de leases, minoritarios y otros derechos",
+        "Acciones puntuales/dilución futura y equivalencia de clases/ADR"
+      ],
+      "actionable": false
+    },
+    {
+      "ticker": "AMGN",
+      "research_state": "completed",
+      "snapshot_id": "e965e7916902ec52dc0734b261a3ca629f61c561416415ad72f40e22701d984b",
+      "framework": "fcff",
+      "status": "blocked",
+      "currency": "USD",
+      "ordinary_per_listed_unit": 1.0,
+      "balance_date": "2026-09-30",
+      "price": {
+        "as_of": "2026-11-23",
+        "currency": "USD",
+        "kind": "dated_market_quote_not_official_financial_statement",
+        "live_verified": false,
+        "price_usd": 449.63,
+        "sha256": "36aee1a965d73210ace8c839354010c99ef1bcb038e456c9c3df677ade63d435",
+        "source": "https://query1.finance.yahoo.com/v8/finance/chart/AMGN?range=1mo&interval=1d",
+        "timestamp": 1795449008
+      },
+      "diagnostic_range": null,
+      "conditional_range": null,
+      "per_share_range": null,
+      "case_count": 0,
+      "blockers": [
+        "Identidad del balance no verificada",
+        "Caja excedente/restricciones y reserva operativa no acreditadas",
+        "Valor/tributación y carácter no operativo de inversiones",
+        "Deuda de mercado, inclusión de leases, minoritarios y otros derechos",
+        "Acciones puntuales/dilución futura y equivalencia de clases/ADR"
+      ],
+      "actionable": false
+    },
+    {
+      "ticker": "AMT",
+      "research_state": "completed",
+      "snapshot_id": "13116acdb07819b4916be1cb0582d57b95cb706224f2aac059e1a9f528e961ee",
+      "framework": "ffo_nav",
+      "status": "blocked",
+      "currency": "USD",
+      "ordinary_per_listed_unit": 1.0,
+      "balance_date": "2026-09-30",
+      "price": {
+        "as_of": "2026-11-23",
+        "currency": "USD",
+        "kind": "dated_market_quote_not_official_financial_statement",
+        "live_verified": false,
+        "price_usd": 181.48,
+        "sha256": "d732c6b378d320ecca32420dc73dc7ec407d2a1d63a2ae64c1fe3cbf55bc0fee",
+        "source": "https://query1.finance.yahoo.com/v8/finance/chart/AMT?range=1mo&interval=1d",
+        "timestamp": 1795449160
+      },
+      "diagnostic_range": null,
+      "conditional_range": null,
+      "per_share_range": null,
+      "case_count": 0,
+      "blockers": [
+        "FFO/AFFO atribuible a common equity y reconciliación no incorporados",
+        "NAV requiere valor de inmuebles/NOI/cap rates, deuda y derechos de terceros; equity contable no es NAV",
+        "Caja excedente/restricciones y reserva operativa no acreditadas",
+        "Valor/tributación y carácter no operativo de inversiones",
+        "Deuda de mercado, inclusión de leases, minoritarios y otros derechos",
+        "Acciones puntuales/dilución futura y equivalencia de clases/ADR"
+      ],
+      "actionable": false
+    },
+    {
+      "ticker": "AMZN",
+      "research_state": "completed",
+      "snapshot_id": "b4916114c05eb8a569fb8967232d921a19fbec79698588f8b41b62e3da719e7a",
+      "framework": "fcff",
+      "status": "blocked",
+      "currency": "USD",
+      "ordinary_per_listed_unit": 1.0,
+      "balance_date": "2026-09-30",
+      "price": {
+        "as_of": "2026-11-23",
+        "currency": "USD",
+        "kind": "dated_market_quote_not_official_financial_statement",
+        "live_verified": false,
+        "price_usd": 256.875,
+        "sha256": "aa1dd1417eab600dd8ebdfd492db7c5786952822c2b8bc78b764bf158f0fd42f",
+        "source": "https://query1.finance.yahoo.com/v8/finance/chart/AMZN?range=1mo&interval=1d",
+        "timestamp": 1795449098
+      },
+      "diagnostic_range": null,
+      "conditional_range": null,
+      "per_share_range": null,
+      "case_count": 0,
+      "blockers": [
+        "Identidad del balance no verificada",
+        "Caja excedente/restricciones y reserva operativa no acreditadas",
+        "Valor/tributación y carácter no operativo de inversiones",
+        "Deuda de mercado, inclusión de leases, minoritarios y otros derechos",
+        "Acciones puntuales/dilución futura y equivalencia de clases/ADR"
+      ],
+      "actionable": false
+    },
+    {
+      "ticker": "ASML",
+      "research_state": "completed",
+      "snapshot_id": "f674c11faecd20e0d9ce398879884432bc9bafc4ad8e6392f620526c58df77a4",
+      "framework": "fcff",
+      "status": "blocked",
+      "currency": "EUR",
+      "ordinary_per_listed_unit": null,
+      "balance_date": "2026-09-27",
+      "price": {
+        "as_of": "2026-11-23",
+        "currency": "USD",
+        "kind": "dated_market_quote_not_official_financial_statement",
+        "live_verified": false,
+        "price_usd": 1393.05,
+        "sha256": "7df8a6deaafd34d80df7d4160847c524615b59b488a548f1fd6e9ba3dd15a91a",
+        "source": "https://query1.finance.yahoo.com/v8/finance/chart/ASML?range=1mo&interval=1d",
+        "timestamp": 1795449000
+      },
+      "diagnostic_range": null,
+      "conditional_range": null,
+      "per_share_range": null,
+      "case_count": 0,
+      "blockers": [
+        "Sin perfil de descuento fechado para moneda EUR; no se aplica Rf USD a flujos nativos",
+        "Caja excedente/restricciones y reserva operativa no acreditadas",
+        "Valor/tributación y carácter no operativo de inversiones",
+        "Deuda de mercado, inclusión de leases, minoritarios y otros derechos",
+        "Acciones puntuales/dilución futura y equivalencia de clases/ADR"
+      ],
+      "actionable": false
+    },
+    {
+      "ticker": "CAT",
+      "research_state": "completed",
+      "snapshot_id": "c5ffe54a14018276d7b8afdace7ce059228c92f5ee5701b2036e4bf941d199f9",
+      "framework": "normalized_fcff",
+      "status": "diagnostic_only",
+      "currency": "USD",
+      "ordinary_per_listed_unit": 1.0,
+      "balance_date": "2026-09-30",
+      "price": {
+        "as_of": "2026-11-23",
+        "currency": "USD",
+        "kind": "dated_market_quote_not_official_financial_statement",
+        "live_verified": false,
+        "price_usd": 548.66,
+        "sha256": "a4c00b6442848365562b410f1a981ded9380fb2530b9e1efe7971e52f98e5863",
+        "source": "https://query1.finance.yahoo.com/v8/finance/chart/CAT?range=1mo&interval=1d",
+        "timestamp": 1795448898
+      },
+      "diagnostic_range": {
+        "currency": "USD",
+        "high": 184099435775.4369,
+        "kind": "enterprise_value",
+        "low": 77394441293.19955
+      },
+      "conditional_range": null,
+      "per_share_range": null,
+      "case_count": 3,
+      "blockers": [
+        "Financiación no evaluable: falta deuda financiera total; rango solo diagnóstico",
+        "Caja excedente/restricciones y reserva operativa no acreditadas",
+        "Valor/tributación y carácter no operativo de inversiones",
+        "Deuda de mercado, inclusión de leases, minoritarios y otros derechos",
+        "Acciones puntuales/dilución futura y equivalencia de clases/ADR"
+      ],
+      "actionable": false
+    },
+    {
+      "ticker": "CL",
+      "research_state": "completed",
+      "snapshot_id": "760b56087b91562a834b419537307d9abd9d31fca0fb9db8688152dadd042d01",
+      "framework": "fcff",
+      "status": "diagnostic_only",
+      "currency": "USD",
+      "ordinary_per_listed_unit": 1.0,
+      "balance_date": "2026-09-30",
+      "price": {
+        "as_of": "2026-11-23",
+        "currency": "USD",
+        "kind": "dated_market_quote_not_official_financial_statement",
+        "live_verified": false,
+        "price_usd": 98.162,
+        "sha256": "d4235423d0defc20e329576f36729699f9aa34d770304629e5faf34315f12c79",
+        "source": "https://query1.finance.yahoo.com/v8/finance/chart/CL?range=1mo&interval=1d",
+        "timestamp": 1795449135
+      },
+      "diagnostic_range": {
+        "currency": "USD",
+        "high": 57813259649.21628,
+        "kind": "enterprise_value",
+        "low": 40782415221.29084
+      },
+      "conditional_range": null,
+      "per_share_range": null,
+      "case_count": 3,
+      "blockers": [
+        "Financiación no evaluable: falta deuda financiera total; rango solo diagnóstico",
+        "Caja excedente/restricciones y reserva operativa no acreditadas",
+        "Valor/tributación y carácter no operativo de inversiones",
+        "Deuda de mercado, inclusión de leases, minoritarios y otros derechos",
+        "Acciones puntuales/dilución futura y equivalencia de clases/ADR"
+      ],
+      "actionable": false
+    },
+    {
+      "ticker": "COP",
+      "research_state": "completed",
+      "snapshot_id": "3ba5475ad361d953b678c0cb72e417e557e017eee81256b2781d92359802e785",
+      "framework": "normalized_fcff",
+      "status": "blocked",
+      "currency": "USD",
+      "ordinary_per_listed_unit": 1.0,
+      "balance_date": "2026-09-30",
+      "price": {
+        "as_of": "2026-11-23",
+        "currency": "USD",
+        "kind": "dated_market_quote_not_official_financial_statement",
+        "live_verified": false,
+        "price_usd": 134.065,
+        "sha256": "865a6d63ef06cb88c13d6948387144564b8ae67b0b1dc32598368362cabcd280",
+        "source": "https://query1.finance.yahoo.com/v8/finance/chart/COP?range=1mo&interval=1d",
+        "timestamp": 1795449126
+      },
+      "diagnostic_range": null,
+      "conditional_range": null,
+      "per_share_range": null,
+      "case_count": 0,
+      "blockers": [
+        "Historia económica insuficiente: se requieren 7 márgenes anuales y 3 tasas fiscales observables",
+        "Caja excedente/restricciones y reserva operativa no acreditadas",
+        "Valor/tributación y carácter no operativo de inversiones",
+        "Deuda de mercado, inclusión de leases, minoritarios y otros derechos",
+        "Acciones puntuales/dilución futura y equivalencia de clases/ADR"
+      ],
+      "actionable": false
+    },
+    {
+      "ticker": "COST",
+      "research_state": "completed",
+      "snapshot_id": "c626ccbad7bc5ece41b45363c79b615bf1c990e9203c2d4c07fcba2dcb82ec6d",
+      "framework": "fcff",
+      "status": "diagnostic_only",
+      "currency": "USD",
+      "ordinary_per_listed_unit": 1.0,
+      "balance_date": "2026-08-30",
+      "price": {
+        "as_of": "2026-11-23",
+        "currency": "USD",
+        "kind": "dated_market_quote_not_official_financial_statement",
+        "live_verified": false,
+        "price_usd": 1094.496,
+        "sha256": "d01f446619b8653b4a20f4c7626009b34e621ecce4485c86b0f39ffe8df5824a",
+        "source": "https://query1.finance.yahoo.com/v8/finance/chart/COST?range=1mo&interval=1d",
+        "timestamp": 1795449800
+      },
+      "diagnostic_range": {
+        "currency": "USD",
+        "high": 114114285744.10052,
+        "kind": "enterprise_value",
+        "low": 94920083579.83998
+      },
+      "conditional_range": null,
+      "per_share_range": null,
+      "case_count": 3,
+      "blockers": [
+        "Financiación no evaluable: falta deuda financiera total; rango solo diagnóstico",
+        "Caja excedente/restricciones y reserva operativa no acreditadas",
+        "Valor/tributación y carácter no operativo de inversiones",
+        "Deuda de mercado, inclusión de leases, minoritarios y otros derechos",
+        "Acciones puntuales/dilución futura y equivalencia de clases/ADR"
+      ],
+      "actionable": false
+    },
+    {
+      "ticker": "CVX",
+      "research_state": "completed",
+      "snapshot_id": "a4e57929b397a0a2ba11cad9743317ef45d2f80cf5faf444c2061cc8b28c1bd1",
+      "framework": "normalized_fcff",
+      "status": "blocked",
+      "currency": "USD",
+      "ordinary_per_listed_unit": 1.0,
+      "balance_date": "2026-09-30",
+      "price": {
+        "as_of": "2026-11-23",
+        "currency": "USD",
+        "kind": "dated_market_quote_not_official_financial_statement",
+        "live_verified": false,
+        "price_usd": 207.22,
+        "sha256": "ddebfcaa610a784a5c504fa5e157e80e554e96d16854a8af99811bc6ad62bbc2",
+        "source": "https://query1.finance.yahoo.com/v8/finance/chart/CVX?range=1mo&interval=1d",
+        "timestamp": 1795449120
+      },
+      "diagnostic_range": null,
+      "conditional_range": null,
+      "per_share_range": null,
+      "case_count": 0,
+      "blockers": [
+        "Historia económica insuficiente: se requieren 7 márgenes anuales y 3 tasas fiscales observables",
+        "Caja excedente/restricciones y reserva operativa no acreditadas",
+        "Valor/tributación y carácter no operativo de inversiones",
+        "Deuda de mercado, inclusión de leases, minoritarios y otros derechos",
+        "Acciones puntuales/dilución futura y equivalencia de clases/ADR"
+      ],
+      "actionable": false
+    },
+    {
+      "ticker": "DUK",
+      "research_state": "completed",
+      "snapshot_id": "e4774e04ff6f527dff7e5cf72a4ee7692321fcb693ac1c48964b0d592c997baf",
+      "framework": "fcff",
+      "status": "blocked",
+      "currency": "USD",
+      "ordinary_per_listed_unit": null,
+      "balance_date": "2026-09-30",
+      "price": {
+        "as_of": "2026-11-23",
+        "currency": "USD",
+        "kind": "dated_market_quote_not_official_financial_statement",
+        "live_verified": false,
+        "price_usd": 128.79,
+        "sha256": "7d49cef983f9bdc07126c6e146f76883657a5e6f8aee17f2743b19cfcd8bb768",
+        "source": "https://query1.finance.yahoo.com/v8/finance/chart/DUK?range=1mo&interval=1d",
+        "timestamp": 1795449158
+      },
+      "diagnostic_range": null,
+      "conditional_range": null,
+      "per_share_range": null,
+      "case_count": 0,
+      "blockers": [
+        "Identidad del balance no verificada",
+        "Caja excedente/restricciones y reserva operativa no acreditadas",
+        "Valor/tributación y carácter no operativo de inversiones",
+        "Deuda de mercado, inclusión de leases, minoritarios y otros derechos",
+        "Acciones puntuales/dilución futura y equivalencia de clases/ADR"
+      ],
+      "actionable": false
+    },
+    {
+      "ticker": "EOG",
+      "research_state": "completed",
+      "snapshot_id": "0b1c44a296b9bb01bb9f870e0cb38dbd1deb4c0eaa0c7be355a11f72559973e4",
+      "framework": "normalized_fcff",
+      "status": "blocked",
+      "currency": "USD",
+      "ordinary_per_listed_unit": 1.0,
+      "balance_date": "2026-09-30",
+      "price": {
+        "as_of": "2026-11-23",
+        "currency": "USD",
+        "kind": "dated_market_quote_not_official_financial_statement",
+        "live_verified": false,
+        "price_usd": 147.425,
+        "sha256": "024f1c7e245c173a336249a992259c113cd113c3df9660d28386cb8fa1742899",
+        "source": "https://query1.finance.yahoo.com/v8/finance/chart/EOG?range=1mo&interval=1d",
+        "timestamp": 1795449139
+      },
+      "diagnostic_range": null,
+      "conditional_range": null,
+      "per_share_range": null,
+      "case_count": 0,
+      "blockers": [
+        "Identidad del balance no verificada",
+        "Sin referencia sectorial de riesgo/intensidad para SIC oficial; no se usa beta semiconductor por defecto",
+        "Caja excedente/restricciones y reserva operativa no acreditadas",
+        "Valor/tributación y carácter no operativo de inversiones",
+        "Deuda de mercado, inclusión de leases, minoritarios y otros derechos",
+        "Acciones puntuales/dilución futura y equivalencia de clases/ADR"
+      ],
+      "actionable": false
+    },
+    {
+      "ticker": "FCX",
+      "research_state": "completed",
+      "snapshot_id": "5babf2ecdba623b53a0e4e9860341646283e9ac5616d8189f8334d43039cbbe7",
+      "framework": "normalized_fcff",
+      "status": "diagnostic_only",
+      "currency": "USD",
+      "ordinary_per_listed_unit": 1.0,
+      "balance_date": "2026-09-30",
+      "price": {
+        "as_of": "2026-11-23",
+        "currency": "USD",
+        "kind": "dated_market_quote_not_official_financial_statement",
+        "live_verified": false,
+        "price_usd": 49.81,
+        "sha256": "770aa9b1bf70350f7aff402a39908d0f5e6ed906074c50663e8a54629df3ab31",
+        "source": "https://query1.finance.yahoo.com/v8/finance/chart/FCX?range=1mo&interval=1d",
+        "timestamp": 1795449148
+      },
+      "diagnostic_range": {
+        "currency": "USD",
+        "high": 72261671723.99976,
+        "kind": "enterprise_value",
+        "low": 34900482323.02381
+      },
+      "conditional_range": null,
+      "per_share_range": null,
+      "case_count": 3,
+      "blockers": [
+        "Financiación no evaluable: falta deuda financiera total; rango solo diagnóstico",
+        "Caja excedente/restricciones y reserva operativa no acreditadas",
+        "Valor/tributación y carácter no operativo de inversiones",
+        "Deuda de mercado, inclusión de leases, minoritarios y otros derechos",
+        "Acciones puntuales/dilución futura y equivalencia de clases/ADR"
+      ],
+      "actionable": false
+    },
+    {
+      "ticker": "GE",
+      "research_state": "completed",
+      "snapshot_id": "718e3fc74e1ffacae23c1a8760ef5c5dfd0c98ac2e4cab67ca3933828f79f3e8",
+      "framework": "fcff",
+      "status": "blocked",
+      "currency": "USD",
+      "ordinary_per_listed_unit": 1.0,
+      "balance_date": "2026-09-30",
+      "price": {
+        "as_of": "2026-11-23",
+        "currency": "USD",
+        "kind": "dated_market_quote_not_official_financial_statement",
+        "live_verified": false,
+        "price_usd": 321.77,
+        "sha256": "2008a95f31bea3d2890a81dbab24a55ff66fec507cc2b79fea0e0307e1ffce8d",
+        "source": "https://query1.finance.yahoo.com/v8/finance/chart/GE?range=1mo&interval=1d",
+        "timestamp": 1795449126
+      },
+      "diagnostic_range": null,
+      "conditional_range": null,
+      "per_share_range": null,
+      "case_count": 0,
+      "blockers": [
+        "Historia económica insuficiente: se requieren 3 márgenes anuales y 3 tasas fiscales observables",
+        "Caja excedente/restricciones y reserva operativa no acreditadas",
+        "Valor/tributación y carácter no operativo de inversiones",
+        "Deuda de mercado, inclusión de leases, minoritarios y otros derechos",
+        "Acciones puntuales/dilución futura y equivalencia de clases/ADR"
+      ],
+      "actionable": false
+    },
+    {
+      "ticker": "GIICNOSEC",
+      "research_state": "failed",
+      "snapshot_id": null,
+      "framework": "not_valuable",
+      "status": "failed",
+      "currency": null,
+      "ordinary_per_listed_unit": null,
+      "balance_date": null,
+      "price": null,
+      "diagnostic_range": null,
+      "conditional_range": null,
+      "per_share_range": null,
+      "case_count": 0,
+      "blockers": [
+        "ValueError: Ticker no identificado inequívocamente en el directorio oficial SEC"
+      ],
+      "actionable": false
+    },
+    {
+      "ticker": "GOOGL",
+      "research_state": "completed",
+      "snapshot_id": "b39e4485a7b865eb3246e260e3747cc8dea6c08bfbedbaac5062d631f33115af",
+      "framework": "fcff",
+      "status": "diagnostic_only",
+      "currency": "USD",
+      "ordinary_per_listed_unit": null,
+      "balance_date": "2026-09-30",
+      "price": {
+        "as_of": "2026-11-23",
+        "currency": "USD",
+        "kind": "dated_market_quote_not_official_financial_statement",
+        "live_verified": false,
+        "price_usd": 282.17,
+        "sha256": "3a7bc34c8c93307286bf50cec11e12fe2ef2ee94b9b24c4c081f384f870a250a",
+        "source": "https://query1.finance.yahoo.com/v8/finance/chart/GOOGL?range=1mo&interval=1d",
+        "timestamp": 1795449102
+      },
+      "diagnostic_range": {
+        "currency": "USD",
+        "high": 2451189869582.9023,
+        "kind": "enterprise_value",
+        "low": 1665662064038.0107
+      },
+      "conditional_range": null,
+      "per_share_range": null,
+      "case_count": 3,
+      "blockers": [
+        "Financiación no evaluable: falta deuda financiera total; rango solo diagnóstico",
+        "Caja excedente/restricciones y reserva operativa no acreditadas",
+        "Valor/tributación y carácter no operativo de inversiones",
+        "Deuda de mercado, inclusión de leases, minoritarios y otros derechos",
+        "Acciones puntuales/dilución futura y equivalencia de clases/ADR"
+      ],
+      "actionable": false
+    },
+    {
+      "ticker": "HD",
+      "research_state": "completed",
+      "snapshot_id": "bd9589df25b907db78e4a0ce6e55eb01c63009bbe0a7ba5a2412c94bee9bc2c4",
+      "framework": "fcff",
+      "status": "diagnostic_only",
+      "currency": "USD",
+      "ordinary_per_listed_unit": 1.0,
+      "balance_date": "2026-11-01",
+      "price": {
+        "as_of": "2026-11-23",
+        "currency": "USD",
+        "kind": "dated_market_quote_not_official_financial_statement",
+        "live_verified": false,
+        "price_usd": 346.91,
+        "sha256": "7c474164587911ca1029f5f59bbf614e2a97297b34d7dd77d13525051069adf3",
+        "source": "https://query1.finance.yahoo.com/v8/finance/chart/HD?range=1mo&interval=1d",
+        "timestamp": 1795449014
+      },
+      "diagnostic_range": {
+        "currency": "USD",
+        "high": 230869791285.981,
+        "kind": "enterprise_value",
+        "low": 192602191269.2336
+      },
+      "conditional_range": null,
+      "per_share_range": null,
+      "case_count": 3,
+      "blockers": [
+        "Financiación no evaluable: falta deuda financiera total; rango solo diagnóstico",
+        "Caja excedente/restricciones y reserva operativa no acreditadas",
+        "Valor/tributación y carácter no operativo de inversiones",
+        "Deuda de mercado, inclusión de leases, minoritarios y otros derechos",
+        "Acciones puntuales/dilución futura y equivalencia de clases/ADR"
+      ],
+      "actionable": false
+    },
+    {
+      "ticker": "INTC",
+      "research_state": "completed",
+      "snapshot_id": "6716e7154622ea9f9f228313603d52499e0233205663cf2c70e73ca13d7773b6",
+      "framework": "fcff",
+      "status": "blocked",
+      "currency": "USD",
+      "ordinary_per_listed_unit": 1.0,
+      "balance_date": "2026-09-26",
+      "price": {
+        "as_of": "2026-11-23",
+        "currency": "USD",
+        "kind": "dated_market_quote_not_official_financial_statement",
+        "live_verified": false,
+        "price_usd": 58.46,
+        "sha256": "ea810f4ff9c5197f3135af9708463dd1f87b99046579f7e24bb5671c04774ddd",
+        "source": "https://query1.finance.yahoo.com/v8/finance/chart/INTC?range=1mo&interval=1d",
+        "timestamp": 1795448569
+      },
+      "diagnostic_range": null,
+      "conditional_range": null,
+      "per_share_range": null,
+      "case_count": 0,
+      "blockers": [
+        "Identidad del balance no verificada",
+        "Caja excedente/restricciones y reserva operativa no acreditadas",
+        "Valor/tributación y carácter no operativo de inversiones",
+        "Deuda de mercado, inclusión de leases, minoritarios y otros derechos",
+        "Acciones puntuales/dilución futura y equivalencia de clases/ADR"
+      ],
+      "actionable": false
+    },
+    {
+      "ticker": "JNJ",
+      "research_state": "completed",
+      "snapshot_id": "1489eb5214625f4eb3486f373a69cbcec6a4c026e880851bcf217c0ba4698b9e",
+      "framework": "fcff",
+      "status": "blocked",
+      "currency": "USD",
+      "ordinary_per_listed_unit": 1.0,
+      "balance_date": "2026-09-27",
+      "price": {
+        "as_of": "2026-11-23",
+        "currency": "USD",
+        "kind": "dated_market_quote_not_official_financial_statement",
+        "live_verified": false,
+        "price_usd": 271.38,
+        "sha256": "4b1a795da37aa0ad0b6cb724c54310dba9ae423c9b2f7e75910aee4c149fcc92",
+        "source": "https://query1.finance.yahoo.com/v8/finance/chart/JNJ?range=1mo&interval=1d",
+        "timestamp": 1795449110
+      },
+      "diagnostic_range": null,
+      "conditional_range": null,
+      "per_share_range": null,
+      "case_count": 0,
+      "blockers": [
+        "Historia económica insuficiente: se requieren 3 márgenes anuales y 3 tasas fiscales observables",
+        "Caja excedente/restricciones y reserva operativa no acreditadas",
+        "Valor/tributación y carácter no operativo de inversiones",
+        "Deuda de mercado, inclusión de leases, minoritarios y otros derechos",
+        "Acciones puntuales/dilución futura y equivalencia de clases/ADR"
+      ],
+      "actionable": false
+    },
+    {
+      "ticker": "JPM",
+      "research_state": "completed",
+      "snapshot_id": "f798f9df6bc437983174bdb4a29b65107b3453900cca19aaf4b2a296ebb3388a",
+      "framework": "residual_income",
+      "status": "diagnostic_only",
+      "currency": "USD",
+      "ordinary_per_listed_unit": null,
+      "balance_date": "2026-09-30",
+      "price": {
+        "as_of": "2026-11-23",
+        "currency": "USD",
+        "kind": "dated_market_quote_not_official_financial_statement",
+        "live_verified": false,
+        "price_usd": 318.905,
+        "sha256": "2ec7026d17f500bd77ca4e4ebfef1b5304f6f990340bd95ec909c5191038e4ff",
+        "source": "https://query1.finance.yahoo.com/v8/finance/chart/JPM?range=1mo&interval=1d",
+        "timestamp": 1795448446
+      },
+      "diagnostic_range": {
+        "currency": "USD",
+        "high": 551132510653.713,
+        "kind": "common_equity",
+        "low": 479898867709.15375
+      },
+      "conditional_range": null,
+      "per_share_range": null,
+      "case_count": 3,
+      "blockers": [
+        "Capital regulatorio, solvencia, payout distribuible y common equity medio no acreditados: equity solo diagnóstico, sin rango admisible",
+        "Caja excedente/restricciones y reserva operativa no acreditadas",
+        "Valor/tributación y carácter no operativo de inversiones",
+        "Deuda de mercado, inclusión de leases, minoritarios y otros derechos",
+        "Acciones puntuales/dilución futura y equivalencia de clases/ADR"
+      ],
+      "actionable": false
+    },
+    {
+      "ticker": "KO",
+      "research_state": "completed",
+      "snapshot_id": "b79521a8bd26749fff426160b09e06564700baeb12e45dff27b3a619da43f020",
+      "framework": "fcff",
+      "status": "blocked",
+      "currency": "USD",
+      "ordinary_per_listed_unit": 1.0,
+      "balance_date": "2026-10-02",
+      "price": {
+        "as_of": "2026-11-23",
+        "currency": "USD",
+        "kind": "dated_market_quote_not_official_financial_statement",
+        "live_verified": false,
+        "price_usd": 96.23,
+        "sha256": "8d011daadfd8f7ac7380909f5bb734d094122ecb48bf5a79b7bc2a4ae9ccb162",
+        "source": "https://query1.finance.yahoo.com/v8/finance/chart/KO?range=1mo&interval=1d",
+        "timestamp": 1795448438
+      },
+      "diagnostic_range": null,
+      "conditional_range": null,
+      "per_share_range": null,
+      "case_count": 0,
+      "blockers": [
+        "Identidad del balance no verificada",
+        "Caja excedente/restricciones y reserva operativa no acreditadas",
+        "Valor/tributación y carácter no operativo de inversiones",
+        "Deuda de mercado, inclusión de leases, minoritarios y otros derechos",
+        "Acciones puntuales/dilución futura y equivalencia de clases/ADR"
+      ],
+      "actionable": false
+    },
+    {
+      "ticker": "LLY",
+      "research_state": "completed",
+      "snapshot_id": "3e2bdacd785f725eacf2057b94f70cbc600ed4cbb9d41c541d6d7d954a4ef91f",
+      "framework": "fcff",
+      "status": "blocked",
+      "currency": "USD",
+      "ordinary_per_listed_unit": 1.0,
+      "balance_date": "2026-09-30",
+      "price": {
+        "as_of": "2026-11-23",
+        "currency": "USD",
+        "kind": "dated_market_quote_not_official_financial_statement",
+        "live_verified": false,
+        "price_usd": 1376.655,
+        "sha256": "887f9c8d1d50a88fd8848ad35b0151c623bc146fb594955c1fc5db8dc6fb6444",
+        "source": "https://query1.finance.yahoo.com/v8/finance/chart/LLY?range=1mo&interval=1d",
+        "timestamp": 1795449120
+      },
+      "diagnostic_range": null,
+      "conditional_range": null,
+      "per_share_range": null,
+      "case_count": 0,
+      "blockers": [
+        "Identidad del balance no verificada",
+        "Caja excedente/restricciones y reserva operativa no acreditadas",
+        "Valor/tributación y carácter no operativo de inversiones",
+        "Deuda de mercado, inclusión de leases, minoritarios y otros derechos",
+        "Acciones puntuales/dilución futura y equivalencia de clases/ADR"
+      ],
+      "actionable": false
+    },
+    {
+      "ticker": "LMT",
+      "research_state": "completed",
+      "snapshot_id": "1afb47d9b368a8e4d82393edb3d210693656ae8e8977c66e94e3d5c4f81abcb1",
+      "framework": "fcff",
+      "status": "diagnostic_only",
+      "currency": "USD",
+      "ordinary_per_listed_unit": 1.0,
+      "balance_date": "2026-09-27",
+      "price": {
+        "as_of": "2026-11-23",
+        "currency": "USD",
+        "kind": "dated_market_quote_not_official_financial_statement",
+        "live_verified": false,
+        "price_usd": 567.01,
+        "sha256": "3be3ecb37e9cd38adc381f17b88e2231dff25b055021394dde61f1c66dbba380",
+        "source": "https://query1.finance.yahoo.com/v8/finance/chart/LMT?range=1mo&interval=1d",
+        "timestamp": 1795449100
+      },
+      "diagnostic_range": {
+        "currency": "USD",
+        "high": 142200548319.57343,
+        "kind": "enterprise_value",
+        "low": 108156285565.15584
+      },
+      "conditional_range": null,
+      "per_share_range": null,
+      "case_count": 3,
+      "blockers": [
+        "Financiación no evaluable: falta deuda financiera total; rango solo diagnóstico",
+        "Caja excedente/restricciones y reserva operativa no acreditadas",
+        "Valor/tributación y carácter no operativo de inversiones",
+        "Deuda de mercado, inclusión de leases, minoritarios y otros derechos",
+        "Acciones puntuales/dilución futura y equivalencia de clases/ADR"
+      ],
+      "actionable": false
+    },
+    {
+      "ticker": "LOW",
+      "research_state": "completed",
+      "snapshot_id": "294a769185ea574b6a3657eb156ee8fff7e6d082d0947234e259f15bb9a785b2",
+      "framework": "fcff",
+      "status": "diagnostic_only",
+      "currency": "USD",
+      "ordinary_per_listed_unit": 1.0,
+      "balance_date": "2026-07-31",
+      "price": {
+        "as_of": "2026-11-23",
+        "currency": "USD",
+        "kind": "dated_market_quote_not_official_financial_statement",
+        "live_verified": false,
+        "price_usd": 226.775,
+        "sha256": "c2c1930732dd4ce63537321822a3c6d873f972510a8a94df11bad7956c089823",
+        "source": "https://query1.finance.yahoo.com/v8/finance/chart/LOW?range=1mo&interval=1d",
+        "timestamp": 1795449006
+      },
+      "diagnostic_range": {
+        "currency": "USD",
+        "high": 96481390630.21416,
+        "kind": "enterprise_value",
+        "low": 60687532294.58184
+      },
+      "conditional_range": null,
+      "per_share_range": null,
+      "case_count": 3,
+      "blockers": [
+        "Financiación no evaluable: falta deuda financiera total; rango solo diagnóstico",
+        "Caja excedente/restricciones y reserva operativa no acreditadas",
+        "Valor/tributación y carácter no operativo de inversiones",
+        "Deuda de mercado, inclusión de leases, minoritarios y otros derechos",
+        "Acciones puntuales/dilución futura y equivalencia de clases/ADR"
+      ],
+      "actionable": false
+    },
+    {
+      "ticker": "MCD",
+      "research_state": "completed",
+      "snapshot_id": "9838bc784295c5270d184065361139d77f16185ecb2cc3907a0733475826325f",
+      "framework": "fcff",
+      "status": "blocked",
+      "currency": "USD",
+      "ordinary_per_listed_unit": 1.0,
+      "balance_date": "2026-09-30",
+      "price": {
+        "as_of": "2026-11-23",
+        "currency": "USD",
+        "kind": "dated_market_quote_not_official_financial_statement",
+        "live_verified": false,
+        "price_usd": 274.97,
+        "sha256": "ff5a2f2e06e4c5345f8060b3eca5cb1c69612c3f0f9a85808f67ac10c4291b22",
+        "source": "https://query1.finance.yahoo.com/v8/finance/chart/MCD?range=1mo&interval=1d",
+        "timestamp": 1795449139
+      },
+      "diagnostic_range": null,
+      "conditional_range": null,
+      "per_share_range": null,
+      "case_count": 0,
+      "blockers": [
+        "Identidad del balance no verificada",
+        "Caja excedente/restricciones y reserva operativa no acreditadas",
+        "Valor/tributación y carácter no operativo de inversiones",
+        "Deuda de mercado, inclusión de leases, minoritarios y otros derechos",
+        "Acciones puntuales/dilución futura y equivalencia de clases/ADR"
+      ],
+      "actionable": false
+    },
+    {
+      "ticker": "META",
+      "research_state": "completed",
+      "snapshot_id": "7518416157477bc6c1c890d555056343981a2c549aacfeb7919706e5ae4120f7",
+      "framework": "fcff",
+      "status": "diagnostic_only",
+      "currency": "USD",
+      "ordinary_per_listed_unit": null,
+      "balance_date": "2026-09-30",
+      "price": {
+        "as_of": "2026-11-23",
+        "currency": "USD",
+        "kind": "dated_market_quote_not_official_financial_statement",
+        "live_verified": false,
+        "price_usd": 591.395,
+        "sha256": "825770dae63fcd0c098cb37a613bbf93fc68c20eb17e316a22c2c6df58bece56",
+        "source": "https://query1.finance.yahoo.com/v8/finance/chart/META?range=1mo&interval=1d",
+        "timestamp": 1795448991
+      },
+      "diagnostic_range": {
+        "currency": "USD",
+        "high": 1839982614144.2637,
+        "kind": "enterprise_value",
+        "low": 1433178557769.3926
+      },
+      "conditional_range": null,
+      "per_share_range": null,
+      "case_count": 3,
+      "blockers": [
+        "Financiación no evaluable: falta deuda financiera total; rango solo diagnóstico",
+        "Caja excedente/restricciones y reserva operativa no acreditadas",
+        "Valor/tributación y carácter no operativo de inversiones",
+        "Deuda de mercado, inclusión de leases, minoritarios y otros derechos",
+        "Acciones puntuales/dilución futura y equivalencia de clases/ADR"
+      ],
+      "actionable": false
+    },
+    {
+      "ticker": "MRK",
+      "research_state": "completed",
+      "snapshot_id": "a8257cad18fe2420ed54d9f33da7feeb4b37b55424f0a31d81d886dad3b706c9",
+      "framework": "fcff",
+      "status": "blocked",
+      "currency": "USD",
+      "ordinary_per_listed_unit": 1.0,
+      "balance_date": "2026-09-30",
+      "price": {
+        "as_of": "2026-11-23",
+        "currency": "USD",
+        "kind": "dated_market_quote_not_official_financial_statement",
+        "live_verified": false,
+        "price_usd": 135.378,
+        "sha256": "78f5f3aa49950938e3575a985d105085fbf7fbdd9f2d3a11d218505278c8dd10",
+        "source": "https://query1.finance.yahoo.com/v8/finance/chart/MRK?range=1mo&interval=1d",
+        "timestamp": 1795449106
+      },
+      "diagnostic_range": null,
+      "conditional_range": null,
+      "per_share_range": null,
+      "case_count": 0,
+      "blockers": [
+        "Identidad del balance no verificada",
+        "Caja excedente/restricciones y reserva operativa no acreditadas",
+        "Valor/tributación y carácter no operativo de inversiones",
+        "Deuda de mercado, inclusión de leases, minoritarios y otros derechos",
+        "Acciones puntuales/dilución futura y equivalencia de clases/ADR"
+      ],
+      "actionable": false
+    },
+    {
+      "ticker": "MSFT",
+      "research_state": "completed",
+      "snapshot_id": "d64f0b062b31024dea9ff413dd03fbeffa4c77fa9f29e871bf6a707679267760",
+      "framework": "fcff",
+      "status": "diagnostic_only",
+      "currency": "USD",
+      "ordinary_per_listed_unit": 1.0,
+      "balance_date": "2026-09-30",
+      "price": {
+        "as_of": "2026-11-23",
+        "currency": "USD",
+        "kind": "dated_market_quote_not_official_financial_statement",
+        "live_verified": false,
+        "price_usd": 502.92,
+        "sha256": "f9cbd47afb5cb1682631c5ea04cbdab741b12c49bbfa2626a34f7171a8906cca",
+        "source": "https://query1.finance.yahoo.com/v8/finance/chart/MSFT?range=1mo&interval=1d",
+        "timestamp": 1795448436
+      },
+      "diagnostic_range": {
+        "currency": "USD",
+        "high": 2163431352000.768,
+        "kind": "enterprise_value",
+        "low": 1587826804070.8916
+      },
+      "conditional_range": null,
+      "per_share_range": null,
+      "case_count": 3,
+      "blockers": [
+        "Financiación no evaluable: falta deuda financiera total; rango solo diagnóstico",
+        "Caja excedente/restricciones y reserva operativa no acreditadas",
+        "Valor/tributación y carácter no operativo de inversiones",
+        "Deuda de mercado, inclusión de leases, minoritarios y otros derechos",
+        "Acciones puntuales/dilución futura y equivalencia de clases/ADR"
+      ],
+      "actionable": false
+    },
+    {
+      "ticker": "NEE",
+      "research_state": "completed",
+      "snapshot_id": "25c7cdd2ec5fcaacdc175aaecbbae947313506094d2314691036c31b7885ca0f",
+      "framework": "fcff",
+      "status": "diagnostic_only",
+      "currency": "USD",
+      "ordinary_per_listed_unit": null,
+      "balance_date": "2026-09-30",
+      "price": {
+        "as_of": "2026-11-23",
+        "currency": "USD",
+        "kind": "dated_market_quote_not_official_financial_statement",
+        "live_verified": false,
+        "price_usd": 83.58,
+        "sha256": "472d1393e0a8d52a718b618ef91657cdc5c0081c34022e2cf3b9cc523e9c13c2",
+        "source": "https://query1.finance.yahoo.com/v8/finance/chart/NEE?range=1mo&interval=1d",
+        "timestamp": 1795449151
+      },
+      "diagnostic_range": {
+        "currency": "USD",
+        "high": 171240685914.30057,
+        "kind": "enterprise_value",
+        "low": 86964945339.11949
+      },
+      "conditional_range": null,
+      "per_share_range": null,
+      "case_count": 3,
+      "blockers": [
+        "Financiación no evaluable: falta deuda financiera total; rango solo diagnóstico",
+        "Caja excedente/restricciones y reserva operativa no acreditadas",
+        "Valor/tributación y carácter no operativo de inversiones",
+        "Deuda de mercado, inclusión de leases, minoritarios y otros derechos",
+        "Acciones puntuales/dilución futura y equivalencia de clases/ADR"
+      ],
+      "actionable": false
+    },
+    {
+      "ticker": "NFLX",
+      "research_state": "completed",
+      "snapshot_id": "1bb1acd69f71e5b68866aa352a1ab580385bf72269cd67988aa49f4dbc37b9d2",
+      "framework": "fcff",
+      "status": "blocked",
+      "currency": "USD",
+      "ordinary_per_listed_unit": 1.0,
+      "balance_date": "2026-09-30",
+      "price": {
+        "as_of": "2026-11-23",
+        "currency": "USD",
+        "kind": "dated_market_quote_not_official_financial_statement",
+        "live_verified": false,
+        "price_usd": 57.795,
+        "sha256": "f0372bcc7375238f9c1f02a80caf9230bb61e58248dd285ea1dfebf6d2435aad",
+        "source": "https://query1.finance.yahoo.com/v8/finance/chart/NFLX?range=1mo&interval=1d",
+        "timestamp": 1795448995
+      },
+      "diagnostic_range": null,
+      "conditional_range": null,
+      "per_share_range": null,
+      "case_count": 0,
+      "blockers": [
+        "Contenido audiovisual: inversión/amortización y licencias requieren reconciliación específica; CAPEX físico no basta para FCFF",
+        "Caja excedente/restricciones y reserva operativa no acreditadas",
+        "Valor/tributación y carácter no operativo de inversiones",
+        "Deuda de mercado, inclusión de leases, minoritarios y otros derechos",
+        "Acciones puntuales/dilución futura y equivalencia de clases/ADR"
+      ],
+      "actionable": false
+    },
+    {
+      "ticker": "NVDA",
+      "research_state": "completed",
+      "snapshot_id": "3085379534898b9332b6c4a475c1ead91aa987de93f5ecf2d93834e3adb2edb9",
+      "framework": "fcff",
+      "status": "blocked",
+      "currency": "USD",
+      "ordinary_per_listed_unit": 1.0,
+      "balance_date": "2026-10-25",
+      "price": {
+        "as_of": "2026-11-23",
+        "currency": "USD",
+        "kind": "dated_market_quote_not_official_financial_statement",
+        "live_verified": false,
+        "price_usd": 168.759,
+        "sha256": "8e6c78d4f6b34c089c818ad2de653ec3cdc51fe232b4192c50cf64eeb68b8c1e",
+        "source": "https://query1.finance.yahoo.com/v8/finance/chart/NVDA?range=1mo&interval=1d",
+        "timestamp": 1795448987
+      },
+      "diagnostic_range": null,
+      "conditional_range": null,
+      "per_share_range": null,
+      "case_count": 0,
+      "blockers": [
+        "Intensidad de capital ausente/no admisible; no se aplica ROIIC genérico",
+        "Caja excedente/restricciones y reserva operativa no acreditadas",
+        "Valor/tributación y carácter no operativo de inversiones",
+        "Deuda de mercado, inclusión de leases, minoritarios y otros derechos",
+        "Acciones puntuales/dilución futura y equivalencia de clases/ADR"
+      ],
+      "actionable": false
+    },
+    {
+      "ticker": "O",
+      "research_state": "completed",
+      "snapshot_id": "09932e41b325962693787e075253b53d305e158926272b7595534dd295cea3de",
+      "framework": "ffo_nav",
+      "status": "blocked",
+      "currency": "USD",
+      "ordinary_per_listed_unit": 1.0,
+      "balance_date": "2026-09-30",
+      "price": {
+        "as_of": "2026-11-23",
+        "currency": "USD",
+        "kind": "dated_market_quote_not_official_financial_statement",
+        "live_verified": false,
+        "price_usd": 58.33,
+        "sha256": "90d1a03d1cd513355d29a32ce689025ddd02a35152d87d6d70d0f6ae7363fd71",
+        "source": "https://query1.finance.yahoo.com/v8/finance/chart/O?range=1mo&interval=1d",
+        "timestamp": 1795448556
+      },
+      "diagnostic_range": null,
+      "conditional_range": null,
+      "per_share_range": null,
+      "case_count": 0,
+      "blockers": [
+        "FFO/AFFO atribuible a common equity y reconciliación no incorporados",
+        "NAV requiere valor de inmuebles/NOI/cap rates, deuda y derechos de terceros; equity contable no es NAV",
+        "Caja excedente/restricciones y reserva operativa no acreditadas",
+        "Valor/tributación y carácter no operativo de inversiones",
+        "Deuda de mercado, inclusión de leases, minoritarios y otros derechos",
+        "Acciones puntuales/dilución futura y equivalencia de clases/ADR"
+      ],
+      "actionable": false
+    },
+    {
+      "ticker": "PEP",
+      "research_state": "completed",
+      "snapshot_id": "b4d52f3f2f85dfcf651d6b5439b669f67e55b1e0a26f29734700668e748bb8c4",
+      "framework": "fcff",
+      "status": "diagnostic_only",
+      "currency": "USD",
+      "ordinary_per_listed_unit": 1.0,
+      "balance_date": "2026-09-05",
+      "price": {
+        "as_of": "2026-11-23",
+        "currency": "USD",
+        "kind": "dated_market_quote_not_official_financial_statement",
+        "live_verified": false,
+        "price_usd": 140.41,
+        "sha256": "4645c4b32df1890232177b96a4ffc9a8a92cb236f82abf056e2d143787dfee25",
+        "source": "https://query1.finance.yahoo.com/v8/finance/chart/PEP?range=1mo&interval=1d",
+        "timestamp": 1795449105
+      },
+      "diagnostic_range": {
+        "currency": "USD",
+        "high": 209675948149.62518,
+        "kind": "enterprise_value",
+        "low": 154439092650.01086
+      },
+      "conditional_range": null,
+      "per_share_range": null,
+      "case_count": 3,
+      "blockers": [
+        "Financiación no evaluable: falta deuda financiera total; rango solo diagnóstico",
+        "Caja excedente/restricciones y reserva operativa no acreditadas",
+        "Valor/tributación y carácter no operativo de inversiones",
+        "Deuda de mercado, inclusión de leases, minoritarios y otros derechos",
+        "Acciones puntuales/dilución futura y equivalencia de clases/ADR"
+      ],
+      "actionable": false
+    },
+    {
+      "ticker": "PFE",
+      "research_state": "completed",
+      "snapshot_id": "3b1bda60c093dbe232b583f93c822bd8066505fc133afb92d4eff13b455183d6",
+      "framework": "fcff",
+      "status": "diagnostic_only",
+      "currency": "USD",
+      "ordinary_per_listed_unit": 1.0,
+      "balance_date": "2026-09-27",
+      "price": {
+        "as_of": "2026-11-23",
+        "currency": "USD",
+        "kind": "dated_market_quote_not_official_financial_statement",
+        "live_verified": false,
+        "price_usd": 27.601,
+        "sha256": "826a0fb92c9e48f8950b0a43bac06006f04757573d0b6f24562df18c4bcb8581",
+        "source": "https://query1.finance.yahoo.com/v8/finance/chart/PFE?range=1mo&interval=1d",
+        "timestamp": 1795449004
+      },
+      "diagnostic_range": {
+        "currency": "USD",
+        "high": 175329194038.87988,
+        "kind": "enterprise_value",
+        "low": 69643680841.55775
+      },
+      "conditional_range": null,
+      "per_share_range": null,
+      "case_count": 3,
+      "blockers": [
+        "Contracción/recuperación y liberación de capital no acreditadas; rango solo diagnóstico",
+        "Caja excedente/restricciones y reserva operativa no acreditadas",
+        "Valor/tributación y carácter no operativo de inversiones",
+        "Deuda de mercado, inclusión de leases, minoritarios y otros derechos",
+        "Acciones puntuales/dilución futura y equivalencia de clases/ADR"
+      ],
+      "actionable": false
+    },
+    {
+      "ticker": "PG",
+      "research_state": "completed",
+      "snapshot_id": "e347535d054148518c923085fb463bc83b86bf4d9ff072872198dd34f862eea3",
+      "framework": "fcff",
+      "status": "diagnostic_only",
+      "currency": "USD",
+      "ordinary_per_listed_unit": 1.0,
+      "balance_date": "2026-09-30",
+      "price": {
+        "as_of": "2026-11-23",
+        "currency": "USD",
+        "kind": "dated_market_quote_not_official_financial_statement",
+        "live_verified": false,
+        "price_usd": 170.01,
+        "sha256": "1abde4b9d591029d1c20efc324ba540a75a379072326c682abc39cdf9ca27f2e",
+        "source": "https://query1.finance.yahoo.com/v8/finance/chart/PG?range=1mo&interval=1d",
+        "timestamp": 1795448894
+      },
+      "diagnostic_range": {
+        "currency": "USD",
+        "high": 244552874161.62833,
+        "kind": "enterprise_value",
+        "low": 206894553858.5006
+      },
+      "conditional_range": null,
+      "per_share_range": null,
+      "case_count": 3,
+      "blockers": [
+        "Financiación no evaluable: falta caja; rango solo diagnóstico",
+        "Caja excedente/restricciones y reserva operativa no acreditadas",
+        "Valor/tributación y carácter no operativo de inversiones",
+        "Deuda de mercado, inclusión de leases, minoritarios y otros derechos",
+        "Acciones puntuales/dilución futura y equivalencia de clases/ADR"
+      ],
+      "actionable": false
+    },
+    {
+      "ticker": "PLD",
+      "research_state": "completed",
+      "snapshot_id": "40b2f6b8fb0b85d5c067fbad71fb336857cfc0893e9d0b099503d6d1f5a74995",
+      "framework": "ffo_nav",
+      "status": "blocked",
+      "currency": "USD",
+      "ordinary_per_listed_unit": null,
+      "balance_date": "2026-09-30",
+      "price": {
+        "as_of": "2026-11-23",
+        "currency": "USD",
+        "kind": "dated_market_quote_not_official_financial_statement",
+        "live_verified": false,
+        "price_usd": 125.095,
+        "sha256": "bfb55e658e2d5c863a1df84190db3c87080e59d6ca948980c0b1b2604d43dde3",
+        "source": "https://query1.finance.yahoo.com/v8/finance/chart/PLD?range=1mo&interval=1d",
+        "timestamp": 1795449160
+      },
+      "diagnostic_range": null,
+      "conditional_range": null,
+      "per_share_range": null,
+      "case_count": 0,
+      "blockers": [
+        "FFO/AFFO atribuible a common equity y reconciliación no incorporados",
+        "NAV requiere valor de inmuebles/NOI/cap rates, deuda y derechos de terceros; equity contable no es NAV",
+        "Caja excedente/restricciones y reserva operativa no acreditadas",
+        "Valor/tributación y carácter no operativo de inversiones",
+        "Deuda de mercado, inclusión de leases, minoritarios y otros derechos",
+        "Acciones puntuales/dilución futura y equivalencia de clases/ADR"
+      ],
+      "actionable": false
+    },
+    {
+      "ticker": "RTX",
+      "research_state": "completed",
+      "snapshot_id": "0c793a76b16a5f8cabfb775a5e0beeaf98c1efe937ca2314f92b6ad763840352",
+      "framework": "fcff",
+      "status": "diagnostic_only",
+      "currency": "USD",
+      "ordinary_per_listed_unit": 1.0,
+      "balance_date": "2026-09-30",
+      "price": {
+        "as_of": "2026-11-23",
+        "currency": "USD",
+        "kind": "dated_market_quote_not_official_financial_statement",
+        "live_verified": false,
+        "price_usd": 193.5,
+        "sha256": "d8b65b3f2616cd413ba73151719099de437a71ba26eee18aa08016b53c83d300",
+        "source": "https://query1.finance.yahoo.com/v8/finance/chart/RTX?range=1mo&interval=1d",
+        "timestamp": 1795449129
+      },
+      "diagnostic_range": {
+        "currency": "USD",
+        "high": 157304508248.55408,
+        "kind": "enterprise_value",
+        "low": 81054136386.21101
+      },
+      "conditional_range": null,
+      "per_share_range": null,
+      "case_count": 3,
+      "blockers": [
+        "Financiación no evaluable: falta deuda financiera total; rango solo diagnóstico",
+        "Caja excedente/restricciones y reserva operativa no acreditadas",
+        "Valor/tributación y carácter no operativo de inversiones",
+        "Deuda de mercado, inclusión de leases, minoritarios y otros derechos",
+        "Acciones puntuales/dilución futura y equivalencia de clases/ADR"
+      ],
+      "actionable": false
+    },
+    {
+      "ticker": "SHW",
+      "research_state": "completed",
+      "snapshot_id": "f8f849d5b65a19b9e3b7035c654b5f6e8d98dafaa0de93e3f3f2922665a4dda6",
+      "framework": "fcff",
+      "status": "blocked",
+      "currency": "USD",
+      "ordinary_per_listed_unit": 1.0,
+      "balance_date": "2026-09-30",
+      "price": {
+        "as_of": "2026-11-23",
+        "currency": "USD",
+        "kind": "dated_market_quote_not_official_financial_statement",
+        "live_verified": false,
+        "price_usd": 347.69,
+        "sha256": "b0ad195ffe1f5de93d700467b0c95f0c7b7ebbd6a1e60e4859301ef480ece9b4",
+        "source": "https://query1.finance.yahoo.com/v8/finance/chart/SHW?range=1mo&interval=1d",
+        "timestamp": 1795449123
+      },
+      "diagnostic_range": null,
+      "conditional_range": null,
+      "per_share_range": null,
+      "case_count": 0,
+      "blockers": [
+        "Identidad del balance no verificada",
+        "Caja excedente/restricciones y reserva operativa no acreditadas",
+        "Valor/tributación y carácter no operativo de inversiones",
+        "Deuda de mercado, inclusión de leases, minoritarios y otros derechos",
+        "Acciones puntuales/dilución futura y equivalencia de clases/ADR"
+      ],
+      "actionable": false
+    },
+    {
+      "ticker": "TSM",
+      "research_state": "completed",
+      "snapshot_id": "b8ab1e97dfb34f98dde75ba6c5c6183fc591f9580b85173e3089845a98041aa6",
+      "framework": "fcff",
+      "status": "blocked",
+      "currency": "TWD",
+      "ordinary_per_listed_unit": 5.0,
+      "balance_date": "2026-09-30",
+      "price": {
+        "as_of": "2026-11-23",
+        "currency": "USD",
+        "kind": "dated_market_quote_not_official_financial_statement",
+        "live_verified": false,
+        "price_usd": 368.4,
+        "sha256": "ac634c86eeaabd867361f57cc915505bc5041bc34bca8216aad3441db4ef6802",
+        "source": "https://query1.finance.yahoo.com/v8/finance/chart/TSM?range=1mo&interval=1d",
+        "timestamp": 1795449284
+      },
+      "diagnostic_range": null,
+      "conditional_range": null,
+      "per_share_range": null,
+      "case_count": 0,
+      "blockers": [
+        "Sin perfil de descuento fechado para moneda TWD; no se aplica Rf USD a flujos nativos",
+        "Caja excedente/restricciones y reserva operativa no acreditadas",
+        "Valor/tributación y carácter no operativo de inversiones",
+        "Deuda de mercado, inclusión de leases, minoritarios y otros derechos",
+        "Acciones puntuales/dilución futura y equivalencia de clases/ADR"
+      ],
+      "actionable": false
+    },
+    {
+      "ticker": "UPS",
+      "research_state": "completed",
+      "snapshot_id": "e71084cbbb861ef13d4affe16ffbcf6a3e795828c3e2bc2493af896f090c96b7",
+      "framework": "fcff",
+      "status": "blocked",
+      "currency": "USD",
+      "ordinary_per_listed_unit": 1.0,
+      "balance_date": "2026-09-30",
+      "price": {
+        "as_of": "2026-11-23",
+        "currency": "USD",
+        "kind": "dated_market_quote_not_official_financial_statement",
+        "live_verified": false,
+        "price_usd": 108.285,
+        "sha256": "87e325562c0241c8c7015b775e5f31be36e0f849b29b468317d63c3404db158d",
+        "source": "https://query1.finance.yahoo.com/v8/finance/chart/UPS?range=1mo&interval=1d",
+        "timestamp": 1795449090
+      },
+      "diagnostic_range": null,
+      "conditional_range": null,
+      "per_share_range": null,
+      "case_count": 0,
+      "blockers": [
+        "Identidad del balance no verificada",
+        "Sin referencia sectorial de riesgo/intensidad para SIC oficial; no se usa beta semiconductor por defecto",
+        "Caja excedente/restricciones y reserva operativa no acreditadas",
+        "Valor/tributación y carácter no operativo de inversiones",
+        "Deuda de mercado, inclusión de leases, minoritarios y otros derechos",
+        "Acciones puntuales/dilución futura y equivalencia de clases/ADR"
+      ],
+      "actionable": false
+    },
+    {
+      "ticker": "XOM",
+      "research_state": "completed",
+      "snapshot_id": "a2d8498d761fccd94d47fcfbc1fdb9094faa5ca9d4e2fa4a35006b92ff77914b",
+      "framework": "normalized_fcff",
+      "status": "blocked",
+      "currency": "USD",
+      "ordinary_per_listed_unit": 1.0,
+      "balance_date": "2026-09-30",
+      "price": {
+        "as_of": "2026-11-23",
+        "currency": "USD",
+        "kind": "dated_market_quote_not_official_financial_statement",
+        "live_verified": false,
+        "price_usd": 157.97,
+        "sha256": "f49ea3d85bea345aefe4caaef74465e33272e715c434c31e7c276365607972d2",
+        "source": "https://query1.finance.yahoo.com/v8/finance/chart/XOM?range=1mo&interval=1d",
+        "timestamp": 1795448557
+      },
+      "diagnostic_range": null,
+      "conditional_range": null,
+      "per_share_range": null,
+      "case_count": 0,
+      "blockers": [
+        "TTM fiscal común no reconstruible",
+        "Caja excedente/restricciones y reserva operativa no acreditadas",
+        "Valor/tributación y carácter no operativo de inversiones",
+        "Deuda de mercado, inclusión de leases, minoritarios y otros derechos",
+        "Acciones puntuales/dilución futura y equivalencia de clases/ADR"
+      ],
+      "actionable": false
+    }
+  ]
+}
