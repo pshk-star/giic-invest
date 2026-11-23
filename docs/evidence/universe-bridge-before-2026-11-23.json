@@ -1,0 +1,220 @@
+{
+  "commit": "e766eb8",
+  "records": [
+    {
+      "ticker": "AAPL",
+      "status": "diagnostic_only",
+      "per_share_admissible": false
+    },
+    {
+      "ticker": "ABBV",
+      "status": "blocked",
+      "per_share_admissible": false
+    },
+    {
+      "ticker": "ADBE",
+      "status": "diagnostic_only",
+      "per_share_admissible": false
+    },
+    {
+      "ticker": "ALL",
+      "status": "diagnostic_only",
+      "per_share_admissible": false
+    },
+    {
+      "ticker": "AMGN",
+      "status": "blocked",
+      "per_share_admissible": false
+    },
+    {
+      "ticker": "AMT",
+      "status": "blocked",
+      "per_share_admissible": false
+    },
+    {
+      "ticker": "AMZN",
+      "status": "blocked",
+      "per_share_admissible": false
+    },
+    {
+      "ticker": "ASML",
+      "status": "blocked",
+      "per_share_admissible": false
+    },
+    {
+      "ticker": "CAT",
+      "status": "diagnostic_only",
+      "per_share_admissible": false
+    },
+    {
+      "ticker": "CL",
+      "status": "diagnostic_only",
+      "per_share_admissible": false
+    },
+    {
+      "ticker": "COP",
+      "status": "blocked",
+      "per_share_admissible": false
+    },
+    {
+      "ticker": "COST",
+      "status": "diagnostic_only",
+      "per_share_admissible": false
+    },
+    {
+      "ticker": "CVX",
+      "status": "blocked",
+      "per_share_admissible": false
+    },
+    {
+      "ticker": "DUK",
+      "status": "blocked",
+      "per_share_admissible": false
+    },
+    {
+      "ticker": "EOG",
+      "status": "blocked",
+      "per_share_admissible": false
+    },
+    {
+      "ticker": "FCX",
+      "status": "diagnostic_only",
+      "per_share_admissible": false
+    },
+    {
+      "ticker": "GE",
+      "status": "blocked",
+      "per_share_admissible": false
+    },
+    {
+      "ticker": "GOOGL",
+      "status": "diagnostic_only",
+      "per_share_admissible": false
+    },
+    {
+      "ticker": "HD",
+      "status": "diagnostic_only",
+      "per_share_admissible": false
+    },
+    {
+      "ticker": "INTC",
+      "status": "blocked",
+      "per_share_admissible": false
+    },
+    {
+      "ticker": "JNJ",
+      "status": "blocked",
+      "per_share_admissible": false
+    },
+    {
+      "ticker": "JPM",
+      "status": "diagnostic_only",
+      "per_share_admissible": false
+    },
+    {
+      "ticker": "KO",
+      "status": "blocked",
+      "per_share_admissible": false
+    },
+    {
+      "ticker": "LLY",
+      "status": "blocked",
+      "per_share_admissible": false
+    },
+    {
+      "ticker": "LMT",
+      "status": "diagnostic_only",
+      "per_share_admissible": false
+    },
+    {
+      "ticker": "LOW",
+      "status": "diagnostic_only",
+      "per_share_admissible": false
+    },
+    {
+      "ticker": "MCD",
+      "status": "blocked",
+      "per_share_admissible": false
+    },
+    {
+      "ticker": "META",
+      "status": "diagnostic_only",
+      "per_share_admissible": false
+    },
+    {
+      "ticker": "MRK",
+      "status": "blocked",
+      "per_share_admissible": false
+    },
+    {
+      "ticker": "MSFT",
+      "status": "diagnostic_only",
+      "per_share_admissible": false
+    },
+    {
+      "ticker": "NEE",
+      "status": "diagnostic_only",
+      "per_share_admissible": false
+    },
+    {
+      "ticker": "NFLX",
+      "status": "blocked",
+      "per_share_admissible": false
+    },
+    {
+      "ticker": "NVDA",
+      "status": "blocked",
+      "per_share_admissible": false
+    },
+    {
+      "ticker": "O",
+      "status": "blocked",
+      "per_share_admissible": false
+    },
+    {
+      "ticker": "PEP",
+      "status": "diagnostic_only",
+      "per_share_admissible": false
+    },
+    {
+      "ticker": "PFE",
+      "status": "diagnostic_only",
+      "per_share_admissible": false
+    },
+    {
+      "ticker": "PG",
+      "status": "diagnostic_only",
+      "per_share_admissible": false
+    },
+    {
+      "ticker": "PLD",
+      "status": "blocked",
+      "per_share_admissible": false
+    },
+    {
+      "ticker": "RTX",
+      "status": "diagnostic_only",
+      "per_share_admissible": false
+    },
+    {
+      "ticker": "SHW",
+      "status": "blocked",
+      "per_share_admissible": false
+    },
+    {
+      "ticker": "TSM",
+      "status": "blocked",
+      "per_share_admissible": false
+    },
+    {
+      "ticker": "UPS",
+      "status": "blocked",
+      "per_share_admissible": false
+    },
+    {
+      "ticker": "XOM",
+      "status": "blocked",
+      "per_share_admissible": false
+    }
+  ]
+}
