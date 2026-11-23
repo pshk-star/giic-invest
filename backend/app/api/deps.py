@@ -18,7 +18,7 @@ _provider_cache: dict[str, MarketDataProvider] = {}
 
 
 def get_market_provider() -> MarketDataProvider:
-    """Devuelve el proveedor configurado. Cae a 'sample' si el real no tiene clave."""
+    """Devuelve el proveedor explícito; un fallo real nunca se sustituye por sample."""
     s = get_settings()
     key = s.data_provider
     if key in _provider_cache:
@@ -26,7 +26,7 @@ def get_market_provider() -> MarketDataProvider:
     try:
         provider = get_provider(s.data_provider, **s.provider_kwargs())
     except Exception:
-        provider = get_provider("sample")  # arranque sin claves => datos de EJEMPLO
+        raise HTTPException(503,"El proveedor solicitado no está disponible; no se sustituyen datos por ejemplos") from None
     _provider_cache[key] = provider
     return provider
 

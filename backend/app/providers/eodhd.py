@@ -10,7 +10,10 @@ muestra como fuente no disponible; no se rellena con datos ficticios).
 """
 from __future__ import annotations
 
-from datetime import date
+from datetime import date,datetime,timezone
+import math,os
+from pathlib import Path
+from urllib.parse import urlencode
 from typing import Dict, List, Optional
 
 import pandas as pd
@@ -29,7 +32,7 @@ def _num(d: dict, *keys):
             continue
         try:
             f = float(v)
-            if f == f:  # no NaN
+            if math.isfinite(f) and not isinstance(v,bool):
                 return f
         except (TypeError, ValueError):
             continue
@@ -43,22 +46,21 @@ class EODHDProvider(MarketDataProvider):
     def __init__(self, api_key: str = "", default_exchange: str = "US", timeout: float = 20.0):
         if not api_key:
             raise ValueError("EODHDProvider requiere api_key (configura EODHD_API_KEY).")
-        import httpx  # import diferido: solo necesario para proveedores reales
-        self._httpx = httpx
         self.api_key = api_key
         self.default_exchange = default_exchange
-        self._client = httpx.Client(timeout=timeout)
+        from app.research.eodhd_pipeline import WorkspaceEodhd
+        self._guarded=WorkspaceEodhd(os.getenv('GIIC_EODHD_CACHE_DIR',str(Path(__file__).resolve().parents[4]/'giic-eodhd-cache')),api_key)
 
     # ---- helpers -------------------------------------------------------------
     def _sym(self, ticker: str) -> str:
         return ticker if "." in ticker else f"{ticker}.{self.default_exchange}"
 
     def _get(self, path: str, **params) -> object:
-        params["api_token"] = self.api_key
-        params.setdefault("fmt", "json")
-        r = self._client.get(f"{BASE}/{path}", params=params)
-        r.raise_for_status()
-        return r.json()
+        params.pop('fmt',None)
+        if any(k not in ('from','to') for k in params):raise ValueError('Unsupported EODHD query')
+        query='?'+urlencode(params) if params else ''
+        cost=10 if path.startswith('fundamentals/') else 1
+        return self._guarded.document(path+query,cost=cost,ttl=12*3600 if cost==10 else 3600)[0]
 
     # ---- interfaz ------------------------------------------------------------
     def get_quotes(self, tickers: List[str]) -> Dict[str, Quote]:
@@ -68,11 +70,16 @@ class EODHDProvider(MarketDataProvider):
                 data = self._get(f"real-time/{self._sym(t)}")
             except Exception:
                 continue
-            price = _num(data or {}, "close", "previousClose")
-            if price is None:
+            price = _num(data or {}, "close")
+            if price is None or price<=0:
                 continue
-            out[t] = Quote(ticker=t, price=price, as_of=date.today(),
-                           currency="USD", is_sample=False)
+            currency=(data or {}).get('currency')
+            if not currency and self._sym(t).endswith('.US'):currency='USD'
+            stamp=(data or {}).get('timestamp')
+            try:day=datetime.fromtimestamp(float(stamp),timezone.utc).date()
+            except (TypeError,ValueError,OverflowError):continue
+            if not currency or day>date.today():continue
+            out[t] = Quote(ticker=t,price=price,as_of=day,currency=currency,is_sample=False)
         return out
 
     def get_price_history(self, ticker, start: Optional[date] = None, end: Optional[date] = None) -> pd.Series:
@@ -160,7 +167,7 @@ class EODHDProvider(MarketDataProvider):
                 continue
             try:
                 data = self._get(f"real-time/{c}{base}.FOREX")
-                rate = _num(data or {}, "close", "previousClose")
+                rate = _num(data or {}, "close")
                 if rate:
                     out[c] = rate
             except Exception:

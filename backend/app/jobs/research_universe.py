@@ -33,7 +33,7 @@ def encode(value):return json.dumps(value,sort_keys=True,separators=(',',':'),al
 
 def failure(ticker,as_of,message):
     return {'schema_version':'valuation-assessment-v1','engine_version':VERSION,'as_of':as_of,'ticker':ticker,
-        'status':'failed','currency':None,'methodology':{'method':'diagnostic','framework':'not_valuable','reason':message,'factor_family':'specialized'},
+        'valuation_level':'diagnostic','status':'failed','currency':None,'methodology':{'method':'diagnostic','framework':'not_valuable','reason':message,'factor_family':'specialized'},
         'price':None,'quote_usable':False,'quality':{},'cases':{},'conditional_range':None,'diagnostic_range':None,
         'per_share_range':None,'margin_of_safety_conditional':None,'blocking_reasons':[message],
         'risks':['Fallo de investigación: un snapshot anterior no conserva automáticamente valor actual.'],
@@ -109,6 +109,10 @@ def process_batch(bid,limit=None,client_factory=None):
         if not batch:raise KeyError(bid)
         kind=json.loads(batch.requested_json)['kind'];tickers=json.loads(batch.requested_json)['tickers'];as_of=batch.as_of;force=bool(batch.force)
     profile=capital_profile()
+    eod_session=None
+    if kind=='research_eodhd':
+        from app.research.eodhd_pipeline import WorkspaceEodhd
+        eod_session=WorkspaceEodhd(os.getenv('GIIC_EODHD_CACHE_DIR',str(ROOT.parent/'giic-eodhd-cache')),get_settings().eodhd_api_key)
     for ticker in tickers:
         if limit is not None and processed>=limit:break
         now=time.time();lease=now+900
@@ -127,11 +131,16 @@ def process_batch(bid,limit=None,client_factory=None):
             except Exception as exc:previous_error=exc
         processed+=1
         http=None
+        eod_start=(eod_session.network_requests,eod_session.cache_hits,len(eod_session.receipts),eod_session.weighted_reserved) if eod_session else (0,0,0,0)
         try:
             if previous_error:raise previous_error
             http=(client_factory() if client_factory else OfficialHTTP(os.getenv('GIIC_RESEARCH_CACHE_DIR',str(ROOT.parent/'giic-universe-cache')),force=force))
-            if kind=='research_reconciliation':
+            if kind in ('research_reconciliation','research_eodhd'):
                 payload,assessment,docs=reconcile_stored(previous,profile,as_of)
+                if eod_session is not None:
+                    from app.research.eodhd_pipeline import enrich
+                    payload,extra_docs=enrich(payload,eod_session,as_of);docs.update(extra_docs)
+                    assessment=assess(payload,profile,as_of)
             else:payload,assessment,docs=investigate(ticker,http,profile,as_of,previous)
             encoded=encode(payload);sid=hashlib.sha256(encoded.encode()).hexdigest()
             card=summary(ticker,sid,payload,assessment)
@@ -147,8 +156,10 @@ def process_batch(bid,limit=None,client_factory=None):
                 db.flush()
                 entry.snapshot_id=sid;entry.assessment_json=encode(assessment);entry.catalog_json=encode(card);entry.status='completed';entry.updated_at=datetime.now(timezone.utc)
                 task.status='completed';task.lease_until=None;task.result_json=encode({'snapshot_id':sid,'valuation_status':assessment['status'],
-                    'method':assessment['methodology']['method'],'network_requests':http.network_requests,'cache_hits':http.cache_hits,
-                    'reused_snapshot':reused,'source_receipts':http.receipts})
+                    'method':assessment['methodology']['method'],'network_requests':http.network_requests+(eod_session.network_requests-eod_start[0] if eod_session else 0),'cache_hits':http.cache_hits+(eod_session.cache_hits-eod_start[1] if eod_session else 0),
+                    'eodhd_network_requests':eod_session.network_requests-eod_start[0] if eod_session else 0,
+                    'eodhd_weighted_reserved':eod_session.weighted_reserved-eod_start[3] if eod_session else 0,
+                    'reused_snapshot':reused,'source_receipts':http.receipts+(eod_session.receipts[eod_start[2]:] if eod_session else [])})
         except Exception as exc:
             message=type(exc).__name__+': '+str(exc)[:800];assessment=failure(ticker,as_of,message)
             with SessionLocal.begin() as db:
@@ -210,16 +221,16 @@ def kick_worker():
 
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--tickers',nargs='*');p.add_argument('--universe',action='store_true')
-    p.add_argument('--resume');p.add_argument('--force',action='store_true');p.add_argument('--limit',type=int);p.add_argument('--queue-only',action='store_true');p.add_argument('--import-stored',action='store_true');p.add_argument('--reassess-stored',action='store_true');p.add_argument('--reconcile-stored',action='store_true')
+    p.add_argument('--resume');p.add_argument('--force',action='store_true');p.add_argument('--limit',type=int);p.add_argument('--queue-only',action='store_true');p.add_argument('--import-stored',action='store_true');p.add_argument('--reassess-stored',action='store_true');p.add_argument('--reconcile-stored',action='store_true');p.add_argument('--eodhd-stored',action='store_true')
     a=p.parse_args();local_only();init_db()
     from app.jobs.financial_research_run import immutable_tables
     immutable_tables()
-    if a.reconcile_stored:
+    if a.reconcile_stored or a.eodhd_stored:
         with SessionLocal() as db:
             selected=list(db.scalars(select(ResearchUniverseEntryRow.ticker).where(ResearchUniverseEntryRow.status=='completed').order_by(ResearchUniverseEntryRow.ticker)))
         chosen=a.tickers or selected
         if any(t not in selected for t in chosen):raise ValueError('Reconciliation only accepts existing completed research; cannot expand universe')
-        bid=enqueue(chosen,kind='research_reconciliation')
+        bid=enqueue(chosen,kind='research_eodhd' if a.eodhd_stored else 'research_reconciliation')
         print(json.dumps(process_batch(bid,a.limit),ensure_ascii=False,indent=2));return
     if a.import_stored or a.reassess_stored:print(json.dumps(batch_status(import_stored(a.reassess_stored)),default=str));return
     tickers=json.loads(Path(__file__).with_name('valuation_universe.json').read_text())['tickers'] if a.universe else a.tickers

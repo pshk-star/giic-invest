@@ -82,6 +82,11 @@ CONCEPTS = {
     'operating_leases_noncurrent':['OperatingLeaseLiabilityNoncurrent'],
     'minorities':['MinorityInterest','NoncontrollingInterests'],
     'preferred_equity':['PreferredStockCarryingValue','PreferredStockIncludingAdditionalPaidInCapitalNetOfDiscount'],
+    'common_paid_in_capital':['CommonStocksIncludingAdditionalPaidInCapital'],
+    'retained_earnings':['RetainedEarningsAccumulatedDeficit'],
+    'aoci':['AccumulatedOtherComprehensiveIncomeLossNetOfTax'],
+    'other_liabilities_current':['OtherLiabilitiesCurrent'],
+    'other_liabilities_noncurrent':['OtherLiabilitiesNoncurrent'],
     'shares_balance':['CommonStockSharesOutstanding','NumberOfSharesOutstanding'],
 }
 
@@ -226,6 +231,37 @@ def build_structure(payload, documents):
     known['cash_reconciliation']={'cash_separately_reported':cash,'cash_including_restricted':included,
         'restricted_difference':included-cash if cash is not None and included is not None and included>=cash else None,
         'definition':'Difference of two reported scopes; not proof that all cash is available or excess.'}
+    # Dated grant envelopes are supplemental evidence, not EPS averages. Prefer a
+    # true consolidated total; otherwise retain only non-overlapping award types.
+    award_names={'nonvested':['ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsNonvestedNumber',
+        'ShareBasedCompensationArrangementByShareBasedPaymentAwardNonOptionEquityInstrumentsOutstandingNumber'],
+        'available':['ShareBasedCompensationArrangementByShareBasedPaymentAwardNumberOfSharesAvailableForGrant']}
+    awards={}
+    for kind,names in award_names.items():
+        candidates=[r for r in rows if r['concept'].split(':')[-1] in names and r['unit']=='shares' and r['period_end']<=end
+            and (date.fromisoformat(end)-date.fromisoformat(r['period_end'])).days<=185
+            and set(r['dimensions'])<= {'us-gaap:AwardTypeAxis'}]
+        latest=max((r['period_end'] for r in candidates),default=None);candidates=[r for r in candidates if r['period_end']==latest]
+        if any(not r['dimensions'] for r in candidates):candidates=[r for r in candidates if not r['dimensions']]
+        grouped={}
+        for r in candidates:grouped.setdefault(tuple(sorted(r['dimensions'].items())),[]).append(r)
+        if grouped and all(len({r['value'] for r in items})==1 for items in grouped.values()):
+            chosen=[items[0] for items in grouped.values()];awards[kind]={'value':sum(r['value'] for r in chosen),'unit':'shares','period_end':latest,'components':chosen,
+                'status':'observed_envelope_not_current_fully_diluted_count'}
+    known['award_envelope']=awards
+    # Exact FY + YTD - prior YTD for noncash lease CAPEX; no quarterly/YTD mix.
+    periods=(ledger.get('ttm') or {}).get('source_periods')
+    if periods is None and ledger.get('ttm'):periods={'annual':[ledger['ttm']['start'],ledger['ttm']['end']]}
+    lease_inputs={}
+    for name,(start,finish) in (periods or {}).items():
+        candidates=[r for r in rows if r['concept']=='us-gaap:RightOfUseAssetObtainedInExchangeForFinanceLeaseLiability' and not r['dimensions']
+            and r['period_start']==start and r['period_end']==finish and r['unit']==ccy]
+        if len({r['value'] for r in candidates})==1:lease_inputs[name]=candidates[0]
+    addition=None
+    if set(lease_inputs)=={'annual','current','previous'}:addition=lease_inputs['annual']['value']+lease_inputs['current']['value']-lease_inputs['previous']['value']
+    elif set(lease_inputs)=={'annual'} and len(periods or {})==1:addition=lease_inputs['annual']['value']
+    known['finance_lease_additions_ttm']={'value':addition,'inputs':lease_inputs,'unit':ccy,
+        'definition':'Noncash finance-lease additions; FY + current YTD - prior YTD, same fiscal periods'}
     return known
 
 

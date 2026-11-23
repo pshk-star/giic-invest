@@ -20,6 +20,7 @@ en el registro; manejo de errores que nunca filtra la clave (URLs redactadas).
 from __future__ import annotations
 
 import os
+import math
 import re
 from typing import Dict, List, Optional
 
@@ -50,11 +51,12 @@ def _redact(s):
 def _num(d, keys):
     for k in keys:
         v = (d or {}).get(k)
-        if isinstance(v, (int, float)):
+        if isinstance(v, (int, float)) and not isinstance(v,bool) and math.isfinite(v):
             return float(v)
         if isinstance(v, str):
             try:
-                return float(v)
+                value=float(v)
+                if math.isfinite(value):return value
             except ValueError:
                 pass
     return None
@@ -72,11 +74,11 @@ def extract_eodhd(obj: dict) -> dict:
              "operating_income": _num(irow, ["operatingIncome"]),
              "ocf": _num(crow, ["totalCashFromOperatingActivities"]),
              "capex": _num(crow, ["capitalExpenditures"]),
-             "cash": _num(brow, ["cashAndEquivalents", "cash", "cashAndShortTermInvestments"])}
+             "cash": _num(brow, ["cashAndEquivalents", "cash"])}
         td = _num(brow, ["shortLongTermDebtTotal"])
         if td is None:
             lt = _num(brow, ["longTermDebt"]); st = _num(brow, ["shortTermDebt", "shortLongTermDebt"])
-            td = (lt or 0) + (st or 0) if (lt is not None or st is not None) else None
+            td = lt + st if (lt is not None and st is not None) else None
         f["total_debt"] = td
         # FCF: sólo si ambos del mismo período; nunca se fabrica con uno faltante (regla 6).
         fcf = _num(crow, ["freeCashFlow"])
@@ -148,11 +150,11 @@ def eodhd_annual_series_full(obj: dict) -> dict:
         put("dna", period, _num(crow, ["depreciation", "depreciationAndAmortization"]))
         put("wc_change", period, _num(crow, ["changeInWorkingCapital"]))
         put("sbc", period, _num(crow, ["stockBasedCompensation"]))
-        put("cash", period, _num(brow, ["cashAndEquivalents", "cash", "cashAndShortTermInvestments"]))
+        put("cash", period, _num(brow, ["cashAndEquivalents", "cash"]))
         td = _num(brow, ["shortLongTermDebtTotal"])
         if td is None:
             lt = _num(brow, ["longTermDebt"]); st = _num(brow, ["shortTermDebt", "shortLongTermDebt"])
-            td = (lt or 0) + (st or 0) if (lt is not None or st is not None) else None
+            td = lt + st if (lt is not None and st is not None) else None
         put("total_debt", period, td)
         put("shares", period, _num(brow, ["commonStockSharesOutstanding"]))
         # balance adicional para capital invertido (motor v2): equity, goodwill, intangibles.
@@ -186,17 +188,17 @@ class EodhdFundamentalsConnector:
         return bool(self._key)
 
     def _get(self, symbol):
-        import httpx
-        if self._client is None:
-            self._client = httpx.Client(timeout=self._timeout, headers={"User-Agent": "giic-eodhd"})
-        url = f"{EODHD_BASE}/fundamentals/{symbol}?api_token={self._key}&fmt=json"
-        try:
-            r = self._client.get(url)
-            if r.status_code != 200:
-                return None
-            return r.json()
-        except Exception:
-            return None
+        # Shared guarded transport: no auth-bearing URL in httpx logs/errors,
+        # persistent cache and the same weighted base-quota ceiling as Research.
+        if not self._key:return None
+        from pathlib import Path
+        from app.research.eodhd_pipeline import WorkspaceEodhd,ProviderUnavailable
+        transport=getattr(self,'_workspace_transport',None)
+        if transport is None:
+            transport=WorkspaceEodhd(os.getenv('GIIC_EODHD_CACHE_DIR',str(Path(__file__).resolve().parents[5]/'giic-eodhd-cache')),self._key)
+            self._workspace_transport=transport
+        try:return transport.document('fundamentals/'+symbol,cost=10,ttl=12*3600)[0]
+        except ProviderUnavailable:return None
 
     def _resolve(self, ticker):
         syms, adr = EODHD_SYMBOLS.get(ticker.upper(), ([f"{ticker.upper()}.US"], 1))

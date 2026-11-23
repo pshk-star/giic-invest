@@ -37,15 +37,33 @@ class ResearchBatchInput(BaseModel):
     model_config=ConfigDict(extra='forbid')
     tickers:list[str]=Field(min_length=1,max_length=1000)
     force:bool=Field(default=False,strict=True)
+    provider:Literal['official','eodhd']='official'
 
 
 @router.post('/research-batches')
-def start_research(data:ResearchBatchInput):
+def start_research(data:ResearchBatchInput,db:Session=Depends(get_db)):
     local_write_only()
     from ..jobs.research_universe import enqueue,kick_worker,batch_status
-    try:bid=enqueue(data.tickers,force=data.force)
+    if data.provider=='eodhd':
+        existing=set(db.scalars(select(ResearchUniverseEntryRow.ticker).where(ResearchUniverseEntryRow.status=='completed')))
+        if any(t.strip().upper() not in existing for t in data.tickers):raise HTTPException(422,'EODHD initial integration is restricted to existing completed research')
+    try:bid=enqueue(data.tickers,force=data.force,kind='research_eodhd' if data.provider=='eodhd' else 'research_partial')
     except ValueError as e:raise HTTPException(422,str(e)) from e
     kick_worker();return batch_status(bid)
+
+
+@router.get('/providers/eodhd')
+def eodhd_status(db:Session=Depends(get_db)):
+    local_write_only()
+    statuses={};companies=0;fields=0
+    for entry in db.scalars(select(ResearchUniverseEntryRow)):
+        if not entry.assessment_json:continue
+        p=(json.loads(entry.assessment_json).get('provider_eodhd') or {})
+        state=p.get('status','not_attempted');statuses[state]=statuses.get(state,0)+1
+        if state in ('received','quarantined'):companies+=1;fields+=(p.get('coverage') or {}).get('received_fields',0)
+    return {'configured':bool(get_settings().eodhd_api_key),'provider':'eodhd_fundamentals','companies_received':companies,
+        'received_fields':fields,'statuses':statuses,'endpoint_policy':'base plan only; 500 weighted calls/day local ceiling; fundamentals 10, EOD 1; no extraLimit',
+        'blocker':None if get_settings().eodhd_api_key else 'EODHD_API_KEY missing in secure backend configuration','actionable':False}
 
 
 @router.get('/research-batches/{bid}')
@@ -157,12 +175,23 @@ def context(db, user):
 
 @router.get("/catalog")
 def get_catalog(db: Session = Depends(get_db),search:str='',limit:int=Query(100,ge=1,le=200),offset:int=Query(0,ge=0),
-                min_fcf_margin:float|None=None,positive_cfo:bool=False):
+                min_fcf_margin:float|None=None,positive_cfo:bool=False,market:str='',sector:str='',methodology:str='',
+                valuation_level:Literal['','diagnostic','estimated','validated']='',min_mos:float|None=None,min_evidence_coverage:float|None=Query(None,ge=0,le=1)):
     all_rows=catalog(db)
     rows=[r for r in all_rows if search.lower() in (r['ticker']+' '+r['issuer']['name']).lower()
         and (not positive_cfo or r.get('cfo') is not None and r['cfo']>0)
         and (min_fcf_margin is None or r['factors'].get('fcf_margin') is not None and r['factors']['fcf_margin']>=min_fcf_margin)]
+    def admitted(r):
+        a=r.get('assessment') or {};e=a.get('estimated_valuation') or {};quality=a.get('evidence_quality') or {}
+        return ((not market or market.lower() in str(a.get('market','')).lower())
+            and (not sector or sector.lower() in str(a.get('sector','')).lower())
+            and (not methodology or methodology==(a.get('methodology') or {}).get('framework'))
+            and (not valuation_level or valuation_level==a.get('valuation_level','diagnostic'))
+            and (min_mos is None or e.get('admissible') and e.get('margin_of_safety_conditional') is not None and e['margin_of_safety_conditional']>=min_mos)
+            and (min_evidence_coverage is None or quality.get('coverage_fraction',0)>=min_evidence_coverage))
+    rows=[r for r in rows if admitted(r)]
     return {
+        "valuation_levels":{level:sum(r.get('assessment',{}).get('valuation_level','diagnostic')==level for r in all_rows if r.get('snapshot_id')) for level in ('diagnostic','estimated','validated')},
         "companies": rows[offset:offset+limit],"total":len(rows),"universe_size":len(all_rows),"offset":offset,"limit":limit,
         "has_more":offset+limit<len(rows),"conditional_business_ranges":sum(bool(r.get('assessment',{}).get('conditional_range')) for r in all_rows),
         "documented_companies":sum(bool(r.get('snapshot_id')) for r in all_rows),

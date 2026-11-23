@@ -11,14 +11,16 @@ from .currency_capital import select_currency,native_fx,market_equity_native
 from .capital_structure import bridge_analysis, diluted_shares
 from .valuation_math import capital_cost,discount_fcff,forward_reinvestment,residual_income,equity_bridge
 
-VERSION='universe-financial-v2-capital-bridge'
+VERSION='universe-financial-v3-provider-levels'
 
 def compact(assessment):
     keys=['schema_version','engine_version','as_of','ticker','status','currency','methodology','identity','price','quote_usable','quality','capital_dates',
-        'conditional_range','diagnostic_range','per_share_range','margin_of_safety_conditional','blocking_reasons','risks','actionable','methodology_validated','fair_value_validated']
+        'conditional_range','diagnostic_range','per_share_range','margin_of_safety_conditional','blocking_reasons','risks','actionable','methodology_validated','fair_value_validated','provider_eodhd','valuation_level','estimated_valuation','evidence_quality','market','sector','native_fx_date']
     out={k:assessment.get(k) for k in keys}
     if assessment.get('capital_reference'):
         cp=assessment['capital_reference'];out['capital_dates']={k:cp[k]['date'] for k in ['risk_free','erp','asset_beta']}
+    if out.get('estimated_valuation'):
+        e=out['estimated_valuation'];out['estimated_valuation']={k:e.get(k) for k in ('level','admissible','fair_value_estimated','range','margin_of_safety_conditional','upside_conditional','evidence_quality','blocking_reasons','valuation_as_of','financial_closing')}
     return out
 
 def current_assessment(assessment,state,published_at,now=None):
@@ -34,14 +36,21 @@ def current_assessment(assessment,state,published_at,now=None):
     cp=a.get('capital_reference') or {};dates=a.get('capital_dates') or {k:v.get('date') for k,v in cp.items() if isinstance(v,dict)}
     if dates.get('risk_free') and not 0<=age(day,dates['risk_free'])<=7:reason='Referencia libre de riesgo no vigente';a['status']='stale'
     if dates.get('erp') and not 0<=age(day,dates['erp'])<=45:reason='Prima de riesgo no vigente';a['status']='stale'
+    if a.get('currency')!='USD' and a.get('native_fx_date') and not 0<=age(day,a['native_fx_date'])<=7:reason='FX nativo/USD no vigente';a['status']='stale'
     if reason:
         for key in ['conditional_range','per_share_range','margin_of_safety_conditional']:a[key]=None
         if a.get('bridge'):
             a['bridge']['equity_range']=None;a['bridge']['per_listed_unit_usd']=None
         a['blocking_reasons']=[reason]+a.get('blocking_reasons',[])
+        if a.get('estimated_valuation'):
+            a['estimated_valuation'].update(admissible=False,level='diagnostic',fair_value_estimated=None,range=None,margin_of_safety_conditional=None,upside_conditional=None)
+            a['estimated_valuation']['blocking_reasons']=[{'code':'publication_or_inputs_stale','reason':reason,'remedy':'Actualizar publicación, estados y referencias antes de comparar con mercado'}]+a['estimated_valuation'].get('blocking_reasons',[])
+            a['valuation_level']='diagnostic'
     quote=a.get('price') or {};pa=age(day,quote.get('as_of'))
     a['quote_usable']=bool(quote.get('price_usd') is not None and quote['price_usd']>0 and pa is not None and 0<=pa<=7)
-    if not a['quote_usable']:a['margin_of_safety_conditional']=None
+    if not a['quote_usable']:
+        a['margin_of_safety_conditional']=None
+        if a.get('estimated_valuation'):a['estimated_valuation'].update(margin_of_safety_conditional=None,upside_conditional=None)
     q['price_age_days']=pa;a['quality']=q
     return a
 
@@ -53,7 +62,9 @@ def percentile(values,p):
 
 
 def assess(payload,capital,as_of,identity=None):
-    l=payload['financial_ledger'];capital=select_currency(capital or {},l['currency']);issuer=payload.get('issuer',{});method=select_method(issuer,l)
+    provider=payload.get('provider_eodhd') or {}
+    l=payload.get('effective_financial_ledger') if provider.get('status')=='received' else None
+    l=l or payload['financial_ledger'];capital=select_currency(capital or {},l['currency']);issuer=payload.get('issuer',{});method=select_method(issuer,l)
     b=l['balance']['metrics'];m=(l.get('ttm') or {}).get('metrics',{});history=l['annual_history']
     identity=identity or payload.get('listing_identity') or {'ordinary_per_listed_unit':l['shares']['ordinary_per_listed_unit'],
         'verified':l['shares'].get('ratio_evidence',{}).get('value') is not None,'reason':'Metadatos anteriores; verificar evidencia de unidad cotizada'}
@@ -88,7 +99,8 @@ def assess(payload,capital,as_of,identity=None):
         'quality':{'balance_date':l['balance']['period_end'],'balance_age_days':days,'price_age_days':price_age,
             'annual_periods':len(history),'ttm_start':(l.get('ttm') or {}).get('start'),'ttm_end':(l.get('ttm') or {}).get('end'),
             'source_count':len({s.get('sha256') or s.get('url') for s in sources}),'balance_identity_verified':l['balance']['balance_check']['passed']},
-        'native_fx_to_usd':native_fx(payload,as_of),'capital_reference':cp,'capital_structure':payload.get('capital_structure'),'diagnostic_range':None,'conditional_range':None,'per_share_range':None,
+        'provider_eodhd':{k:provider.get(k) for k in ('status','as_of','coverage','blocking_reason')},'valuation_level':'diagnostic',
+        'native_fx_date':(payload.get('fx_observation') or {}).get('date'),'native_fx_to_usd':native_fx(payload,as_of),'capital_reference':cp,'capital_structure':payload.get('capital_structure'),'diagnostic_range':None,'conditional_range':None,'per_share_range':None,
         'margin_of_safety_conditional':None,'cases':{},'sensitivity':[],
         'bridge':{'known_items':{k:b.get(k) for k in ['financial_debt','cash','investments_current','investments_nonmarketable','nci','leases_finance']},
             'equity_range':None,'per_listed_unit_usd':None,
@@ -109,10 +121,20 @@ def assess(payload,capital,as_of,identity=None):
     _admit_equity_bridge(out,payload)
     out['status']='conditional_per_share' if out['per_share_range'] else ('conditional_enterprise_value' if out['conditional_range'] else ('diagnostic_only' if out['diagnostic_range'] else 'blocked'))
     out['blocking_reasons']=list(dict.fromkeys(blocks+out['bridge']['pending']))
+    from .estimated_valuation import estimate,POLICY
+    out['estimated_valuation']=estimate(payload,out)
+    if out['estimated_valuation']['admissible']:
+        out['valuation_level']='estimated';out['status']='estimated_per_share'
+    out['market']=(provider.get('general') or {}).get('Exchange') or 'SEC'
+    out['sector']=(provider.get('general') or {}).get('Sector') or issuer.get('industry') or 'unclassified'
+    structure=payload.get('capital_structure') or {};evidence=list((structure.get('metrics') or {}).values())
+    present=sum(r.get('value') is not None for r in evidence)
+    out['evidence_quality']={'observed_fields':present,'tracked_fields':len(evidence),'coverage_fraction':present/len(evidence) if evidence else 0,
+        'definition':'Completeness of tracked financial fields, not probability that fair value is correct'}
     if out['per_share_range'] is None:out['risks'].append('Sin puente patrimonial admisible no hay FV por acción ni MOS, aunque exista un rango EV')
     fingerprint={'ledger':l,'capital':capital,'identity':identity,'as_of':as_of,'engine_version':VERSION,
         'equity_adjustments':payload.get('equity_adjustments'),'source_receipts':payload.get('source_receipts'),
-        'capital_structure':payload.get('capital_structure'),'dilution_inventory':payload.get('dilution_inventory'),'fx_observation':payload.get('fx_observation')}
+        'capital_structure':payload.get('capital_structure'),'dilution_inventory':payload.get('dilution_inventory'),'fx_observation':payload.get('fx_observation'),'market_quote':payload.get('quote'),'estimated_policy':POLICY}
     out['input_fingerprint']=hashlib.sha256(json.dumps(fingerprint,sort_keys=True,separators=(',',':'),allow_nan=False).encode()).hexdigest()
     return out
 
