@@ -142,6 +142,9 @@ def balance(observations, end, ccy):
         "liabilities",
         "equity_total",
         "equity_parent",
+        "equity_common",
+        "preferred_equity",
+        "mezzanine_equity",
         "nci",
         "cash",
         "investments_current",
@@ -324,6 +327,10 @@ def balance(observations, end, ccy):
         ccy,
         end=end,
     )
+    if m["mezzanine_equity"]["value"] is not None:
+        residual=derive("balance_residual","Activos − pasivos − equity permanente − mezzanine explícito",
+            {"assets":m["assets"],"liabilities":m["liabilities"],"equity":m["equity_total"],"mezzanine":m["mezzanine_equity"]},
+            lambda assets,liabilities,equity,mezzanine:assets-liabilities-equity-mezzanine,ccy,end=end)
     rounding = sum(
         (m[k].get("precision") or 0) / 2
         for k in ["assets", "liabilities", "equity_total"]
@@ -991,6 +998,7 @@ def build_financial_ledger(
     adr_ratio=1,
     assumptions=None,
     latest_report_end=None,
+    history_years=6,
 ):
     as_of = as_of or date.today().isoformat()
     cutoff = _day(as_of)
@@ -1024,7 +1032,7 @@ def build_financial_ledger(
             and o["period_start"]
             and 330 <= (_day(o["period_end"]) - _day(o["period_start"])).days <= 400
         }
-    )[-6:]
+    )[-history_years:]
     history = []
     for end in annual_ends:
         rev = pick(observations, "revenue", end=end, annual=True)

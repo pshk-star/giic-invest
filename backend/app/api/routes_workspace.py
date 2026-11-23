@@ -5,7 +5,7 @@ import json
 import re
 from datetime import datetime, timezone
 from typing import Literal
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Query
 from pydantic import BaseModel, Field, ConfigDict
 from sqlalchemy import select
 from sqlalchemy.orm import Session
@@ -17,6 +17,7 @@ from ..db.models import (
     ResearchWorkspaceAccountRow,
     ResearchWorkspaceHypothesisRow,
     UserRow,
+    ResearchUniverseEntryRow,
 )
 from .deps import get_current_user
 from ..research.economic_dcf import simulate, default_policy, CALCULATOR_VERSION
@@ -30,6 +31,38 @@ from ..research.investment_workspace import (
 )
 
 router = APIRouter(prefix="/workspace", tags=["investment workspace"])
+
+
+class ResearchBatchInput(BaseModel):
+    model_config=ConfigDict(extra='forbid')
+    tickers:list[str]=Field(min_length=1,max_length=1000)
+    force:bool=Field(default=False,strict=True)
+
+
+@router.post('/research-batches')
+def start_research(data:ResearchBatchInput):
+    local_write_only()
+    from ..jobs.research_universe import enqueue,kick_worker,batch_status
+    try:bid=enqueue(data.tickers,force=data.force)
+    except ValueError as e:raise HTTPException(422,str(e)) from e
+    kick_worker();return batch_status(bid)
+
+
+@router.get('/research-batches/{bid}')
+def research_batch(bid:str):
+    local_write_only()
+    from ..jobs.research_universe import batch_status
+    try:return batch_status(bid)
+    except KeyError as e:raise HTTPException(404,'Lote desconocido') from e
+
+
+@router.post('/research-batches/{bid}/resume')
+def resume_research(bid:str):
+    local_write_only()
+    from ..jobs.research_universe import batch_status,kick_worker
+    try:result=batch_status(bid)
+    except KeyError as e:raise HTTPException(404,'Lote desconocido') from e
+    kick_worker();return result
 
 
 def load(db, ticker, snapshot_id=None):
@@ -56,7 +89,25 @@ def load(db, ticker, snapshot_id=None):
 
 def catalog(db):
     result = []
+    covered=set()
+    if not get_settings().is_production() and get_settings().database_url.startswith('sqlite:///'):
+        from datetime import date
+        for e in db.scalars(select(ResearchUniverseEntryRow)):
+            covered.add(e.ticker)
+            if e.catalog_json:
+                from ..research.universe_valuation import current_assessment,compact
+                card=json.loads(e.catalog_json)
+                a=current_assessment(compact(card.get('assessment') or {}),e.status,e.updated_at)
+                card['assessment']=a;card['valuation_status']=a.get('status',e.status);card['blocking_reasons']=a.get('blocking_reasons',[])
+                if a.get('methodology',{}).get('factor_family')=='specialized' or a.get('status') in ('stale','failed','updating'):
+                    card['factors']={k:None for k in card.get('factors',{})}
+            else:
+                from ..jobs.research_universe import failure,summary
+                a=failure(e.ticker,date.today().isoformat(),'Investigación en cola o en curso');a['status']=e.status
+                card=summary(e.ticker,None,None,a)
+            card['research_job_id']=e.active_batch_id;card['research_state']=e.status;result.append(card)
     for t in db.scalars(select(FinancialResearchSnapshotRow.ticker).distinct()):
+        if t in covered:continue
         row, payload = load(db, t)
         result.append(catalog_entry(t, row.id, payload))
     return rank_catalog(result)
@@ -105,9 +156,17 @@ def context(db, user):
 
 
 @router.get("/catalog")
-def get_catalog(db: Session = Depends(get_db)):
+def get_catalog(db: Session = Depends(get_db),search:str='',limit:int=Query(100,ge=1,le=200),offset:int=Query(0,ge=0),
+                min_fcf_margin:float|None=None,positive_cfo:bool=False):
+    all_rows=catalog(db)
+    rows=[r for r in all_rows if search.lower() in (r['ticker']+' '+r['issuer']['name']).lower()
+        and (not positive_cfo or r.get('cfo') is not None and r['cfo']>0)
+        and (min_fcf_margin is None or r['factors'].get('fcf_margin') is not None and r['factors']['fcf_margin']>=min_fcf_margin)]
     return {
-        "companies": catalog(db),
+        "companies": rows[offset:offset+limit],"total":len(rows),"universe_size":len(all_rows),"offset":offset,"limit":limit,
+        "has_more":offset+limit<len(rows),"conditional_business_ranges":sum(bool(r.get('assessment',{}).get('conditional_range')) for r in all_rows),
+        "documented_companies":sum(bool(r.get('snapshot_id')) for r in all_rows),
+        "blocked_count":sum(r.get('assessment',{}).get('conditional_range') is None for r in all_rows),
         "policy": {
             "actionable": False,
             "factor_weights": {

@@ -18,6 +18,9 @@ US = {
     "assets": ["Assets"],
     "liabilities": ["Liabilities"],
     "equity_parent": ["StockholdersEquity"],
+    "equity_common": ["CommonStockholdersEquity"],
+    "preferred_equity": ["PreferredStockCarryingValue", "PreferredStockIncludingAdditionalPaidInCapitalNetOfDiscount", "PreferredStockIncludingAdditionalPaidInCapital"],
+    "mezzanine_equity": ["TemporaryEquityCarryingAmountIncludingPortionAttributableToNoncontrollingInterests", "RedeemableNoncontrollingInterestEquityCarryingAmount"],
     "equity_total": [
         "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest",
         "StockholdersEquity",
@@ -46,6 +49,7 @@ US = {
     "debt_issued": ["ProceedsFromIssuanceOfDebt", "ProceedsFromIssuanceOfLongTermDebt"],
     "debt_repaid": ["RepaymentsOfDebt", "RepaymentsOfLongTermDebt"],
     "interest_paid": ["InterestPaidNet", "InterestPaid"],
+    "net_income_common": ["NetIncomeLossAvailableToCommonStockholdersBasic"],
     "cfi": ["NetCashProvidedByUsedInInvestingActivities"],
     "cff": ["NetCashProvidedByUsedInFinancingActivities"],
     "fx_cash": [
@@ -103,6 +107,7 @@ FLOW_FIELDS = (
     | set(EXTRA_KEYS)
     | {"debt_issued", "debt_repaid", "interest_paid", "cfi", "cff", "fx_cash"}
     | {"cf_deferred_tax", "cf_derivatives", "cf_equity_gains", "cf_other", "cf_other_adjustments", "cf_receivables", "cf_inventory", "cf_other_assets", "cf_payables", "cf_accrued", "cf_other_liabilities"}
+    | {"net_income_common"}
 )
 
 

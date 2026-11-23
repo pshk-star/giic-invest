@@ -9,6 +9,7 @@ from datetime import date, timedelta
 import hashlib
 import json
 import math
+from .valuation_math import capital_cost,discount_fcff,forward_reinvestment
 
 CALCULATOR_VERSION = 'nvda-economic-dcf-v2-forward-total-capital'
 
@@ -50,21 +51,6 @@ def number(x, label, low=None, high=None):
     if low is not None and x<low or high is not None and x>high:
         raise ValueError(label+": fuera de rango")
     return x
-
-
-def capital_cost(profile, debt, equity, tax, spread_extra=0):
-    rf=number(profile['risk_free']['value'],'Rf',0,.2)
-    erp=number(profile['erp']['value'],'ERP',0,.2)
-    beta=number(profile['asset_beta']['value'],'beta activo',.01,4)
-    spread=number(profile['credit_spread']['value'],'spread',0,.2)+spread_extra
-    number(debt,'deuda',0);number(equity,'equity',1);number(tax,'impuesto',0,.5)
-    # Hamada assumes debt beta zero; this is a low-leverage approximation, not distress pricing.
-    beta_l=beta*(1+(1-tax)*debt/equity)
-    ke=rf+beta_l*erp;kd=rf+spread;wd=debt/(debt+equity)
-    return {'risk_free':rf,'erp':erp,'asset_beta':beta,'levered_beta':beta_l,
-        'ku':rf+beta*erp,'kd_pre_tax':kd,'ke':ke,'debt_weight':wd,'equity_weight':1-wd,
-        'wacc':ke*(1-wd)+kd*(1-tax)*wd,'tax_shield_rate':tax,
-        'method':'CAPM sectorial; beta releverada con D/E. Deuda contable aproxima mercado. WACC se muestra como diagnóstico; APV descuenta FCFF a Ku y escudos a Kd.'}
 
 
 def validate_inputs(ledger,profile,s,policy):
@@ -150,33 +136,10 @@ def project(ledger,profile,s):
             'roiic':None,'sales_to_capital':sc})
         rev,prev_nopat=new_rev,nopat
     gt=s['terminal_growth'];terminal_nopat=rows[-1]['nopat']*(1+gt)
-    # Cash reinvested at t finances growth at t+1, matching terminal reinvestment.
-    # In particular, year 10 already pays for year 11 growth; no free terminal growth.
-    for i,row in enumerate(rows):
-        if i==0:
-            delta_sales=rows[1]['revenue']-base['fy2027_revenue']
-            delta_nopat=rows[1]['nopat']-base['fy2027_nopat']
-            allocation=fraction
-        else:
-            next_revenue=rows[i+1]['revenue'] if i+1<len(rows) else row['revenue']*(1+gt)
-            next_nopat=rows[i+1]['nopat'] if i+1<len(rows) else terminal_nopat
-            delta_sales=next_revenue-row['revenue'];delta_nopat=next_nopat-row['nopat']
-            allocation=1.
-        investment=delta_sales/row['sales_to_capital']
-        if s.get('roiic_override') is not None:
-            investment=max(0,delta_nopat)/s['roiic_override']
-        investment*=allocation
-        row.update(reinvestment=investment,fcff=row['nopat']-investment,
-            roiic=delta_nopat*allocation/investment if investment else None,
-            next_period_sales_change_financed=delta_sales*allocation,
-            next_period_nopat_change_financed=delta_nopat*allocation)
-    terminal_investment=terminal_nopat*gt/ku
-    terminal_fcff=terminal_nopat-terminal_investment
-    tv=terminal_fcff/(ku-gt);explicit=sum(r['fcff']/(1+ku)**r['time'] for r in rows)
-    terminal_pv=tv/(1+ku)**rows[-1]['time']
-    return rows,base,{'ku':ku,'explicit_pv':explicit,'terminal_pv':terminal_pv,
-        'unlevered_ev':explicit+terminal_pv,'terminal_roiic':ku,'terminal_fcff':terminal_fcff,
-        'terminal_reinvestment':terminal_investment,'terminal_weight':terminal_pv/(explicit+terminal_pv) if explicit+terminal_pv else None}
+    forward_reinvestment(rows,gt,base,fraction,s.get('roiic_override'))
+    value=discount_fcff(rows,ku,gt,terminal_nopat,ku)
+    return rows,base,{'ku':ku,'terminal_roiic':ku,**value}
+
 
 
 def simulate(ledger,profile,scenario,policy):

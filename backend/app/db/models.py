@@ -146,3 +146,36 @@ class ResearchWorkspaceHypothesisRow(Base):
     snapshot_id: Mapped[str] = mapped_column(ForeignKey("financial_research_snapshots.id"))
     payload_json: Mapped[str] = mapped_column(Text)
     created_at: Mapped[datetime] = mapped_column(DateTime, server_default=func.now())
+
+
+class ResearchBatchRow(Base):
+    """Durable local research queue, separate from governed valuation publications."""
+    __tablename__ = "research_batches"
+    id: Mapped[str] = mapped_column(String(36),primary_key=True)
+    requested_json: Mapped[str] = mapped_column(Text)
+    as_of: Mapped[str] = mapped_column(String(10))
+    force: Mapped[int] = mapped_column(Integer,default=0)
+    status: Mapped[str] = mapped_column(String(24),default="queued",index=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime,server_default=func.now())
+
+
+class ResearchTaskRow(Base):
+    __tablename__ = "research_tasks"
+    batch_id: Mapped[str] = mapped_column(ForeignKey("research_batches.id"),primary_key=True)
+    ticker: Mapped[str] = mapped_column(String(32),primary_key=True)
+    status: Mapped[str] = mapped_column(String(24),default="queued",index=True)
+    attempts: Mapped[int] = mapped_column(Integer,default=0)
+    lease_until: Mapped[float | None] = mapped_column(Float,nullable=True)
+    result_json: Mapped[str | None] = mapped_column(Text,nullable=True)
+    error: Mapped[str | None] = mapped_column(Text,nullable=True)
+
+
+class ResearchUniverseEntryRow(Base):
+    __tablename__ = "research_universe_entries"
+    ticker: Mapped[str] = mapped_column(String(32),primary_key=True)
+    active_batch_id: Mapped[str] = mapped_column(ForeignKey("research_batches.id"))
+    status: Mapped[str] = mapped_column(String(24),default="queued")
+    snapshot_id: Mapped[str | None] = mapped_column(ForeignKey("financial_research_snapshots.id"),nullable=True)
+    assessment_json: Mapped[str | None] = mapped_column(Text,nullable=True)
+    catalog_json: Mapped[str | None] = mapped_column(Text,nullable=True)
+    updated_at: Mapped[datetime] = mapped_column(DateTime,server_default=func.now())

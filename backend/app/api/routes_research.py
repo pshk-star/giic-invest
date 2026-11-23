@@ -6,7 +6,7 @@ from fastapi import APIRouter, Depends, HTTPException, Response
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 from ..db.session import get_db
-from ..db.models import FinancialResearchSnapshotRow, FinancialResearchSourceRow
+from ..db.models import FinancialResearchSnapshotRow, FinancialResearchSourceRow,ResearchUniverseEntryRow
 
 router = APIRouter(prefix="/research", tags=["financial research"])
 
@@ -58,10 +58,23 @@ def research(ticker: str, db: Session = Depends(get_db)):
         raise HTTPException(
             404, "No hay una ingesta financiera almacenada para este emisor"
         )
+    from ..config import get_settings
+    entry=None
+    if not get_settings().is_production() and get_settings().database_url.startswith('sqlite:///'):
+        entry=db.get(ResearchUniverseEntryRow,ticker.upper())
+        if entry and entry.status=='completed' and entry.snapshot_id:
+            current=db.get(FinancialResearchSnapshotRow,entry.snapshot_id)
+            if current:row=current
     if hashlib.sha256(row.payload_json.encode()).hexdigest() != row.id:
         raise HTTPException(409, "Integridad del snapshot inválida")
+    assessment=None
+    if entry and entry.assessment_json:
+        from ..research.universe_valuation import current_assessment
+        assessment=current_assessment(json.loads(entry.assessment_json),entry.status,entry.updated_at)
     return {
         "snapshot_id": row.id,
         "created_at": row.created_at,
         "research": json.loads(row.payload_json),
+        "valuation_assessment":assessment,
+        "research_state":entry.status if entry else 'historical',
     }
