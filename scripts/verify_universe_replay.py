@@ -46,7 +46,7 @@ def main():
             output.write(canonical(dict(scope='Public normalized research only; no original document binaries or production proof',capital=capital,records=records)).encode())
     with gzip.open(args.bundle,'rt') as source:
         bundle=json.load(source)
-    methods={};cases=0
+    methods={};cases=0;estimated_cases=0;estimated_companies=0
     for record in bundle['records']:
         raw=record['payload_json']
         assert hashlib.sha256(raw.encode()).hexdigest()==record['snapshot_id'],record['ticker']
@@ -62,7 +62,19 @@ def main():
                     assert abs(row['fcff']-(row['nopat']-row['reinvestment']))<=max(1,abs(row['fcff']))*1e-12
             if 'unlevered_ev' in case:
                 assert abs(case['unlevered_ev']-case['explicit_pv']-case['terminal_pv'])<=max(1,abs(case['unlevered_ev']))*1e-12
-    print(json.dumps(dict(recomputed_exactly=len(bundle['records']),scenarios=cases,methods=methods,
+        estimation=actual.get('estimated_valuation') or {}
+        if estimation.get('admissible'):
+            estimated_companies+=1
+            for case in estimation['cases'].values():
+                estimated_cases+=1;bridge=case['bridge'];rows=case['projection'];ku=actual['capital_cost']['ku'];growth=case['growth_terminal']
+                explicit=sum(r['fcff']/(1+ku)**r['time'] for r in rows)
+                terminal=rows[-1]['nopat']*(1+growth)*(1-growth/ku)/(ku-growth)/(1+ku)**rows[-1]['time']
+                assert abs(explicit+terminal-bridge['enterprise_value'])<=max(1,abs(bridge['enterprise_value']))*1e-12
+                equity=bridge['enterprise_value']+bridge['excess_liquidity']+bridge['noncurrent_investments_estimated']-bridge['identified_debt_leases']-bridge['other_claims_estimated']
+                assert abs(equity-bridge['equity_value'])<=max(1,abs(equity))*1e-12
+                share=equity/bridge['ordinary_shares_estimated']*bridge['ordinary_per_listed_unit']*bridge['native_to_usd']
+                assert abs(share-bridge['fair_value_estimated'])<=max(1,abs(share))*1e-12
+    print(json.dumps(dict(recomputed_exactly=len(bundle['records']),scenarios=cases,estimated_scenarios=estimated_cases,estimated_companies=estimated_companies,validated_companies=0,methods=methods,
         bundle_sha256=hashlib.sha256(args.bundle.read_bytes()).hexdigest(),network_used=False,
         original_documents_reaudited=False,production_tested=False,actionable=False),indent=2))
 

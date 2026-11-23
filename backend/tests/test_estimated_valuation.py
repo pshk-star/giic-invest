@@ -23,9 +23,15 @@ def test_real_estimate_bridge_fcff_terminal_roiic_and_timing(inputs):
     assert e['inputs']['noncash_lease_additions_ttm']==24608000000+5192000000-9147000000
     for case in e['cases'].values():
         assert len(case['projection'])==10 and 0<case['projection'][0]['time']<1
+        assert case['opening_funding_gap']==max(0,case['opening_operating_cash_reserve']-case['opening_liquidity'])
+        cash=case['opening_liquidity']+case['opening_funding_gap']
         for row in case['projection']:
             assert row['fcff']==pytest.approx(row['nopat']-row['reinvestment'])
             assert row['reinvestment']==pytest.approx(row['operating_reinvestment']+row['operating_cash_change'])
+            assert row['growth_linked_investment']*row['sales_to_capital']==pytest.approx(row['next_period_sales_change_financed'])
+            assert row['interest']==row['interest_cash']
+            assert row['cash']==pytest.approx(cash+row['fcff']+row['operating_cash_change']-row['interest_cash']+row['debt_issued'])
+            cash=row['cash']
             assert row['unfunded']==0
         assert case['projection'][-1]['roiic']==pytest.approx(a['capital_cost']['ku'])
         b=case['bridge']

@@ -72,6 +72,18 @@ def test_transient_retry_counts_weighted_calls_and_never_changes_endpoint(connec
     with sqlite3.connect(client.budget) as db:assert db.execute('SELECT spent FROM usage').fetchone()[0]==21
 
 
+def test_denied_plan_endpoint_is_not_retried_for_every_issuer(connection):
+    client,calls,original=connection
+    def denied(request,timeout):
+        if '/fundamentals/' in request.full_url:
+            calls.append(request.full_url);raise urllib.error.HTTPError(request.full_url,403,'denied',{},None)
+        return original(request,timeout)
+    client.transport=denied
+    for symbol in ['ONE.US','TWO.US']:
+        with pytest.raises(ProviderUnavailable):client.document('fundamentals/'+symbol,cost=10,ttl=3600)
+    assert len(calls)==2 # one quota probe, one denied fundamental request
+
+
 def test_incomplete_debt_and_mixed_cash_do_not_become_complete_values():
     obj=document();bal=obj['Financials']['Balance_Sheet']['yearly'];bal['2025-12-31']={'longTermDebt':100,'cashAndShortTermInvestments':500}
     e=extract_eodhd(obj);assert e['annual']['fields']['total_debt'] is None and e['annual']['fields']['cash'] is None

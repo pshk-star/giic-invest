@@ -145,7 +145,7 @@ def estimate(payload,assessment):
             draw=min(borrowing,remaining);projected_debt+=draw;cash_balance+=draw;issued+=draw
             coverage=(row['nopat']/(1-tax))/interest_cash if interest_cash>0 else None
             if coverage is not None and coverage<POLICY['minimum_interest_coverage']:feasible=False
-            row.update(reinvestment=investment,fcff=fcff,operating_reinvestment=operating_investment,operating_cash_change=reserve_change,
+            row.update(reinvestment=investment,fcff=fcff,sales_to_capital=sc,growth_linked_investment=growth_investment,normalized_investment_floor=normalized_floor,interest=interest_cash,other_operating_reinvestment=operating_investment,operating_reinvestment=operating_investment,operating_cash_change=reserve_change,
                 operating_cash_reserve=target_reserve,cash=cash_balance,debt=projected_debt,interest_cash=interest_cash,
                 debt_issued=draw,unfunded=max(0,target_reserve-cash_balance),interest_coverage=coverage,
                 roiic=(next_nopat-row['nopat'])/investment if investment else None)
@@ -153,7 +153,7 @@ def estimate(payload,assessment):
         pv=discount_fcff(rows,ku,g,rows[-1]['nopat']*(1+g),ku)
         equity=pv['unlevered_ev']+opening_excess+nonoperating_value-debt-extra_claims
         per_share=equity/shares*ordinary_per_unit*fx
-        case.update(pv,projection=rows,enterprise_value_diagnostic=pv['unlevered_ev'],equity_value_estimated=equity,fair_value_estimated=per_share,
+        case.update(pv,projection=rows,opening_liquidity=liquid,opening_funding_gap=initial_gap,opening_operating_cash_reserve=opening_reserve,enterprise_value_estimated=pv['unlevered_ev'],enterprise_value_diagnostic=pv['unlevered_ev'],equity_value_estimated=equity,fair_value_estimated=per_share,
             bridge={'enterprise_value':pv['unlevered_ev'],'excess_liquidity':opening_excess,'noncurrent_investments_estimated':nonoperating_value,
                 'identified_debt_leases':debt,'other_claims_estimated':extra_claims,'equity_value':equity,'ordinary_shares_estimated':shares,
                 'ordinary_per_listed_unit':ordinary_per_unit,'native_to_usd':fx,'fair_value_estimated':per_share},

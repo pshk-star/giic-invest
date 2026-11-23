@@ -20,7 +20,7 @@ class WorkspaceEodhd(EodhdFundamentalsConnector):
     def __init__(self,root,api_key='',*,transport=None,clock=time.time,ceiling=500):
         super().__init__(api_key=api_key);self.root=Path(root);self.root.mkdir(parents=True,exist_ok=True,mode=0o700)
         self.transport=transport or urllib.request.urlopen;self.clock=clock;self.ceiling=ceiling
-        self.network_requests=0;self.cache_hits=0;self.receipts=[];self.documents={};self.remaining=None;self.quota_day=None;self.weighted_reserved=0
+        self.network_requests=0;self.cache_hits=0;self.receipts=[];self.documents={};self.remaining=None;self.quota_day=None;self.weighted_reserved=0;self.auth_error=None;self.denied_prefixes=set()
         self.budget=self.root/'usage.sqlite'
         with sqlite3.connect(self.budget) as db:db.execute('CREATE TABLE IF NOT EXISTS usage (day TEXT PRIMARY KEY, spent INTEGER NOT NULL)')
     def _reserve(self,cost):
@@ -35,6 +35,9 @@ class WorkspaceEodhd(EodhdFundamentalsConnector):
         if self.remaining is not None:self.remaining-=cost
     def _request(self,path,cost):
         if not self.available():raise ProviderUnavailable('EODHD_API_KEY not configured')
+        prefix=path.split('/')[0]
+        if self.auth_error:raise ProviderUnavailable(self.auth_error)
+        if prefix in self.denied_prefixes:raise ProviderUnavailable('EODHD endpoint denied earlier in this batch; no redundant requests')
         global _next
         for attempt in range(2):
             self._reserve(cost)
@@ -54,6 +57,8 @@ class WorkspaceEodhd(EodhdFundamentalsConnector):
                 if self._key and self._key.encode() in data:raise ProviderUnavailable('EODHD response echoed credentials; refused persistence')
                 return data,json.loads(data)
             except urllib.error.HTTPError as error:
+                if error.code==401:self.auth_error='EODHD HTTP 401; authentication failed, batch requests stopped'
+                if error.code==403:self.denied_prefixes.add(prefix)
                 if error.code in (429,500,502,503,504) and attempt==0:
                     time.sleep(1);continue
                 raise ProviderUnavailable('EODHD HTTP '+str(error.code)+'; response/URL redacted') from None
