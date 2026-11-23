@@ -16,7 +16,8 @@
     "dev:workspace": "VITE_LOCAL_WORKSPACE=1 vite --host 0.0.0.0 --port 5177 --strictPort",
     "test:workspace:real": "node scripts/investment_workspace_browser.cjs",
     "test:universe:real": "node scripts/universe_browser.cjs",
-    "test:bridge:real": "node scripts/bridge_browser.cjs"
+    "test:bridge:real": "node scripts/bridge_browser.cjs",
+    "test:levels:real": "node scripts/eodhd_levels_browser.cjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "2.45.4",

@@ -11,7 +11,7 @@ const {chromium}=require('playwright');const fs=require('node:fs');const assert=
  try{
   await page.goto('http://127.0.0.1:5177/research/MSFT');await page.getByLabel('Usuario',{exact:true}).fill(credentials.username);await page.getByLabel('Contraseña',{exact:true}).fill(credentials.password);await page.getByRole('button',{name:'Ingresar a GIIC'}).click();await page.getByTestId('universe-assessment').waitFor();
   for(const ticker of ['MSFT','META']){
-   await page.goto('http://127.0.0.1:5177/valuation/'+ticker);const panel=page.getByTestId('equity-bridge');await panel.waitFor();await panel.getByText('Fuentes y conciliación de ajustes',{exact:true}).click();
+   await page.goto('http://127.0.0.1:5177/valuation/'+ticker);const history=page.getByText('Diagnóstico histórico y controles de Nivel 3',{exact:true});if(await history.count())await history.click();const panel=page.getByTestId('equity-bridge');await panel.waitFor();await panel.getByText('Fuentes y conciliación de ajustes',{exact:true}).click();
    const data=await get('/research/'+ticker);const a=data.valuation_assessment;const b=a.bridge_analysis;
    assert.equal(a.fair_value_validated,null);assert.equal(a.per_share_range,null);assert.equal(a.margin_of_safety_conditional,null);assert.equal(b.admissible,false);assert.equal(a.actionable,false);
    assert.ok((await panel.innerText()).includes('No acreditado'));assert.ok((await panel.innerText()).includes('Fair Value final y recomendaciones bloqueados'));

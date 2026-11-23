@@ -1,3 +1,4 @@
+import type {EodhdDetails} from '../components/ValuationLevels';
 import type {Assessment} from '../components/UniverseResearch';
 import type { FinancialLedger } from '../core/financial-ledger';
 export interface ResearchQuote {
@@ -42,6 +43,7 @@ export interface CatalogCompany {
     actionable: false;
 }
 export interface Catalog {
+    valuation_levels?:Record<string,number>;
     total?:number;universe_size?:number;documented_companies?:number;has_more?:boolean;offset?:number;limit?:number;
     companies: CatalogCompany[];
     policy: {
@@ -54,6 +56,7 @@ export interface ResearchResponse {
     valuation_assessment?:Assessment|null;research_state?:string;
     snapshot_id: string;
     research: {
+        provider_eodhd?:EodhdDetails;
         financial_ledger: FinancialLedger;
         issuer?: CatalogCompany['issuer'];
         quote?: ResearchQuote;
