@@ -90,9 +90,23 @@ jobs:
                       time.sleep(2 ** attempt)
 
 
-          def export(output, key):
+          def inventory(key):
+              available = {}
+              for table, columns in TABLES.items():
+                  try:
+                      request(f"/rest/v1/{table}?select={columns[0]}&limit=1", key)
+                  except urllib.error.HTTPError as error:
+                      if error.code != 404 or json.loads(error.read()).get("code") not in {"PGRST205", "42P01"}:
+                          raise
+                  else:
+                      available[table] = columns
+              return available
+
+
+          def export(output, key, available):
               with gzip.open(output, "wt", encoding="utf-8") as stream:
-                  for table, columns in TABLES.items():
+                  stream.write(json.dumps({"unavailable_tables": sorted(set(TABLES) - set(available))}) + "\n")
+                  for table, columns in available.items():
                       offset = 0
                       total = None
                       while True:
@@ -114,11 +128,14 @@ jobs:
                               break
 
 
-          def restore(archive, database):
+          def restore(archive, database, available):
               counts = {}
               expected = {}
               with sqlite3.connect(database) as connection, gzip.open(archive, "rt", encoding="utf-8") as stream:
                   connection.execute("CREATE TABLE rows (source TEXT, pk TEXT, payload TEXT, PRIMARY KEY(source, pk))")
+                  missing = json.loads(next(stream))["unavailable_tables"]
+                  if set(missing) != set(TABLES) - set(available):
+                      raise ValueError("scope mismatch")
                   for line in stream:
                       table, total, page = json.loads(line)
                       if expected.setdefault(table, total) != total:
@@ -132,7 +149,7 @@ jobs:
                                              (table, json.dumps(parts), raw_row))
                       counts.setdefault(table, 0)
                   counts.update(dict(connection.execute("SELECT source,count(*) FROM rows GROUP BY source")))
-                  if counts != expected or set(counts) != set(TABLES):
+                  if counts != expected or set(counts) != set(available):
                       raise ValueError("restore count mismatch")
               return counts
 
@@ -161,13 +178,17 @@ jobs:
               with tempfile.TemporaryDirectory() as tmp:
                   folder = Path(tmp)
                   archive, encrypted, decrypted = (folder / name for name in ("data.gz", "data.gpg", "readback.gz"))
-                  export(archive, key)
-                  print("Exportación de las 29 tablas completada.", flush=True)
+                  available = inventory(key)
+                  if not available:
+                      raise ValueError("no tables exposed")
+                  print(f"Inventario REST verificado: {len(available)} de {len(TABLES)}.", flush=True)
+                  export(archive, key, available)
+                  print("Exportación del inventario disponible completada.", flush=True)
                   crypt(archive, encrypted, password)
                   crypt(encrypted, decrypted, password, decrypt=True)
                   if archive.read_bytes() != decrypted.read_bytes():
                       raise ValueError("decrypted archive differs")
-                  counts = restore(decrypted, folder / "isolated.sqlite")
+                  counts = restore(decrypted, folder / "isolated.sqlite", available)
                   print(f"Reimportación aislada verificada: {len(counts)} tablas.", flush=True)
                   if encrypted.stat().st_size > 45_000_000:
                       raise ValueError("archive exceeds configured safe file limit")
@@ -179,7 +200,9 @@ jobs:
                   stored, _ = request(f"/storage/v1/object/authenticated/{BUCKET}/{filename}", key)
                   if stored != ciphertext:
                       raise ValueError("stored ciphertext differs")
-              print(f"Copia cifrada guardada: {filename}. Reimportación aislada: {len(counts)} tablas.")
+              print(f"Copia cifrada guardada: {filename}. Reimportación aislada: {len(counts)} de {len(TABLES)} tablas.")
+              if set(counts) != set(TABLES):
+                  raise SystemExit("Respaldo parcial verificado; cobertura de 29 tablas incompleta.")
 
 
           if __name__ == "__main__":
