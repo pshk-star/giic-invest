@@ -1,0 +1,181 @@
+name: GIIC - respaldo REST cifrado
+on: workflow_dispatch
+permissions: {}
+jobs:
+  backup:
+    if: github.repository == 'pshk-star/giic-invest' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Exportar, cifrar y verificar
+        shell: bash
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          GIIC_BACKUP_PASSPHRASE: ${{ secrets.GIIC_BACKUP_PASSPHRASE }}
+        run: |
+          umask 077
+          python3 - <<'PYTHON'
+          """Export and verify selected public GIIC tables."""
+          import gzip
+          import json
+          import os
+          import sqlite3
+          import subprocess
+          import tempfile
+          import urllib.error
+          import urllib.parse
+          import urllib.request
+          from pathlib import Path
+
+          PROJECT = "https://rspjlyckxmzpixgeqfyn.supabase.co"
+          BUCKET = "giic-private-backups"
+          TABLES = {
+              'positions': ('id',),
+              'settings': ('user_id',),
+              'prices': ('ticker',),
+              'fundamentals': ('ticker',),
+              'etf_holdings': ('etf', 'provider', 'as_of', 'line_key'),
+              'fx_rates': ('currency',),
+              'scan_runs': ('id',),
+              'scan_snapshots': ('run_id', 'ticker'),
+              'transactions': ('id',),
+              'instruments': ('ticker',),
+              'quotes': ('ticker',),
+              'corporate_actions': ('id',),
+              'price_history': ('ticker', 'as_of'),
+              'pit_snapshots': ('id',),
+              'predictions': ('id',),
+              'prediction_outcomes': ('id',),
+              'securities': ('provider', 'ticker'),
+              'index_membership': ('index_code', 'ticker', 'start_date', 'provider'),
+              'data_coverage': ('dataset', 'provider'),
+              'fundamentals_pit': ('id',),
+              'macro_pit': ('id',),
+              'price_adjustment_lineage': ('id',),
+              'user_funds': ('id',),
+              'fund_navs': ('id',),
+              'etf_snapshots': ('etf', 'provider', 'as_of'),
+              'user_etf_holdings': ('id',),
+              'user_etf_imports': ('user_id', 'etf', 'as_of'),
+              'valuation_snapshots': ('id',),
+              'valuation_runs': ('id',),
+          }
+          PAGE_SIZE = 250
+
+
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, *args, **kwargs):
+                  return None
+
+
+          def request(path, key, body=None):
+              headers = {"apikey": key}
+              if not key.startswith("sb_secret_"):
+                  headers["Authorization"] = "Bearer " + key
+              headers["Accept-Profile"] = "public"
+              if body is None:
+                  headers["Prefer"] = "count=exact"
+              else:
+                  headers.update({"Content-Type": "application/octet-stream", "x-upsert": "false"})
+              req = urllib.request.Request(PROJECT + path, body, headers)
+              with urllib.request.build_opener(NoRedirect()).open(req, timeout=45) as response:
+                  return response.read(), response.headers
+
+
+          def export(output, key):
+              with gzip.open(output, "wt", encoding="utf-8") as stream:
+                  for table, columns in TABLES.items():
+                      offset = 0
+                      total = None
+                      while True:
+                          query = urllib.parse.urlencode({"select": "*", "order": ",".join(columns),
+                                                         "limit": PAGE_SIZE, "offset": offset})
+                          body, headers = request(f"/rest/v1/{table}?{query}", key)
+                          count = int(headers["Content-Range"].split("/")[-1])
+                          rows = json.loads(body, parse_float=str)
+                          # Keep the exact JSON numbers and column values in the archive.
+                          if total is None:
+                              total = count
+                          if total != count or offset + len(rows) > total or (not rows and offset < total):
+                              raise ValueError("source count changed")
+                          stream.write(json.dumps([table, total, body.decode("utf-8")]) + "\n")
+                          offset += len(rows)
+                          if offset == total:
+                              break
+
+
+          def restore(archive, database):
+              counts = {}
+              expected = {}
+              with sqlite3.connect(database) as connection, gzip.open(archive, "rt", encoding="utf-8") as stream:
+                  connection.execute("CREATE TABLE rows (source TEXT, pk TEXT, payload TEXT, PRIMARY KEY(source, pk))")
+                  for line in stream:
+                      table, total, page = json.loads(line)
+                      if expected.setdefault(table, total) != total:
+                          raise ValueError("inconsistent manifest")
+                      for (raw_row,) in connection.execute("SELECT value FROM json_each(?)", (page,)):
+                          row = json.loads(raw_row, parse_float=str)
+                          parts = [row[column] for column in TABLES[table]]
+                          if None in parts:
+                              raise ValueError("empty primary key")
+                          connection.execute("INSERT INTO rows VALUES (?, ?, ?)",
+                                             (table, json.dumps(parts), raw_row))
+                      counts.setdefault(table, 0)
+                  counts.update(dict(connection.execute("SELECT source,count(*) FROM rows GROUP BY source")))
+                  if counts != expected or set(counts) != set(TABLES):
+                      raise ValueError("restore count mismatch")
+              return counts
+
+
+          def crypt(source, target, passphrase, decrypt=False):
+              mode = ["--decrypt"] if decrypt else ["--symmetric", "--cipher-algo", "AES256"]
+              home = target.parent / "gnupg"
+              home.mkdir(mode=0o700, exist_ok=True)
+              subprocess.run(["gpg", "--homedir", str(home), "--batch", "--pinentry-mode", "loopback", "--passphrase-fd", "0",
+                              "--output", str(target), *mode, str(source)],
+                             input=(passphrase + "\n").encode(), check=True, capture_output=True)
+
+
+          def main():
+              if os.environ["SUPABASE_URL"].rstrip("/") != PROJECT:
+                  raise ValueError("project mismatch")
+              key = os.environ["SUPABASE_SERVICE_ROLE_KEY"]
+              password = os.environ["GIIC_BACKUP_PASSPHRASE"]
+              if not key or len(password) < 24 or "\n" in password or "\r" in password:
+                  raise ValueError("missing credentials or backup passphrase too short")
+              raw, _ = request(f"/storage/v1/bucket/{BUCKET}", key)
+              metadata = json.loads(raw)
+              if metadata.get("id") != BUCKET or metadata.get("public") is not False:
+                  raise ValueError("expected private backup bucket")
+              print("Bucket privado verificado.", flush=True)
+              with tempfile.TemporaryDirectory() as tmp:
+                  folder = Path(tmp)
+                  archive, encrypted, decrypted = (folder / name for name in ("data.gz", "data.gpg", "readback.gz"))
+                  export(archive, key)
+                  crypt(archive, encrypted, password)
+                  crypt(encrypted, decrypted, password, decrypt=True)
+                  if archive.read_bytes() != decrypted.read_bytes():
+                      raise ValueError("decrypted archive differs")
+                  counts = restore(decrypted, folder / "isolated.sqlite")
+                  if encrypted.stat().st_size > 45_000_000:
+                      raise ValueError("archive exceeds configured safe file limit")
+                  run = int(os.environ["GITHUB_RUN_ID"])
+                  attempt = int(os.environ["GITHUB_RUN_ATTEMPT"])
+                  filename = f"giic-rest-{run}-{attempt}.gz.gpg"
+                  ciphertext = encrypted.read_bytes()
+                  request(f"/storage/v1/object/{BUCKET}/{filename}", key, ciphertext)
+                  stored, _ = request(f"/storage/v1/object/authenticated/{BUCKET}/{filename}", key)
+                  if stored != ciphertext:
+                      raise ValueError("stored ciphertext differs")
+              print(f"Copia cifrada guardada: {filename}. Reimportación aislada: {len(counts)} tablas.")
+
+
+          if __name__ == "__main__":
+              try:
+                  main()
+              except urllib.error.HTTPError as error:
+                  raise SystemExit(f"Supabase rechazó una operación (HTTP {error.code}).") from None
+              except Exception as error:
+                  raise SystemExit(f"El respaldo se detuvo ({type(error).__name__}).") from None
+          PYTHON
