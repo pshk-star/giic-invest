@@ -23,6 +23,7 @@ jobs:
           import sqlite3
           import subprocess
           import tempfile
+          import time
           import urllib.error
           import urllib.parse
           import urllib.request
@@ -61,7 +62,7 @@ jobs:
               'valuation_snapshots': ('id',),
               'valuation_runs': ('id',),
           }
-          PAGE_SIZE = 250
+          PAGE_SIZE = 500
 
 
           class NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -69,18 +70,24 @@ jobs:
                   return None
 
 
-          def request(path, key, body=None):
+          def request(path, key, body=None, *, count=False):
               headers = {"apikey": key}
               if not key.startswith("sb_secret_"):
                   headers["Authorization"] = "Bearer " + key
               headers["Accept-Profile"] = "public"
-              if body is None:
+              if count:
                   headers["Prefer"] = "count=exact"
-              else:
+              if body is not None:
                   headers.update({"Content-Type": "application/octet-stream", "x-upsert": "false"})
               req = urllib.request.Request(PROJECT + path, body, headers)
-              with urllib.request.build_opener(NoRedirect()).open(req, timeout=45) as response:
-                  return response.read(), response.headers
+              for attempt in range(3):
+                  try:
+                      with urllib.request.build_opener(NoRedirect()).open(req, timeout=45) as response:
+                          return response.read(), response.headers
+                  except urllib.error.HTTPError as error:
+                      if body is not None or error.code not in {500, 502, 503, 504} or attempt == 2:
+                          raise
+                      time.sleep(2 ** attempt)
 
 
           def export(output, key):
@@ -91,17 +98,19 @@ jobs:
                       while True:
                           query = urllib.parse.urlencode({"select": "*", "order": ",".join(columns),
                                                          "limit": PAGE_SIZE, "offset": offset})
-                          body, headers = request(f"/rest/v1/{table}?{query}", key)
-                          count = int(headers["Content-Range"].split("/")[-1])
+                          body, headers = request(f"/rest/v1/{table}?{query}", key, count=total is None)
                           rows = json.loads(body, parse_float=str)
                           # Keep the exact JSON numbers and column values in the archive.
                           if total is None:
-                              total = count
-                          if total != count or offset + len(rows) > total or (not rows and offset < total):
+                              total = int(headers["Content-Range"].split("/")[-1])
+                          if offset + len(rows) > total or (not rows and offset < total):
                               raise ValueError("source count changed")
                           stream.write(json.dumps([table, total, body.decode("utf-8")]) + "\n")
                           offset += len(rows)
                           if offset == total:
+                              _, final = request(f"/rest/v1/{table}?select={columns[0]}&limit=1", key, count=True)
+                              if int(final["Content-Range"].split("/")[-1]) != total:
+                                  raise ValueError("source count changed")
                               break
 
 
@@ -153,11 +162,13 @@ jobs:
                   folder = Path(tmp)
                   archive, encrypted, decrypted = (folder / name for name in ("data.gz", "data.gpg", "readback.gz"))
                   export(archive, key)
+                  print("Exportación de las 29 tablas completada.", flush=True)
                   crypt(archive, encrypted, password)
                   crypt(encrypted, decrypted, password, decrypt=True)
                   if archive.read_bytes() != decrypted.read_bytes():
                       raise ValueError("decrypted archive differs")
                   counts = restore(decrypted, folder / "isolated.sqlite")
+                  print(f"Reimportación aislada verificada: {len(counts)} tablas.", flush=True)
                   if encrypted.stat().st_size > 45_000_000:
                       raise ValueError("archive exceeds configured safe file limit")
                   run = int(os.environ["GITHUB_RUN_ID"])
